@@ -1,31 +1,28 @@
 import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { banks, bank, metrics, between, date, fmt, mock, type Period } from '../api/client'
-import { Section, Picker, Select, Table, Busy, useJob, Alert } from './ui'
+import { Section, Picker, Select, Table, Busy, Alert, notify } from './ui'
 import { line, Chart } from './Chart'
 import { cluster, mean } from '../utils/math'
 export default function Banks({ period }: { period: Period }) {
   const months = between(period),
-    [report, set] = useState(months.at(-1) ?? ''),
+    [selectedReport, setReport] = useState(''),
     [q, search] = useState(''),
     [selected, pick] = useState(banks.slice(0, 3)),
     [metric, change] = useState(metrics[0]),
     [count, choose] = useState('3')
+  const report = months.includes(selectedReport) ? selectedReport : (months.at(-1) ?? '')
   const rows = banks.map((_, i) => metrics.map((_, j) => bank(i, report, j)))
-  const { result, busy, run, error } = useJob<{ labels: number[]; key: string }>()
-  const key = report + count,
-    k = Number(count)
-  function group() {
-    run(
-      () =>
-        mock(() => ({
-          labels: cluster(
-            rows.map((row) => row.slice(0, 2)),
-            k,
-          ),
-          key,
-        })),
-      'Банки сгруппированы',
-    )
+  const features = rows.map(([assets, capital]) => [assets, capital])
+  const k = Number(count)
+  const { data: labels, isFetching, error, refetch } = useQuery({
+    queryKey: ['bank-groups', report, k],
+    enabled: Boolean(report),
+    queryFn: () => mock(() => cluster(features, k)),
+  })
+  async function group() {
+    const result = await refetch()
+    notify(result.error ? result.error.message : 'Банки сгруппированы', Boolean(result.error))
   }
   if (!months.length)
     return (
@@ -33,9 +30,8 @@ export default function Banks({ period }: { period: Period }) {
         <Alert text="Выберите период с отчётными датами на конец месяца." />
       </Section>
     )
-  const clusters = Array.from({ length: k }, (_, j) =>
-    banks.map((name, i) => ({ name, value: rows[i].slice(0, 2) })).filter((_, i) => result?.labels[i] === j),
-  )
+  const points = banks.map((name, i) => ({ name, value: features[i] }))
+  const clusters = Array.from({ length: k }, (_, j) => points.filter((_, i) => labels?.[i] === j))
   return (
     <>
       <Section title="Банковский сектор" tools={<small>25 банков · демо-выборка</small>}>
@@ -52,7 +48,7 @@ export default function Banks({ period }: { period: Period }) {
           <Select
             label="Отчётная дата"
             value={report}
-            set={set}
+            set={setReport}
             options={[...months].reverse().map((d) => [d, date(d)])}
           />
         </div>
@@ -89,17 +85,17 @@ export default function Banks({ period }: { period: Period }) {
       <Section title="Группировка банков">
         <div className="fields">
           <Select label="Число групп" options={['2', '3', '4', '5']} value={count} set={choose} />
-          <button className="primary" disabled={busy} onClick={group}>
+          <button className="primary" disabled={isFetching} onClick={group}>
             Сгруппировать
           </button>
           <p>K-means по активам и капиталу на {date(report)}. Оба признака стандартизованы.</p>
         </div>
-        {busy ? (
+        {isFetching ? (
           <Busy />
         ) : error ? (
-          <Alert text={error} retry={group} />
+          <Alert text={error.message} retry={group} />
         ) : (
-          result?.key === key && (
+          labels && (
             <>
               <Chart
                 title="Активы (X) и капитал (Y), млрд ₽"
