@@ -34,6 +34,8 @@ export type Series = {
   area?: boolean
   dash?: boolean
   colorToken?: `--${string}`
+  symbolImage?: (name: string, color: string) => string
+  symbolSize?: number
   step?: boolean
   marks?: (number | string)[]
   points?: number[]
@@ -46,11 +48,12 @@ type Props = {
   lead?: boolean
   unit?: string
   onPick?: (i: number) => void
+  zoomBothAxes?: boolean
 }
 export function line(name: string, data: (number | null)[], area = false): Series {
   return { name, data, area }
 }
-export function Chart({ title, labels, series, mini, lead, unit, onPick }: Props) {
+export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBothAxes }: Props) {
   const canvas = useRef<HTMLDivElement>(null),
     chart = useRef<ec.ECharts>(null),
     dialog = useRef<HTMLDialogElement>(null)
@@ -81,6 +84,7 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick }: Props
     const colors = Array.from({ length: 6 }, (_, i) => color('--c' + i))
     const multi = series.length > 1 && !mini
     const box = series[0]?.type === 'boxplot'
+    const zoomRange = zoomBothAxes ? { xAxisIndex: 0, yAxisIndex: 0, start: 0, end: 40 } : { start: 40, end: 100 }
     const format = (s: string) => (/^\d{4}-\d\d-\d\d$/.test(s) ? date(s) : s)
     const axis = {
       show: !mini,
@@ -165,14 +169,22 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick }: Props
           axisLabel: { ...axis.axisLabel, formatter: (v: number) => fmt(v, 4) },
           splitLine: { lineStyle: { color: color('--row-border'), type: 'dashed' } },
         },
-        dataZoom: zoom ? [{ type: 'inside', filterMode: 'none', start: 40, end: 100 }] : [],
-        series: series.map((s) => ({
+        dataZoom: zoom ? [{ type: 'inside', filterMode: 'none', ...zoomRange }] : [],
+        series: series.map((s, index) => ({
           name: s.name,
-          data: s.data,
+          data: s.symbolImage
+            ? s.data.map((point) => {
+                if (!point || typeof point !== 'object' || Array.isArray(point) || !point.name) return point
+                return {
+                  ...point,
+                  symbol: 'image://' + s.symbolImage!(point.name, colors[index % colors.length]),
+                }
+              })
+            : s.data,
           type: s.type || 'line',
           symbol: 'circle',
           showSymbol: labels?.length === 1,
-          symbolSize: s.type === 'scatter' ? 9 : 5,
+          symbolSize: s.symbolSize ?? (s.type === 'scatter' ? 9 : 5),
           step: s.step ? 'end' : false,
           sampling: s.type || s.step || s.points ? undefined : 'lttb',
           barMaxWidth: 56,
@@ -256,7 +268,7 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick }: Props
           if (e.target === dialog.current) dialog.current.close()
         }}
       >
-        <FullChart props={{ title, labels, series, unit, onPick }} dialog={dialog} />
+        <FullChart props={{ title, labels, series, unit, onPick, zoomBothAxes }} dialog={dialog} />
       </dialog>
     </div>
   )

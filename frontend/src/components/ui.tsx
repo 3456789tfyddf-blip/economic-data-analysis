@@ -244,12 +244,14 @@ export function Table({
   title,
   size = 8,
   reverse = false,
+  renderFirstCell,
 }: {
   cols: string[]
   rows: Cell[][]
   title: string
   size?: number
   reverse?: boolean
+  renderFirstCell?: (value: Cell) => ReactNode
 }) {
   const [sort, set] = useState(reverse ? 0 : -1),
     [desc, down] = useState(reverse),
@@ -318,7 +320,11 @@ export function Table({
               <tr key={i}>
                 {r.map((v, j) => (
                   <td key={j}>
-                    {typeof v === 'number' ? v.toLocaleString('ru-RU', { maximumFractionDigits: 5 }) : v}
+                    {j === 0 && renderFirstCell
+                      ? renderFirstCell(v)
+                      : typeof v === 'number'
+                        ? v.toLocaleString('ru-RU', { maximumFractionDigits: 5 })
+                        : v}
                   </td>
                 ))}
               </tr>

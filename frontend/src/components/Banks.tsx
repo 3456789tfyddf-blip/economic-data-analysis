@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { banks, bank, metrics, between, date, fmt, mock, type Period } from '../api/client'
+import { bankIcon } from '../assets/icons/banks'
 import { Section, Picker, Select, Table, Busy, Alert, notify } from './ui'
 import { line, Chart } from './Chart'
 import { cluster, mean } from '../utils/math'
@@ -55,6 +56,12 @@ export default function Banks({ period }: { period: Period }) {
         <Table
           title="Рейтинг банков, млрд ₽"
           cols={['Банк', ...metrics]}
+          renderFirstCell={(name) => (
+            <span className="bank-name">
+              <img src={bankIcon(String(name))} width={22} height={22} alt="" />
+              {name}
+            </span>
+          )}
           rows={banks
             .map((b, i) => [b, ...rows[i]])
             .filter((r) => String(r[0]).toLowerCase().includes(q.trim().toLowerCase()))
@@ -97,10 +104,19 @@ export default function Banks({ period }: { period: Period }) {
         ) : (
           labels && (
             <>
-              <Chart
-                title="Активы (X) и капитал (Y), млрд ₽"
-                series={clusters.map((data, i) => ({ name: 'Группа ' + (i + 1), data, type: 'scatter' }))}
-              />
+              <div className="bank-clusters">
+                <Chart
+                  title="Активы (X) и капитал (Y), млрд ₽"
+                  zoomBothAxes
+                  series={clusters.map((data, i) => ({
+                    name: 'Группа ' + (i + 1),
+                    data,
+                    type: 'scatter',
+                    symbolImage: bankIcon,
+                    symbolSize: 26,
+                  }))}
+                />
+              </div>
               <div className="notes">
                 {clusters.map((a, i) => (
                   <p key={i}>
