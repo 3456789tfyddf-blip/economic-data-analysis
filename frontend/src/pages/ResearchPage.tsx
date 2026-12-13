@@ -12,7 +12,8 @@ const dailyName = 'Дни',
   pearson = 'Пирсон',
   spearman = 'Спирмен'
 const name = (id: string) => meta(id).short
-const label = (id: string) => name(id) + ', ' + meta(id).unit + (meta(id).group === 1 ? ' за 1 ' + id : '')
+const unitLabel = (id: string) => meta(id).unit + (meta(id).group === 1 ? ' за 1 ' + id : '')
+const label = (id: string) => name(id) + ', ' + unitLabel(id)
 function index(v: number[], percent = false) {
   return v.map((x) => 100 * (x / v[0] - (percent ? 1 : 0)))
 }
@@ -142,6 +143,8 @@ function Results({ ids, dates, daily }: Sample) {
     return a.map((n) => (s ? (n - m) / s : 0))
   }
   const names = ids.map(name)
+  const correlationAxis = (id: string) =>
+    transform === levels ? label(id) : `${name(id)}\nИзменение, ${id === 'RATE' ? 'п. п.' : unitLabel(id)}`
   return (
     <>
       <div className="summary">
@@ -154,6 +157,7 @@ function Results({ ids, dates, daily }: Sample) {
       >
         <Chart
           title={mode}
+          axisNames={{ x: 'Дата', y: mode === 'Индекс 100' ? 'Индекс (начало = 100)' : 'Изменение к началу, %' }}
           labels={dates}
           series={raw.map((row, i) => ({
             ...line(names[i], index(row, mode !== 'Индекс 100')),
@@ -255,7 +259,8 @@ function Results({ ids, dates, daily }: Sample) {
             <p>Выберите ячейку для анализа пары. Синий означает прямую связь, красный — обратную.</p>
           </div>
           <Chart
-            title={label(ids[a]) + ' (X) / ' + label(ids[b]) + ' (Y)'}
+            title={name(ids[a]) + ' и ' + name(ids[b])}
+            axisNames={{ x: correlationAxis(ids[a]), y: correlationAxis(ids[b]) }}
             series={[
               { type: 'scatter', name: 'Наблюдения', data: x.map((n, i) => [n, y[i]]) },
               ...(isFinite(slope)
@@ -321,6 +326,7 @@ function Results({ ids, dates, daily }: Sample) {
         <div className="grid2">
           <Chart
             title="Корреляция по сдвигам"
+            axisNames={{ x: daily ? 'Сдвиг, наблюдения' : 'Сдвиг, мес.', y: 'Коэффициент корреляции' }}
             onPick={(i) => setLag(lags[i].k)}
             labels={lags.map((l) => String(l.k))}
             series={[
@@ -340,6 +346,7 @@ function Results({ ids, dates, daily }: Sample) {
           />
           <Chart
             title={'Стандартизованные ряды · лаг ' + active}
+            axisNames={{ x: 'Дата первого ряда', y: 'Отклонение от среднего, в ст. откл.' }}
             labels={dates.slice((transform === changes ? 1 : 0) + Math.max(-active, 0)).slice(0, u.length)}
             series={[line(names[a], norm(u)), line(names[b], norm(w))]}
           />
@@ -367,11 +374,13 @@ function Results({ ids, dates, daily }: Sample) {
             <div className="grid2">
               <Chart
                 title={label(chosen)}
+                axisNames={{ x: 'Дата', y: 'Уровень, ' + unitLabel(chosen) }}
                 labels={zd}
                 series={[{ ...line(name(chosen), zraw.slice(-zd.length)), points: out }]}
               />
               <Chart
                 title="Z-score"
+                axisNames={{ x: 'Дата', y: 'Отклонение от среднего, в ст. откл.' }}
                 labels={zd}
                 series={[{ ...line('Z', scores), marks: [threshold, -threshold], points: out }]}
               />
@@ -404,7 +413,7 @@ function Results({ ids, dates, daily }: Sample) {
         title="Распределение"
         tools={<Select label="Показатель" options={options} value={dist} set={setDist} />}
       >
-        <Distribution name={label(dist)} v={raw[ids.indexOf(dist)]} />
+        <Distribution name={label(dist)} unit={unitLabel(dist)} v={raw[ids.indexOf(dist)]} />
         <Table
           title="Данные распределения"
           cols={['Дата', label(dist)]}

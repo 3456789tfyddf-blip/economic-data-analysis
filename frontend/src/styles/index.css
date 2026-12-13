@@ -497,6 +497,9 @@ td,
   min-width: 0;
   overflow-x: clip;
 }
+.plot-with-axis-names {
+  height: 310px;
+}
 .mini .plot {
   height: 65px;
   margin: 12px 0;
@@ -979,6 +982,9 @@ details[open] summary {
   }
   .plot {
     height: 225px;
+  }
+  .plot-with-axis-names {
+    height: 270px;
   }
   .metric {
     padding: 14px;

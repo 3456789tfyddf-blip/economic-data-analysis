@@ -1,7 +1,7 @@
 import { quantiles, mean, sd } from '../utils/math'
 import { fmt } from '../api/client'
 import { Chart } from './Chart'
-export function Histogram({ v, title }: { v: number[]; title: string }) {
+export function Histogram({ v, title, unit }: { v: number[]; title: string; unit?: string }) {
   const low = Math.min(...v),
     high = Math.max(...v),
     n = low === high ? 1 : Math.min(25, Math.ceil(Math.sqrt(v.length))),
@@ -11,6 +11,7 @@ export function Histogram({ v, title }: { v: number[]; title: string }) {
   return (
     <Chart
       title={title}
+      axisNames={unit ? { x: 'Интервал, ' + unit, y: 'Число наблюдений' } : undefined}
       labels={counts.map(
         (_, i) => fmt(low + i * width, 4) + ' – ' + fmt(Math.min(high, low + (i + 1) * width), 4),
       )}
@@ -18,14 +19,15 @@ export function Histogram({ v, title }: { v: number[]; title: string }) {
     />
   )
 }
-export function Distribution({ v, name }: { v: number[]; name: string }) {
+export function Distribution({ v, name, unit }: { v: number[]; name: string; unit: string }) {
   const q = quantiles(v)
   return (
     <>
       <div className="grid2">
-        <Histogram title={'Частоты · ' + name} v={v} />
+        <Histogram title={'Частоты · ' + name} v={v} unit={unit} />
         <Chart
           title="Размах и квартили"
+          axisNames={{ x: 'Показатель', y: 'Значение, ' + unit }}
           labels={[name]}
           series={[{ name: 'Min, Q1, Me, Q3, Max', type: 'boxplot', data: [q] }]}
         />

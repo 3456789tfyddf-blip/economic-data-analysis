@@ -49,11 +49,12 @@ type Props = {
   unit?: string
   onPick?: (i: number) => void
   zoomBothAxes?: boolean
+  axisNames?: { x?: string; y?: string }
 }
 export function line(name: string, data: (number | null)[], area = false): Series {
   return { name, data, area }
 }
-export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBothAxes }: Props) {
+export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBothAxes, axisNames }: Props) {
   const canvas = useRef<HTMLDivElement>(null),
     chart = useRef<ec.ECharts>(null),
     dialog = useRef<HTMLDialogElement>(null)
@@ -84,12 +85,15 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBot
     const colors = Array.from({ length: 6 }, (_, i) => color('--c' + i))
     const multi = series.length > 1 && !mini
     const box = series[0]?.type === 'boxplot'
+    const xName = axisNames?.x,
+      yName = axisNames?.y
+    const axisNameStyle = { color: text, fontSize: 12, fontWeight: 500, lineHeight: 16 }
     const zoomRange = zoomBothAxes ? { xAxisIndex: 0, yAxisIndex: 0, start: 0, end: 40 } : { start: 40, end: 100 }
     const format = (s: string) => (/^\d{4}-\d\d-\d\d$/.test(s) ? date(s) : s)
     const axis = {
       show: !mini,
       axisTick: { show: false },
-      axisLine: { show: false },
+      axisLine: { show: false, onZero: !axisNames },
       axisLabel: { color: muted, fontSize: 11, hideOverlap: true },
     }
     c.setOption(
@@ -101,7 +105,13 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBot
         textStyle: { fontFamily: 'Onest Variable, Arial', color: text },
         grid: mini
           ? { top: 5, left: 1, right: 1, bottom: 3 }
-          : { top: 15, left: 22, right: 40, bottom: multi ? 50 : 9, containLabel: true },
+          : {
+              top: yName ? 17 + yName.split('\n').length * 16 : 15,
+              left: 22,
+              right: 40,
+              bottom: (multi ? 50 : 9) + (xName ? 10 + xName.split('\n').length * 16 : 0),
+              containLabel: true,
+            },
         legend: {
           show: multi,
           type: 'scroll',
@@ -154,6 +164,10 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBot
         },
         xAxis: {
           ...axis,
+          name: xName,
+          nameLocation: 'middle',
+          nameGap: 27,
+          nameTextStyle: axisNameStyle,
           type: labels ? 'category' : 'value',
           scale: true,
           data: labels,
@@ -163,6 +177,10 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBot
         },
         yAxis: {
           ...axis,
+          name: yName,
+          nameLocation: 'end',
+          nameGap: 13,
+          nameTextStyle: { ...axisNameStyle, align: 'left' },
           type: 'value',
           scale: true,
           splitNumber: 4,
@@ -237,6 +255,9 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBot
     ctx.fillText('Демонстрационные данные' + period, 28, out.height - 30, out.width - 56)
     save(out.toDataURL(), title + '.png')
   }
+  const description = [title, axisNames?.x && 'Ось X. ' + axisNames.x, axisNames?.y && 'Ось Y. ' + axisNames.y]
+    .filter(Boolean)
+    .join(' · ')
   return (
     <div className={mini ? 'mini' : 'chart'}>
       <div className="bar">
@@ -261,14 +282,19 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBot
           </button>
         </div>
       </div>
-      <div ref={canvas} className="plot" role="img" aria-label={title} />
+      <div
+        ref={canvas}
+        className={axisNames ? 'plot plot-with-axis-names' : 'plot'}
+        role="img"
+        aria-label={description}
+      />
       <dialog
         ref={dialog}
         onClick={(e) => {
           if (e.target === dialog.current) dialog.current.close()
         }}
       >
-        <FullChart props={{ title, labels, series, unit, onPick, zoomBothAxes }} dialog={dialog} />
+        <FullChart props={{ title, labels, series, unit, onPick, zoomBothAxes, axisNames }} dialog={dialog} />
       </dialog>
     </div>
   )
