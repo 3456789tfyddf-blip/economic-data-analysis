@@ -110,7 +110,7 @@ function DataTables({ period }: { period: Period }) {
       {dates.length ? (
         <>
           <Table
-            title="Описательная статистика"
+            title="Сводка за период"
             size={12}
             cols={['Показатель', 'Начало', 'Конец', 'Минимум', 'Максимум', 'Среднее', 'Медиана', 'Δ', 'Δ, %']}
             rows={fields.map(([name, v], i) => [
@@ -126,7 +126,7 @@ function DataTables({ period }: { period: Period }) {
             ])}
           />
           <Table
-            title="Значения на конец месяца"
+            title="История по месяцам"
             reverse
             cols={['Дата', ...fields.map((f) => f[0])]}
             rows={dates.map((d, i) => [d, ...fields.map((f) => f[1][i])])}
