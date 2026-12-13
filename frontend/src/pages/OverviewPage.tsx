@@ -172,40 +172,19 @@ export default function Overview() {
       ) : (
         <>
           {groups.map((group, i) => (
-            <div key={group}>
-              <Section
-                title={['Основные показатели', 'Курсы валют', 'Драгоценные металлы'][i]}
-                tools={<small>{['Ставка и объёмы', 'К рублю', 'Цена за грамм'][i]}</small>}
-              >
-                <div className="grid4">
-                  {catalog
-                    .filter((c) => c.group === i)
-                    .map((c) => (
-                      <Card key={c.id} id={c.id} period={period} lead={c.id === 'RATE'} />
-                    ))}
-                </div>
-              </Section>
-              {i === 0 && (
-                <Section title="Динамика показателей" tools={<small>Синтетические ряды</small>}>
-                  <div className="grid2">
-                    {catalog.slice(0, 4).map((c) => {
-                      const dates = c.daily ? data.daily : data.monthly
-                      return dates.length ? (
-                        <Chart
-                          key={c.id}
-                          title={c.name + ', ' + c.unit}
-                          unit={c.unit}
-                          labels={dates}
-                          series={[{ ...line(c.short, values(c.id, dates), true), step: c.id === 'RATE' }]}
-                        />
-                      ) : (
-                        <Alert key={c.id} text={c.name + ' — нет месячных данных'} />
-                      )
-                    })}
-                  </div>
-                </Section>
-              )}
-            </div>
+            <Section
+              key={group}
+              title={['Основные показатели', 'Курсы валют', 'Драгоценные металлы'][i]}
+              tools={<small>{['Ставка и объёмы', 'К рублю', 'Цена за грамм'][i]}</small>}
+            >
+              <div className="grid4">
+                {catalog
+                  .filter((c) => c.group === i)
+                  .map((c) => (
+                    <Card key={c.id} id={c.id} period={period} lead={c.id === 'RATE'} />
+                  ))}
+              </div>
+            </Section>
           ))}
           <DataTables period={period} />
           <Banks period={period} />
