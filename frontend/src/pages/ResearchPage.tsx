@@ -346,7 +346,7 @@ function Results({ ids, dates, daily }: Sample) {
           />
           <Chart
             title={'Стандартизованные ряды · лаг ' + active}
-            axisNames={{ x: 'Дата первого ряда', y: 'Отклонение от среднего, в ст. откл.' }}
+            axisNames={{ x: 'Дата первого ряда', y: 'Отклонение от среднего\nв ст. откл.' }}
             labels={dates.slice((transform === changes ? 1 : 0) + Math.max(-active, 0)).slice(0, u.length)}
             series={[line(names[a], norm(u)), line(names[b], norm(w))]}
           />
@@ -380,7 +380,7 @@ function Results({ ids, dates, daily }: Sample) {
               />
               <Chart
                 title="Z-score"
-                axisNames={{ x: 'Дата', y: 'Отклонение от среднего, в ст. откл.' }}
+                axisNames={{ x: 'Дата', y: 'Отклонение от среднего\nв ст. откл.' }}
                 labels={zd}
                 series={[{ ...line('Z', scores), marks: [threshold, -threshold], points: out }]}
               />

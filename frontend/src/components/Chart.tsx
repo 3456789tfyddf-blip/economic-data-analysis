@@ -106,8 +106,8 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBot
         grid: mini
           ? { top: 5, left: 1, right: 1, bottom: 3 }
           : {
-              top: yName ? 17 + yName.split('\n').length * 16 : 15,
-              left: 22,
+              top: 15,
+              left: yName ? 39 + yName.split('\n').length * 16 : 22,
               right: 40,
               bottom: (multi ? 50 : 9) + (xName ? 10 + xName.split('\n').length * 16 : 0),
               containLabel: true,
@@ -178,9 +178,10 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBot
         yAxis: {
           ...axis,
           name: yName,
-          nameLocation: 'end',
-          nameGap: 13,
-          nameTextStyle: { ...axisNameStyle, align: 'left' },
+          nameLocation: 'middle',
+          nameRotate: 90,
+          nameGap: 52,
+          nameTextStyle: axisNameStyle,
           type: 'value',
           scale: true,
           splitNumber: 4,
