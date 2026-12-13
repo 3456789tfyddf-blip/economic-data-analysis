@@ -794,6 +794,21 @@ tbody tr:hover {
   outline: 2px solid var(--text);
   outline-offset: -2px;
 }
+.matrix-scale {
+  margin-bottom: 12px;
+}
+.matrix-scale-bar {
+  height: 10px;
+  border: 1px solid var(--border);
+  background: linear-gradient(90deg in srgb, var(--matrix-negative), var(--paper), var(--matrix-positive));
+}
+.matrix-scale-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font: 11px var(--mono);
+  color: var(--muted);
+}
 .numbers {
   grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
   gap: 0;

@@ -238,6 +238,20 @@ function Results({ ids, dates, daily }: Sample) {
                 </tbody>
               </table>
             </div>
+            <div
+              className="matrix-scale"
+              role="img"
+              aria-label="Шкала корреляции от −1, сильной обратной связи, через 0 до +1, сильной прямой связи"
+            >
+              <div className="matrix-scale-bar" />
+              <div className="matrix-scale-ticks" aria-hidden="true">
+                <span>−1</span>
+                <span>−0,5</span>
+                <span>0</span>
+                <span>+0,5</span>
+                <span>+1</span>
+              </div>
+            </div>
             <p>Выберите ячейку для анализа пары. Синий означает прямую связь, красный — обратную.</p>
           </div>
           <Chart
