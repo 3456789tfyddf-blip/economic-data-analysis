@@ -15,4 +15,22 @@
 <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
 <symbol id="zoom" viewBox="0 0 24 24"><path d="M10 4a6 6 0 1 0 0 12 6 6 0 1 0 0-12m5 11 6 6M7 10h6m-3-3v6"/></symbol>
 <symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5M8 4h4v6H8zM12 14h4v6h-4z"/></symbol>
+<symbol id="metal-au" viewBox="0 0 24 24">
+  <path d="M3 13 7 6h10l4 7v5H3z" fill="#ffda81" stroke="#8a5b16"/>
+  <path d="M3 13h18M9 10h6" stroke="#8a5b16"/>
+</symbol>
+<symbol id="metal-ag" viewBox="0 0 24 24">
+  <path d="M4 8v8c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5V8" fill="#d5e0e9" stroke="#526477"/>
+  <ellipse cx="12" cy="8" rx="8" ry="3.5" fill="#eef3f7" stroke="#526477"/>
+  <path d="M4 12c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5" stroke="#526477"/>
+</symbol>
+<symbol id="metal-pt" viewBox="0 0 24 24">
+  <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z" fill="#dce4ef" stroke="#46556c"/>
+  <path d="M12 12v9l8-4.5v-9z" fill="#b7c6db" stroke="#46556c"/>
+  <path d="m4 7.5 8 4.5" stroke="#46556c"/>
+</symbol>
+<symbol id="metal-pd" viewBox="0 0 24 24">
+  <path d="m12 3 4 2.5v5L12 13l-4-2.5v-5z" fill="#d6e5e2" stroke="#416863"/>
+  <path d="m8 10.5 4 2.5v5l-4 2.5L4 18v-5zm8 0 4 2.5v5l-4 2.5-4-2.5v-5z" fill="#a9c5c0" stroke="#416863"/>
+</symbol>
 </svg>

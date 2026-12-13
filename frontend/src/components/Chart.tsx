@@ -101,6 +101,7 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick }: Props
         },
         tooltip: {
           trigger: labels && !box ? 'axis' : 'item',
+          borderRadius: 0,
           confine: true,
           appendToBody: false,
           renderMode: 'html',

@@ -44,10 +44,6 @@ export default function App() {
         <main key={pathname}>
           <header>
             <h1>{route.name}</h1>
-            <span className="demo">
-              <i />
-              Демо-данные
-            </span>
           </header>
           <route.Page />
         </main>

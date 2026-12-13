@@ -39,7 +39,7 @@ function Card({ id, period, lead }: { id: string; period: Period; lead: boolean 
             <b>{id}</b>
           </>
         ) : c.group === 2 ? (
-          <b className="metal">{id}</b>
+          <Icon id={'metal-' + id.toLowerCase()} />
         ) : null}
         <span>{c.name}</span>
         {!c.group && (
