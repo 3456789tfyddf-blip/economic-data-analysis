@@ -212,6 +212,8 @@ function Results({ ids, dates, daily }: Sample) {
                       <th>{ids[i]}</th>
                       {v.map((col, j) => {
                         const n = corr(row, col, rank)
+                        const shade = n > 0 ? '--matrix-positive' : '--matrix-negative'
+                        const strength = Math.min(Math.abs(n) || 0, 1) * 100
                         return (
                           <td key={j}>
                             <button
@@ -219,12 +221,7 @@ function Results({ ids, dates, daily }: Sample) {
                               title={names[i] + ' / ' + names[j]}
                               aria-pressed={i === a && j === b}
                               style={{
-                                background:
-                                  'rgba(' +
-                                  (n > 0 ? '42,94,225,' : '220,63,45,') +
-                                  (Math.abs(n) || 0) * 0.82 +
-                                  ')',
-                                color: Math.abs(n) > 0.7 ? 'white' : '#152440',
+                                background: `color-mix(in srgb, var(${shade}) ${strength}%, var(--paper))`,
                               }}
                               onClick={() => {
                                 pick([i, j])

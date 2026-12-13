@@ -4,11 +4,29 @@
     14px/1.45 'Onest Variable',
     Arial,
     sans-serif;
-  color: #131927;
-  background: #f5f6fa;
+  color-scheme: light;
+  color: var(--text);
+  background: var(--canvas);
+  --text: #131927;
   --muted: #626b7e;
+  --body-text: #525d70;
   --border: #dfe3eb;
   --paper: #fff;
+  --canvas: #f5f6fa;
+  --subtle: #f2f4f9;
+  --row-hover: #f8faff;
+  --row-border: #e8ebf2;
+  --positive-text: #057454;
+  --positive-bg: #e6f8ef;
+  --negative-text: #b9372e;
+  --negative-bg: #fff0ee;
+  --alert-text: #952e1e;
+  --toast-bg: #202939;
+  --menu-shadow: #17234a19;
+  --matrix-positive: #a9bbfa;
+  --matrix-negative: #f4aaa3;
+  --chart-reference: #818ba2;
+  --chart-anomaly: #d94b37;
   --mono: 'JetBrains Mono', monospace;
   --gap: 16px;
   --rail: 144px;
@@ -18,22 +36,63 @@
   --c4: #bb376d;
   --c5: #5874ab;
 }
-[data-theme='0'] {
-  --c0: #2447f5;
-  --second: #d4f542;
-}
-[data-theme='1'] {
-  --c0: #f45126;
-  --second: #ffd84d;
-}
-[data-theme='2'] {
-  --c0: #7135d9;
-  --second: #45dcc7;
+:root:has(.shell[data-theme='dark']) {
+  color-scheme: dark;
+  --text: #edf1fa;
+  --muted: #a8b4c8;
+  --body-text: #b9c3d6;
+  --border: #354156;
+  --paper: #1b2230;
+  --canvas: #121721;
+  --subtle: #252e40;
+  --row-hover: #222b3b;
+  --row-border: #2e394d;
+  --positive-text: #8be4c0;
+  --positive-bg: #193832;
+  --negative-text: #ffaba2;
+  --negative-bg: #482a30;
+  --alert-text: #ffc0b8;
+  --toast-bg: #2c374b;
+  --menu-shadow: #0006;
+  --matrix-positive: #344f9b;
+  --matrix-negative: #843e49;
+  --chart-reference: #8393ae;
+  --chart-anomaly: #ff897a;
+  --c1: #54d4bf;
+  --c2: #f5a46f;
+  --c3: #c29af9;
+  --c4: #f18db6;
+  --c5: #84b4e9;
 }
 .shell {
+  --c0: #2447f5;
+  --c0-dark: #94a5ff;
+  --second: #d4f542;
   --accent: var(--c0);
-  --tint: color-mix(in srgb, var(--accent) 7%, white);
-  --ink: color-mix(in srgb, var(--accent) 83%, #101423);
+  --on-accent: #fff;
+  --lead-bg: var(--accent);
+  --lead-text: var(--on-accent);
+  --lead-border: transparent;
+  --tint: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  --ink: color-mix(in srgb, var(--accent) 83%, var(--text));
+}
+.shell[data-palette='1'] {
+  --c0: #f45126;
+  --c0-dark: #ff9a79;
+  --second: #ffd84d;
+  --on-accent: #121721;
+}
+.shell[data-palette='2'] {
+  --c0: #7135d9;
+  --c0-dark: #c09afc;
+  --second: #45dcc7;
+}
+.shell[data-theme='dark'] {
+  --c0: var(--c0-dark);
+  --on-accent: #121721;
+  --lead-bg: color-mix(in srgb, var(--accent) 22%, var(--paper));
+  --lead-text: var(--text);
+  --lead-border: color-mix(in srgb, var(--accent) 50%, var(--border));
 }
 button,
 a,
@@ -81,7 +140,7 @@ select {
   font-weight: 500;
   max-width: 100%;
   min-width: 0;
-  color: #222a3c;
+  color: var(--text);
 }
 button,
 .inline,
@@ -124,8 +183,8 @@ summary:focus-visible {
 }
 .primary,
 .presets button[aria-pressed='true'] {
-  background: var(--ink);
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
   border-color: transparent;
 }
 .primary {
@@ -134,7 +193,8 @@ summary:focus-visible {
 .primary:not(:disabled):hover,
 .presets button[aria-pressed='true']:hover {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
+  box-shadow: inset 0 0 0 1px var(--on-accent);
 }
 .icon {
   width: 18px;
@@ -150,7 +210,7 @@ summary:focus-visible {
 aside {
   position: fixed;
   inset: 0 auto 0 0;
-  background: white;
+  background: var(--paper);
   z-index: 5;
   width: var(--rail);
   border-right: 1px solid var(--border);
@@ -161,13 +221,12 @@ aside {
   overflow: auto;
 }
 nav,
-.palettes,
+.appearance,
 nav a {
   display: flex;
   align-items: center;
 }
-nav,
-.palettes {
+nav {
   flex-direction: column;
   gap: 9px;
 }
@@ -187,27 +246,23 @@ nav a:hover {
 }
 nav a.active {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
 }
 nav .icon {
   width: 20px;
   height: 20px;
 }
-.palettes {
-  gap: 12px;
+.appearance {
+  justify-content: center;
+  gap: 8px;
   margin-top: 24px;
 }
-.palettes button {
-  width: 24px;
-  min-height: 24px;
+.appearance button {
+  width: 39px;
   padding: 0;
-  background: var(--c0) !important;
-  color: white !important;
-  border: 0;
 }
-.palettes button:is(:hover, [aria-pressed='true']) {
-  outline: 1px solid var(--c0);
-  outline-offset: 3px;
+.appearance .palette-button {
+  color: var(--ink);
 }
 main {
   width: calc(100% - var(--rail));
@@ -313,7 +368,7 @@ label {
 }
 p {
   font-size: 14px;
-  color: #525d70;
+  color: var(--body-text);
   line-height: 1.6;
 }
 .content:not([hidden]),
@@ -406,16 +461,16 @@ td,
 }
 .change strong {
   font-weight: 400;
-  background: #f1f3f6;
+  background: var(--subtle);
   padding: 3px 6px;
 }
 .change .up {
-  color: #057454;
-  background: #e6f8ef;
+  color: var(--positive-text);
+  background: var(--positive-bg);
 }
 .change .negative {
-  color: #b9372e;
-  background: #fff0ee;
+  color: var(--negative-text);
+  background: var(--negative-bg);
 }
 .stamp {
   font-size: 11px;
@@ -423,12 +478,12 @@ td,
   flex-wrap: wrap;
 }
 .metric.lead {
-  background: var(--accent);
-  color: white;
-  border-color: transparent;
+  background: var(--lead-bg);
+  color: var(--lead-text);
+  border-color: var(--lead-border);
 }
 .lead :is(.change, .stamp, .hint, .value span, .tools button) {
-  color: white;
+  color: var(--lead-text);
 }
 .lead .change strong {
   color: #182034;
@@ -438,6 +493,7 @@ td,
   height: 255px;
   width: 100%;
   min-width: 0;
+  overflow-x: clip;
 }
 .mini .plot {
   height: 65px;
@@ -493,7 +549,8 @@ dialog {
   width: min(94vw, 1640px);
   max-width: 96vw;
   max-height: 94dvh;
-  color: #131927;
+  color: var(--text);
+  background: var(--paper);
   text-align: left;
   border-radius: 0;
 }
@@ -569,8 +626,8 @@ input[type='checkbox'] {
   padding-left: 6px;
 }
 .tags button:not(:last-child) {
-  background: #f2f4f9;
-  color: #242b3d;
+  background: var(--subtle);
+  color: var(--text);
   max-width: 100%;
   white-space: normal;
 }
@@ -581,10 +638,10 @@ input[type='checkbox'] {
   width: min(100%, 425px);
   max-height: 320px;
   overflow: auto;
-  background: white;
+  background: var(--paper);
   border: 1px solid var(--border);
   padding: 10px;
-  box-shadow: 0 8px 24px #17234a19;
+  box-shadow: 0 8px 24px var(--menu-shadow);
   z-index: 4;
 }
 .menu button {
@@ -615,7 +672,7 @@ input[type='checkbox'] {
   color: var(--ink);
 }
 .alert {
-  color: #952e1e;
+  color: var(--alert-text);
   flex-wrap: wrap;
 }
 .busy {
@@ -637,7 +694,7 @@ input[type='checkbox'] {
   z-index: 15;
   max-width: calc(100vw - 44px);
   color: white !important;
-  background: #202939 !important;
+  background: var(--toast-bg) !important;
   border: 0;
   white-space: normal;
   animation: appear 0.18s;
@@ -667,14 +724,13 @@ table {
 td,
 th {
   padding: 12px;
-  border-bottom: 1px solid #e8ebf2;
+  border-bottom: 1px solid var(--row-border);
 }
 td {
-  color: #1e2738;
   font-size: 13px;
 }
 th {
-  background: #f7f8fb;
+  background: var(--canvas);
   color: var(--muted);
   font-size: 12px;
   font-weight: 500;
@@ -694,7 +750,7 @@ th:first-child button {
   margin-left: 0;
 }
 tbody tr:hover {
-  background: #f8faff;
+  background: var(--row-hover);
 }
 .pager {
   justify-content: flex-end;
@@ -724,7 +780,7 @@ tbody tr:hover {
   opacity: 1;
 }
 .matrix button[aria-pressed='true'] {
-  outline: 2px solid #171d2d;
+  outline: 2px solid var(--text);
   outline-offset: -2px;
 }
 .numbers {
@@ -763,7 +819,7 @@ details[open] summary {
   min-width: 4px;
 }
 .split i:nth-child(2) {
-  background: #98a6bf;
+  background: var(--chart-reference);
 }
 .split i:last-child {
   background: var(--second);
@@ -830,8 +886,7 @@ details[open] summary {
     border-bottom: 1px solid var(--border);
     overflow: visible;
   }
-  nav,
-  .palettes {
+  nav {
     flex-direction: row;
     gap: 4px;
     margin: 0;
@@ -846,15 +901,13 @@ details[open] summary {
     width: 18px;
     height: 18px;
   }
-  .palettes {
-    gap: 8px;
+  .appearance {
+    gap: 4px;
+    margin: 0;
   }
-  .palettes button {
-    width: 18px;
-    min-height: 18px;
-  }
-  .palettes .icon {
-    height: 14px;
+  .appearance button {
+    width: 32px;
+    min-height: 36px;
   }
   main {
     padding: 86px 14px 40px;

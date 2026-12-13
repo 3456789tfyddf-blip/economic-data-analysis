@@ -33,7 +33,7 @@ export type Series = {
   type?: 'line' | 'bar' | 'scatter' | 'boxplot'
   area?: boolean
   dash?: boolean
-  color?: string
+  colorToken?: `--${string}`
   step?: boolean
   marks?: (number | string)[]
   points?: number[]
@@ -72,7 +72,13 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick }: Props
     const el = canvas.current!,
       c = chart.current!,
       css = getComputedStyle(el)
-    const colors = Array.from({ length: 6 }, (_, i) => css.getPropertyValue('--c' + i).trim())
+    const color = (token: string) => css.getPropertyValue(token).trim()
+    const text = color('--text'),
+      muted = color('--muted'),
+      paper = color('--paper'),
+      border = color('--border'),
+      reference = color('--chart-reference')
+    const colors = Array.from({ length: 6 }, (_, i) => color('--c' + i))
     const multi = series.length > 1 && !mini
     const box = series[0]?.type === 'boxplot'
     const format = (s: string) => (/^\d{4}-\d\d-\d\d$/.test(s) ? date(s) : s)
@@ -80,14 +86,15 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick }: Props
       show: !mini,
       axisTick: { show: false },
       axisLine: { show: false },
-      axisLabel: { color: '#61697a', fontSize: 11, hideOverlap: true },
+      axisLabel: { color: muted, fontSize: 11, hideOverlap: true },
     }
     c.setOption(
       {
-        color: lead ? [css.getPropertyValue('--second').trim()] : colors,
+        color: lead ? [color('--second')] : colors,
+        darkMode: css.colorScheme === 'dark',
         animationDuration: 240,
         animation: !matchMedia('(prefers-reduced-motion: reduce)').matches,
-        textStyle: { fontFamily: 'Onest Variable, Arial' },
+        textStyle: { fontFamily: 'Onest Variable, Arial', color: text },
         grid: mini
           ? { top: 5, left: 1, right: 1, bottom: 3 }
           : { top: 15, left: 22, right: 40, bottom: multi ? 50 : 9, containLabel: true },
@@ -97,16 +104,24 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick }: Props
           bottom: 0,
           itemHeight: 8,
           itemWidth: 16,
-          textStyle: { fontSize: 12 },
+          textStyle: { color: text, fontSize: 12 },
+          inactiveColor: muted,
+          pageTextStyle: { color: muted },
+          pageIconColor: muted,
+          pageIconInactiveColor: border,
         },
         tooltip: {
           trigger: labels && !box ? 'axis' : 'item',
+          backgroundColor: paper,
+          borderColor: border,
           borderRadius: 0,
           confine: true,
           appendToBody: false,
           renderMode: 'html',
+          extraCssText: 'max-width:100%;white-space:normal',
           transitionDuration: 0,
-          axisPointer: { type: 'line' },
+          textStyle: { color: text },
+          axisPointer: { type: 'line', lineStyle: { color: reference } },
           valueFormatter: (v: number) => fmt(v, 4),
           formatter: (params: any) => {
             const list = Array.isArray(params) ? params : [params],
@@ -148,7 +163,7 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick }: Props
           scale: true,
           splitNumber: 4,
           axisLabel: { ...axis.axisLabel, formatter: (v: number) => fmt(v, 4) },
-          splitLine: { lineStyle: { color: '#e6e9f0', type: 'dashed' } },
+          splitLine: { lineStyle: { color: color('--row-border'), type: 'dashed' } },
         },
         dataZoom: zoom ? [{ type: 'inside', filterMode: 'none', start: 40, end: 100 }] : [],
         series: series.map((s) => ({
@@ -162,14 +177,15 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick }: Props
           sampling: s.type || s.step || s.points ? undefined : 'lttb',
           barMaxWidth: 56,
           lineStyle: { width: mini ? 1.8 : 2.4, type: s.dash ? 'dashed' : 'solid' },
-          color: s.color,
+          color: s.colorToken && color(s.colorToken),
+          itemStyle: s.type === 'boxplot' ? { color: paper, borderColor: colors[0] } : undefined,
           areaStyle: s.area ? { opacity: mini ? 0.11 : 0.08 } : undefined,
           markPoint: s.points
             ? {
                 symbol: 'circle',
                 symbolSize: 9,
                 label: { show: false },
-                itemStyle: { color: '#d94b37' },
+                itemStyle: { color: color('--chart-anomaly') },
                 data: s.points.map((i) => ({ coord: [i, s.data[i]] })),
               }
             : undefined,
@@ -178,7 +194,7 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick }: Props
                 silent: true,
                 symbol: 'none',
                 label: { show: false },
-                lineStyle: { color: '#818ba2' },
+                lineStyle: { color: reference },
                 data: s.marks.map((v) => (typeof v === 'string' ? { xAxis: v } : { yAxis: v })),
               }
             : undefined,
@@ -190,19 +206,21 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick }: Props
     if (onPick) c.on('click', (p) => onPick(p.dataIndex))
   })
   function download() {
-    const bitmap = chart.current!.renderToCanvas({ pixelRatio: 2, backgroundColor: '#fff' })
+    const css = getComputedStyle(canvas.current!)
+    const backgroundColor = css.getPropertyValue('--paper').trim()
+    const bitmap = chart.current!.renderToCanvas({ pixelRatio: 2, backgroundColor })
     const out = document.createElement('canvas')
     out.width = bitmap.width
     out.height = bitmap.height + 146
     const ctx = out.getContext('2d')!
-    ctx.fillStyle = '#fff'
+    ctx.fillStyle = backgroundColor
     ctx.fillRect(0, 0, out.width, out.height)
-    ctx.fillStyle = '#17213a'
+    ctx.fillStyle = css.getPropertyValue('--text').trim()
     ctx.font = 'bold 30px Arial'
     ctx.fillText(title, 28, 44, out.width - 56)
     ctx.drawImage(bitmap, 0, 66)
     ctx.font = '23px Arial'
-    ctx.fillStyle = '#535f78'
+    ctx.fillStyle = css.getPropertyValue('--muted').trim()
     const period = labels?.[0]?.match(/^\d{4}-/) ? ' · ' + date(labels[0]) + ' — ' + date(labels.at(-1)!) : ''
     ctx.fillText('Демонстрационные данные' + period, 28, out.height - 30, out.width - 56)
     save(out.toDataURL(), title + '.png')

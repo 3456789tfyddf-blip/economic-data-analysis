@@ -201,19 +201,19 @@ function Output({ data }: { data: Result }) {
   const series: Series[] = [
     {
       ...line('Факт', v.slice(offset)),
-      color: '#273044',
+      colorToken: '--text',
       marks: [dates[split], dates.at(-1)!].filter((d) => labels.includes(d)),
     },
   ]
   for (const [i, m] of (only ? [best] : results).entries()) {
-    const color = ['#2447f5', '#029987', '#d45b22', '#873fd0', '#bd4073'][i]
+    const colorToken = `--c${i}` as const
     const blank = Array(split).fill(null)
-    if (scope !== 'Прогноз') series.push({ ...line(m.model, [...blank, ...m.test].slice(offset)), color })
+    if (scope !== 'Прогноз') series.push({ ...line(m.model, [...blank, ...m.test].slice(offset)), colorToken })
     if (scope !== 'Тестирование')
       series.push({
         ...line(m.model, [...Array(v.length - 1).fill(null), v.at(-1), ...m.future].slice(offset)),
         dash: true,
-        color,
+        colorToken,
       })
   }
   return (

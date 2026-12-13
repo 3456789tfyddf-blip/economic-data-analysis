@@ -2,16 +2,36 @@ import { useEffect, useState } from 'react'
 import { NavLink, useLocation, Navigate } from 'react-router-dom'
 import { Icon, Toast, notify } from '../components/ui'
 import { routes } from './router'
+
+const palettes = ['Холодная', 'Тёплая', 'Контрастная']
+
 export default function App() {
   const { pathname } = useLocation(),
     route = routes.find((r) => r.path === pathname)
-  const [theme, set] = useState(localStorage.getItem('palette') || '0')
+  const [palette, setPalette] = useState(() => {
+    const saved = Number(localStorage.getItem('palette'))
+    return palettes[saved] ? saved : 0
+  })
+  const [dark, setDark] = useState(() => localStorage.getItem('theme') === 'dark')
+
+  function cyclePalette() {
+    const next = (palette + 1) % palettes.length
+    setPalette(next)
+    localStorage.setItem('palette', String(next))
+    notify(`Палитра «${palettes[next]}»`)
+  }
+
+  function toggleTheme() {
+    setDark(!dark)
+    localStorage.setItem('theme', dark ? 'light' : 'dark')
+  }
+
   useEffect(() => {
     window.scrollTo(0, 0)
     document.title = route?.name || 'Обзор'
   }, [route])
   return (
-    <div className="shell" data-theme={theme}>
+    <div className="shell" data-palette={palette} data-theme={dark ? 'dark' : 'light'}>
       <aside>
         <nav>
           {routes.map((r) => (
@@ -21,23 +41,23 @@ export default function App() {
             </NavLink>
           ))}
         </nav>
-        <div className="palettes" aria-label="Палитра">
-          {['Холодная', 'Тёплая', 'Контрастная'].map((name, i) => (
-            <button
-              key={i}
-              title={name}
-              aria-label={name}
-              data-theme={i}
-              aria-pressed={theme === String(i)}
-              onClick={() => {
-                localStorage.setItem('palette', String(i))
-                set(String(i))
-                notify('Палитра «' + name + '»')
-              }}
-            >
-              {theme === String(i) && <Icon id="tick" />}
-            </button>
-          ))}
+        <div className="appearance">
+          <button
+            className="palette-button"
+            aria-label="Сменить палитру"
+            title={`Сменить палитру · ${palettes[palette]}`}
+            onClick={cyclePalette}
+          >
+            <Icon id="palette" />
+          </button>
+          <button
+            aria-label="Тёмная тема"
+            aria-pressed={dark}
+            title={dark ? 'Включить светлую тему' : 'Включить тёмную тему'}
+            onClick={toggleTheme}
+          >
+            <Icon id={dark ? 'sun' : 'moon'} />
+          </button>
         </div>
       </aside>
       {route ? (
