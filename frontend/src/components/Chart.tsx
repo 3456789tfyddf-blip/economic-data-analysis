@@ -1,58 +1,262 @@
-import {useEffect,useRef,useState} from 'react'
+import { useEffect, useRef, useState } from 'react'
 import * as ec from 'echarts/core'
-import {LineChart,BarChart,ScatterChart,BoxplotChart} from 'echarts/charts'
-import {GridComponent,LegendComponent,TooltipComponent,DataZoomComponent,MarkLineComponent,MarkPointComponent} from 'echarts/components'
-import {CanvasRenderer} from 'echarts/renderers'
-import {Icon,save} from './ui'
-import {date,fmt} from '../api/client'
-ec.use([LineChart,BarChart,ScatterChart,BoxplotChart,GridComponent,LegendComponent,TooltipComponent,DataZoomComponent,MarkLineComponent,MarkPointComponent,CanvasRenderer])
-type Entry=number|null|number[]|{value:number|number[],name?:string,itemStyle?:{color:string}}
-export type Series={name:string,data:Entry[],type?:'line'|'bar'|'scatter'|'boxplot',area?:boolean,dash?:boolean,color?:string,step?:boolean,marks?:(number|string)[],points?:number[]}
-type Props={title:string,labels?:string[],series:Series[],mini?:boolean,lead?:boolean,unit?:string,onPick?:(i:number)=>void}
-export function line(name:string,data:(number|null)[],area=false):Series{return {name,data,area}}
-export function Chart({title,labels,series,mini,lead,unit,onPick}:Props){
-const canvas=useRef<HTMLDivElement>(null),chart=useRef<ec.ECharts>(null),dialog=useRef<HTMLDialogElement>(null)
-const [zoom,set]=useState(false)
-useEffect(()=>{
- const el=canvas.current!,instance=ec.init(el,undefined,{height:el.clientHeight||240,width:el.clientWidth||300});chart.current=instance
- const resize=new ResizeObserver(()=>{if(el.clientWidth)instance.resize()});resize.observe(el)
- return()=>{resize.disconnect();instance.dispose()}
-},[])
-useEffect(()=>{
- const el=canvas.current!,c=chart.current!,css=getComputedStyle(el)
- const colors=Array.from({length:6},(_,i)=>css.getPropertyValue('--c'+i).trim())
- const multi=series.length>1&&!mini
- const box=series[0]?.type==='boxplot'
- const format=(s:string)=>/^\d{4}-\d\d-\d\d$/.test(s)?date(s):s
- const axis={show:!mini,axisTick:{show:false},axisLine:{show:false},axisLabel:{color:'#61697a',fontSize:11,hideOverlap:true}}
- c.setOption({color:lead?[css.getPropertyValue('--second').trim()]:colors,animationDuration:240,animation:!matchMedia('(prefers-reduced-motion: reduce)').matches,
- textStyle:{fontFamily:'Onest Variable, Arial'},grid:mini?{top:5,left:1,right:1,bottom:3}:{top:15,left:8,right:18,bottom:multi?50:9,containLabel:true},
- legend:{show:multi,type:'scroll',bottom:0,itemHeight:8,itemWidth:16,textStyle:{fontSize:12}},
- tooltip:{trigger:labels&&!box?'axis':'item',confine:false,appendToBody:true,renderMode:'html',transitionDuration:0,axisPointer:{type:'line'},valueFormatter:(v:number)=>fmt(v,4),formatter:(params:any)=>{
- const list=Array.isArray(params)?params:[params],first=list[0]
- if(!first)return ''
- const heading=labels?format(labels[first.dataIndex]||''):first.name
- return [heading,...list.filter((p:any)=>p.value!=null).map((p:any)=>p.marker+' '+p.seriesName+'  '+(Array.isArray(p.value)?p.value.map((x:number)=>fmt(x,4)).join(' / '):fmt(p.value,4))+(unit?' '+unit:''))].join('<br>')
- }},
- xAxis:{...axis,type:labels?'category':'value',scale:true,data:labels,boundaryGap:series.some(s=>s.type==='bar')||box,axisLabel:{...axis.axisLabel,formatter:(s:string)=>format(String(s)),interval:'auto'},splitLine:{show:false}},
- yAxis:{...axis,type:'value',scale:true,splitNumber:4,axisLabel:{...axis.axisLabel,formatter:(v:number)=>fmt(v,4)},splitLine:{lineStyle:{color:'#e6e9f0',type:'dashed'}}},
- dataZoom:zoom?[{type:'inside',filterMode:'none',start:40,end:100}]:[],
- series:series.map(s=>({name:s.name,data:s.data,type:s.type||'line',symbol:'circle',showSymbol:labels?.length===1,symbolSize:s.type==='scatter'?9:5,step:s.step?'end':false,sampling:s.type?'none':'lttb',barMaxWidth:56,
- lineStyle:{width:mini?1.8:2.4,type:s.dash?'dashed':'solid'},color:s.color,areaStyle:s.area?{opacity:mini?.11:.08}:undefined,
- markPoint:s.points?{symbol:'circle',symbolSize:9,label:{show:false},itemStyle:{color:'#d94b37'},data:s.points.map(i=>({coord:[i,s.data[i]]}))}:undefined,
- markLine:s.marks?{silent:true,symbol:'none',label:{show:false},lineStyle:{color:'#818ba2'},data:s.marks.map(v=>typeof v==='string'?{xAxis:v}:{yAxis:v})}:undefined}))},true)
- c.off('click');if(onPick)c.on('click',p=>onPick(p.dataIndex))
-})
-return <div className={mini?'mini':'chart'}>
-<div className="bar">{!mini&&<h3>{title}</h3>}<div className="tools">{!mini&&<>
-<button title={zoom?'Сбросить масштаб':'Увеличить масштаб'} aria-pressed={zoom} onClick={()=>set(!zoom)}><Icon id={zoom?'reset':'zoom'}/></button>
-<button title="Скачать PNG" onClick={()=>save(chart.current!.getDataURL({pixelRatio:2,backgroundColor:'#fff'}),title+'.png')}><Icon id="download"/></button></>}
-<button title="Развернуть график" onClick={()=>dialog.current?.showModal()}><Icon id="expand"/></button></div></div>
-<div ref={canvas} className="plot" role="img" aria-label={title}/>
-<dialog ref={dialog} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}><FullChart props={{title,labels,series,unit,onPick}} dialog={dialog}/></dialog></div>
+import { LineChart, BarChart, ScatterChart, BoxplotChart } from 'echarts/charts'
+import {
+  GridComponent,
+  LegendComponent,
+  TooltipComponent,
+  DataZoomComponent,
+  MarkLineComponent,
+  MarkPointComponent,
+} from 'echarts/components'
+import { CanvasRenderer } from 'echarts/renderers'
+import { Icon, save } from './ui'
+import { date, fmt } from '../api/client'
+ec.use([
+  LineChart,
+  BarChart,
+  ScatterChart,
+  BoxplotChart,
+  GridComponent,
+  LegendComponent,
+  TooltipComponent,
+  DataZoomComponent,
+  MarkLineComponent,
+  MarkPointComponent,
+  CanvasRenderer,
+])
+type Entry =
+  number | null | number[] | { value: number | number[]; name?: string; itemStyle?: { color: string } }
+export type Series = {
+  name: string
+  data: Entry[]
+  type?: 'line' | 'bar' | 'scatter' | 'boxplot'
+  area?: boolean
+  dash?: boolean
+  color?: string
+  step?: boolean
+  marks?: (number | string)[]
+  points?: number[]
 }
-function FullChart({props,dialog}:{props:Props,dialog:React.RefObject<HTMLDialogElement|null>}){
- const [open,set]=useState(false)
- useEffect(()=>{const el=dialog.current!,obs=new MutationObserver(()=>set(el.open));obs.observe(el,{attributes:true,attributeFilter:['open']});return()=>obs.disconnect()},[])
- return open?<div className="full"><button className="close" title="Закрыть" onClick={()=>dialog.current?.close()}><Icon id="close"/></button><Chart {...props}/><small>Демо-данные · {props.unit}</small></div>:null
+type Props = {
+  title: string
+  labels?: string[]
+  series: Series[]
+  mini?: boolean
+  lead?: boolean
+  unit?: string
+  onPick?: (i: number) => void
+}
+export function line(name: string, data: (number | null)[], area = false): Series {
+  return { name, data, area }
+}
+export function Chart({ title, labels, series, mini, lead, unit, onPick }: Props) {
+  const canvas = useRef<HTMLDivElement>(null),
+    chart = useRef<ec.ECharts>(null),
+    dialog = useRef<HTMLDialogElement>(null)
+  const [zoom, set] = useState(false)
+  useEffect(() => {
+    const el = canvas.current!,
+      instance = ec.init(el, undefined, { height: el.clientHeight || 240, width: el.clientWidth || 300 })
+    chart.current = instance
+    const resize = new ResizeObserver(() => {
+      if (el.clientWidth) instance.resize({ width: el.clientWidth, height: el.clientHeight })
+    })
+    resize.observe(el)
+    return () => {
+      resize.disconnect()
+      instance.dispose()
+    }
+  }, [])
+  useEffect(() => {
+    const el = canvas.current!,
+      c = chart.current!,
+      css = getComputedStyle(el)
+    const colors = Array.from({ length: 6 }, (_, i) => css.getPropertyValue('--c' + i).trim())
+    const multi = series.length > 1 && !mini
+    const box = series[0]?.type === 'boxplot'
+    const format = (s: string) => (/^\d{4}-\d\d-\d\d$/.test(s) ? date(s) : s)
+    const axis = {
+      show: !mini,
+      axisTick: { show: false },
+      axisLine: { show: false },
+      axisLabel: { color: '#61697a', fontSize: 11, hideOverlap: true },
+    }
+    c.setOption(
+      {
+        color: lead ? [css.getPropertyValue('--second').trim()] : colors,
+        animationDuration: 240,
+        animation: !matchMedia('(prefers-reduced-motion: reduce)').matches,
+        textStyle: { fontFamily: 'Onest Variable, Arial' },
+        grid: mini
+          ? { top: 5, left: 1, right: 1, bottom: 3 }
+          : { top: 15, left: 22, right: 40, bottom: multi ? 50 : 9, containLabel: true },
+        legend: {
+          show: multi,
+          type: 'scroll',
+          bottom: 0,
+          itemHeight: 8,
+          itemWidth: 16,
+          textStyle: { fontSize: 12 },
+        },
+        tooltip: {
+          trigger: labels && !box ? 'axis' : 'item',
+          confine: true,
+          appendToBody: false,
+          renderMode: 'html',
+          transitionDuration: 0,
+          axisPointer: { type: 'line' },
+          valueFormatter: (v: number) => fmt(v, 4),
+          formatter: (params: any) => {
+            const list = Array.isArray(params) ? params : [params],
+              first = list[0]
+            if (!first) return ''
+            const heading = labels
+              ? format(String(first.axisValue ?? labels[first.dataIndex] ?? ''))
+              : first.name
+            return [
+              heading,
+              ...list
+                .filter((p: any) => p.value != null)
+                .map(
+                  (p: any) =>
+                    p.marker +
+                    ' ' +
+                    p.seriesName +
+                    '  ' +
+                    (Array.isArray(p.value)
+                      ? p.value.map((x: number) => fmt(x, 4)).join(' / ')
+                      : fmt(p.value, 4)) +
+                    (unit ? ' ' + unit : ''),
+                ),
+            ].join('<br>')
+          },
+        },
+        xAxis: {
+          ...axis,
+          type: labels ? 'category' : 'value',
+          scale: true,
+          data: labels,
+          boundaryGap: series.some((s) => s.type === 'bar') || box,
+          axisLabel: { ...axis.axisLabel, formatter: (s: string) => format(String(s)), interval: 'auto' },
+          splitLine: { show: false },
+        },
+        yAxis: {
+          ...axis,
+          type: 'value',
+          scale: true,
+          splitNumber: 4,
+          axisLabel: { ...axis.axisLabel, formatter: (v: number) => fmt(v, 4) },
+          splitLine: { lineStyle: { color: '#e6e9f0', type: 'dashed' } },
+        },
+        dataZoom: zoom ? [{ type: 'inside', filterMode: 'none', start: 40, end: 100 }] : [],
+        series: series.map((s) => ({
+          name: s.name,
+          data: s.data,
+          type: s.type || 'line',
+          symbol: 'circle',
+          showSymbol: labels?.length === 1,
+          symbolSize: s.type === 'scatter' ? 9 : 5,
+          step: s.step ? 'end' : false,
+          sampling: s.type || s.step || s.points ? undefined : 'lttb',
+          barMaxWidth: 56,
+          lineStyle: { width: mini ? 1.8 : 2.4, type: s.dash ? 'dashed' : 'solid' },
+          color: s.color,
+          areaStyle: s.area ? { opacity: mini ? 0.11 : 0.08 } : undefined,
+          markPoint: s.points
+            ? {
+                symbol: 'circle',
+                symbolSize: 9,
+                label: { show: false },
+                itemStyle: { color: '#d94b37' },
+                data: s.points.map((i) => ({ coord: [i, s.data[i]] })),
+              }
+            : undefined,
+          markLine: s.marks
+            ? {
+                silent: true,
+                symbol: 'none',
+                label: { show: false },
+                lineStyle: { color: '#818ba2' },
+                data: s.marks.map((v) => (typeof v === 'string' ? { xAxis: v } : { yAxis: v })),
+              }
+            : undefined,
+        })),
+      },
+      true,
+    )
+    c.off('click')
+    if (onPick) c.on('click', (p) => onPick(p.dataIndex))
+  })
+  function download() {
+    const bitmap = chart.current!.renderToCanvas({ pixelRatio: 2, backgroundColor: '#fff' })
+    const out = document.createElement('canvas')
+    out.width = bitmap.width
+    out.height = bitmap.height + 146
+    const ctx = out.getContext('2d')!
+    ctx.fillStyle = '#fff'
+    ctx.fillRect(0, 0, out.width, out.height)
+    ctx.fillStyle = '#17213a'
+    ctx.font = 'bold 30px Arial'
+    ctx.fillText(title, 28, 44, out.width - 56)
+    ctx.drawImage(bitmap, 0, 66)
+    ctx.font = '23px Arial'
+    ctx.fillStyle = '#535f78'
+    const period = labels?.[0]?.match(/^\d{4}-/) ? ' · ' + date(labels[0]) + ' — ' + date(labels.at(-1)!) : ''
+    ctx.fillText('Демонстрационные данные' + period, 28, out.height - 30, out.width - 56)
+    save(out.toDataURL(), title + '.png')
+  }
+  return (
+    <div className={mini ? 'mini' : 'chart'}>
+      <div className="bar">
+        {!mini && <h3>{title}</h3>}
+        <div className="tools">
+          {!mini && (
+            <>
+              <button
+                title={zoom ? 'Сбросить масштаб' : 'Увеличить масштаб'}
+                aria-pressed={zoom}
+                onClick={() => set(!zoom)}
+              >
+                <Icon id={zoom ? 'reset' : 'zoom'} />
+              </button>
+              <button title="Скачать PNG" onClick={download}>
+                <Icon id="download" />
+              </button>
+            </>
+          )}
+          <button title="Развернуть график" onClick={() => dialog.current?.showModal()}>
+            <Icon id="expand" />
+          </button>
+        </div>
+      </div>
+      <div ref={canvas} className="plot" role="img" aria-label={title} />
+      <dialog
+        ref={dialog}
+        onClick={(e) => {
+          if (e.target === dialog.current) dialog.current.close()
+        }}
+      >
+        <FullChart props={{ title, labels, series, unit, onPick }} dialog={dialog} />
+      </dialog>
+    </div>
+  )
+}
+function FullChart({ props, dialog }: { props: Props; dialog: React.RefObject<HTMLDialogElement | null> }) {
+  const [open, set] = useState(false)
+  useEffect(() => {
+    const el = dialog.current!,
+      obs = new MutationObserver(() => set(el.open))
+    obs.observe(el, { attributes: true, attributeFilter: ['open'] })
+    return () => obs.disconnect()
+  }, [])
+  return open ? (
+    <div className="full">
+      <button className="close" title="Закрыть" onClick={() => dialog.current?.close()}>
+        <Icon id="close" />
+      </button>
+      <Chart {...props} />
+      <small>Демо-данные · {props.unit}</small>
+    </div>
+  ) : null
 }

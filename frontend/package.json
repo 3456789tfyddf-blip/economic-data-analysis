@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "demo": "npm run build && node scripts/demo.mjs",
+    "test": "node tests/check.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
