@@ -177,7 +177,7 @@ export default function Overview() {
               title={['Основные показатели', 'Курсы валют', 'Драгоценные металлы'][i]}
               tools={<small>{['Ставка и объёмы', 'К рублю', 'Цена за грамм'][i]}</small>}
             >
-              <div className="grid4">
+              <div className={i === 0 ? 'macro-grid' : 'grid4'}>
                 {catalog
                   .filter((c) => c.group === i)
                   .map((c) => (
