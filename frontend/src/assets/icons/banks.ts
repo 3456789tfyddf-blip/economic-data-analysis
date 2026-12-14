@@ -34,7 +34,7 @@ const files: Readonly<Partial<Record<string, string>>> = {
   'Абсолют Банк': 'absolut-bank.svg',
 }
 
-export function bankIcon(name: string, border = '#8b9db6') {
+export function bankIcon(name: string, border = 'none') {
   const logo = logos[`./bank-logos/${files[name]}`]
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
     <clipPath id="badge"><circle cx="16" cy="16" r="13"/></clipPath>

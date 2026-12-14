@@ -81,7 +81,9 @@ try {
   console.log((await csv).suggestedFilename())
   await page.getByText('Курсы валют', { exact: true }).scrollIntoViewIfNeeded()
   await snap('currencies')
-  const grouping = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Группировка банков' }) })
+  const grouping = page
+    .locator('section')
+    .filter({ has: page.getByRole('heading', { name: 'Группировка банков' }) })
   const summaries = grouping.locator('.notes p')
   await wait('Активы (X) и капитал (Y), млрд ₽')
   assert.equal(await summaries.count(), 3)
@@ -102,6 +104,16 @@ try {
   await snap('mobile')
   await click('Анализ')
   await wait('Корреляции')
+  const headings = await page.locator('section h2').allTextContents()
+  assert.equal(headings[headings.indexOf('Лаговый анализ') - 1], 'Распределение')
+  const anomalies = page.locator('section').filter({ hasText: 'Поиск аномалий' })
+  const searchMode = anomalies.getByLabel('Что искать')
+  assert.equal(await anomalies.locator('.numbers b').count(), 4)
+  await anomalies.getByText('1 из 60', { exact: true }).waitFor()
+  await anomalies.getByText('Выше среднего', { exact: true }).waitFor()
+  await searchMode.selectOption({ label: 'Необычные значения' })
+  await anomalies.getByText('0 из 61', { exact: true }).waitFor()
+  await searchMode.selectOption({ label: 'Резкие изменения' })
   await snap('research-small')
   await page.setViewportSize({ width: 1366, height: 840 })
   await page.getByLabel('Коэффициент', { exact: true }).selectOption('Спирмен')
@@ -127,6 +139,27 @@ try {
   await click('Обучить модели')
   await wait('Качество моделей')
   await snap('forecast')
+  const bars = page.locator('.plot-bars canvas')
+  const palettes = new Set()
+  for (let i = 0; i < 6; i++) {
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('.plot-bars canvas')
+      const style = getComputedStyle(canvas)
+      const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data
+      return ['--c0', '--c1'].every(token => {
+        const rgb = parseInt(style.getPropertyValue(token).trim().slice(1), 16)
+        let matches = 0
+        for (let j = 0; j < pixels.length; j += 4) {
+          if ((pixels[j] << 16 | pixels[j + 1] << 8 | pixels[j + 2]) === rgb && ++matches > 100) return true
+        }
+        return false
+      })
+    })
+    palettes.add(await bars.evaluate(el => getComputedStyle(el).getPropertyValue('--c0')))
+    await palette.click()
+    if (i % 3 === 2) await theme.click()
+  }
+  assert.equal(palettes.size, 6)
   await page.getByLabel('Показатель', { exact: true }).selectOption('USD')
   await page.getByLabel('Шаг', { exact: true }).selectOption('День')
   await click('Расширенные настройки')
@@ -135,10 +168,15 @@ try {
   await page.getByLabel('Горизонт, наблюдений').blur()
   await click('Обучить модели')
   await wait('Прогноз · Доллар США')
-  await page.getByLabel('Только лучшая модель').check()
-  await page.getByLabel('Диапазон', { exact: true }).selectOption('Прогноз')
-  await page.getByLabel('Модель', { exact: true }).selectOption('Random Forest')
-  await page.getByText('Анализ ошибок', { exact: true }).scrollIntoViewIfNeeded()
+  const forecast = page.locator('section').filter({ hasText: 'Прогноз · Доллар США' })
+  await forecast.locator('.chart').getByLabel('Диапазон', { exact: true }).selectOption('Прогноз')
+  const widths = await forecast
+    .locator('.chart + .tableBox th')
+    .evaluateAll((cells) => cells.map((c) => c.clientWidth))
+  assert.equal(widths.length, 6)
+  assert.ok(Math.max(...widths) - Math.min(...widths) <= 1)
+  assert.equal(await page.locator('h2').filter({ hasText: 'Анализ ошибок ·' }).count(), 5)
+  await page.getByText('Анализ ошибок · Random Forest', { exact: true }).scrollIntoViewIfNeeded()
   await snap('errors')
   await page.setViewportSize({ width: 375, height: 800 })
   await snap('forecast-small')

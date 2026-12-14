@@ -165,7 +165,7 @@ export function Picker({
 }) {
   const [q, search] = useState(''),
     [open, show] = useState(false)
-  const name = (id: string) => (items ? id : meta(id).short)
+  const name = (id: string) => (items ? id : `${meta(id).name} (${id})`)
   const options = items
     ? [items]
     : groups.map((_, g) => catalog.filter((c) => c.group === g).map((c) => c.id))
@@ -218,7 +218,7 @@ export function Picker({
                 {!items && <small>{groups[g]}</small>}
                 {arr.map((id) => (
                   <button key={id} aria-pressed={ids.includes(id)} onClick={() => toggle(id)}>
-                    {items ? id : meta(id).name + ' (' + id + ')'}
+                    {name(id)}
                     {ids.includes(id) && <Icon id="tick" />}
                   </button>
                 ))}
@@ -243,6 +243,7 @@ export function Table({
   rows,
   title,
   size = 8,
+  equalColumns,
   reverse = false,
   renderFirstCell,
 }: {
@@ -250,6 +251,7 @@ export function Table({
   rows: Cell[][]
   title: string
   size?: number
+  equalColumns?: boolean
   reverse?: boolean
   renderFirstCell?: (value: Cell) => ReactNode
 }) {
@@ -296,7 +298,7 @@ export function Table({
         </button>
       </div>
       <div className="scroll">
-        <table>
+        <table style={equalColumns ? { tableLayout: 'fixed', minWidth: cols.length * 190 } : undefined}>
           <thead>
             <tr>
               {cols.map((c, i) => (
@@ -319,7 +321,7 @@ export function Table({
             {data.slice(p * size, p * size + size).map((r, i) => (
               <tr key={i}>
                 {r.map((v, j) => (
-                  <td key={j}>
+                  <td key={j} className={typeof v === 'string' && v !== '—' ? 'cell-text' : undefined}>
                     {j === 0 && renderFirstCell
                       ? renderFirstCell(v)
                       : typeof v === 'number'

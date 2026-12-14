@@ -16,7 +16,7 @@ export type Setup = typeof defaults & {
   horizon: number
   selected: string[]
 }
-type Model = { predict: (x: number[]) => number; weights?: number[]; bias?: number }
+type Model = { predict: (x: number[]) => number }
 const dot = (x: number[], b: number[]) => sum(x.map((v, i) => v * b[i]))
 // Демо-реализация для локального режима. Признаки упорядочены от свежих к старым.
 function linear(X: number[][], y: number[]): Model {
@@ -35,7 +35,7 @@ function linear(X: number[][], y: number[]): Model {
     for (let j = 0; j < a.length; j++) if (i !== j) a[j] = a[j].map((n, k) => n - a[i][k] * a[j][i])
   }
   const [bias, ...weights] = a.map((r) => r.at(-1)!)
-  return { bias, weights, predict: (x) => dot(x, weights) + bias }
+  return { predict: (x) => dot(x, weights) + bias }
 }
 function ensemble(X: number[][], y: number[], opts: Setup, boost: boolean): Model {
   let seed = 414
@@ -43,7 +43,7 @@ function ensemble(X: number[][], y: number[], opts: Setup, boost: boolean): Mode
     seed = (seed * 16807) % 2147483647
     return seed / 2147483647
   }
-  const importance = X[0].map(() => 0),
+  const featureCount = X[0].length,
     base = boost ? mean(y) : 0,
     scale = boost ? opts.rate : 1 / opts.trees
   const target = y.map((v) => v - base),
@@ -56,9 +56,9 @@ function ensemble(X: number[][], y: number[], opts: Setup, boost: boolean): Mode
     let gain = 0,
       feature = 0,
       cut = 0
-    const offset = Math.floor(random() * importance.length)
-    for (let j = 0; j < (boost ? importance.length : Math.ceil(Math.sqrt(importance.length))); j++) {
-      const f = (offset + j) % importance.length
+    const offset = Math.floor(random() * featureCount)
+    for (let j = 0; j < (boost ? featureCount : Math.ceil(Math.sqrt(featureCount))); j++) {
+      const f = (offset + j) % featureCount
       let lo = Infinity,
         hi = -Infinity
       for (const i of ids) {
@@ -86,7 +86,6 @@ function ensemble(X: number[][], y: number[], opts: Setup, boost: boolean): Mode
       }
     }
     if (!gain) return () => avg
-    importance[feature] += gain
     const a = grow(
         ids.filter((i) => X[i][feature] <= cut),
         depth - 1,
@@ -103,7 +102,6 @@ function ensemble(X: number[][], y: number[], opts: Setup, boost: boolean): Mode
     return tree
   })
   return {
-    weights: importance.map((x) => (100 * x) / (sum(importance) || 1)),
     predict: (x) => base + scale * sum(trees.map((t) => t(x))),
   }
 }
@@ -147,8 +145,6 @@ export function calculate(o: Setup) {
         mae: mean(errors.map(Math.abs)),
         rmse: Math.sqrt(mean(errors.map((e) => e ** 2))),
         future: history.slice(v.length),
-        weights: final.weights,
-        bias: final.bias,
       }
     })
   const baseline = results[0].mae

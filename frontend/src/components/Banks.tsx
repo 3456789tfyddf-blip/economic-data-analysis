@@ -16,7 +16,12 @@ export default function Banks({ period }: { period: Period }) {
   const rows = banks.map((_, i) => metrics.map((_, j) => bank(i, report, j)))
   const features = rows.map(([assets, capital]) => [assets, capital])
   const k = Number(count)
-  const { data: labels, isFetching, error, refetch } = useQuery({
+  const {
+    data: labels,
+    isFetching,
+    error,
+    refetch,
+  } = useQuery({
     queryKey: ['bank-groups', report, k],
     enabled: Boolean(report),
     queryFn: () => mock(() => cluster(features, k)),
@@ -58,7 +63,17 @@ export default function Banks({ period }: { period: Period }) {
           cols={['Банк', ...metrics]}
           renderFirstCell={(name) => (
             <span className="bank-name">
-              <img src={bankIcon(String(name))} width={22} height={22} alt="" />
+              <img
+                src={bankIcon(String(name))}
+                width={22}
+                height={22}
+                style={{
+                  outlineColor: labels
+                    ? 'var(--c' + labels[banks.indexOf(String(name))] + ')'
+                    : 'var(--border)',
+                }}
+                alt=""
+              />
               {name}
             </span>
           )}

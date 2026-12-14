@@ -137,6 +137,8 @@ function Results({ ids, dates, daily }: Sample) {
     s = sd(obs),
     scores = obs.map((n) => (s ? (n - m) / s : 0))
   const out = scores.map((n, i) => (Math.abs(n) >= threshold ? i : -1)).filter((i) => i >= 0)
+  const scoreUnit = zmode === changes && chosen === 'RATE' ? 'п. п.' : unitLabel(chosen)
+  const maxScore = Math.max(...scores.map(Math.abs))
   const norm = (a: number[]) => {
     const m = mean(a),
       s = sd(a)
@@ -157,7 +159,10 @@ function Results({ ids, dates, daily }: Sample) {
       >
         <Chart
           title={mode}
-          axisNames={{ x: 'Дата', y: mode === 'Индекс 100' ? 'Индекс (начало = 100)' : 'Изменение к началу, %' }}
+          axisNames={{
+            x: 'Дата',
+            y: mode === 'Индекс 100' ? 'Индекс (начало = 100)' : 'Изменение к началу, %',
+          }}
           labels={dates}
           series={raw.map((row, i) => ({
             ...line(names[i], index(row, mode !== 'Индекс 100')),
@@ -296,6 +301,17 @@ function Results({ ids, dates, daily }: Sample) {
           ])}
         />
       </Section>
+      <Section
+        title="Распределение"
+        tools={<Select label="Показатель" options={options} value={dist} set={setDist} />}
+      >
+        <Distribution name={label(dist)} unit={unitLabel(dist)} v={raw[ids.indexOf(dist)]} />
+        <Table
+          title="Данные распределения"
+          cols={['Дата', label(dist)]}
+          rows={dates.map((d, i) => [d, raw[ids.indexOf(dist)][i]])}
+        />
+      </Section>
       <Section title="Лаговый анализ">
         <div className="fields">
           {pair.map((idx, j) => (
@@ -335,10 +351,7 @@ function Results({ ids, dates, daily }: Sample) {
                 type: 'bar',
                 data: lags.map((l) =>
                   isFinite(l.r)
-                    ? {
-                        value: +l.r.toFixed(4),
-                        itemStyle: { color: l.k === active ? '#e37433' : l.r < 0 ? '#cc5064' : '#345ce9' },
-                      }
+                    ? { value: +l.r.toFixed(4), selected: l.k === active, negative: l.r < 0 }
                     : null,
                 ),
               },
@@ -366,8 +379,29 @@ function Results({ ids, dates, daily }: Sample) {
       <Section title="Поиск аномалий">
         <div className="fields">
           <Select label="Показатель" options={options} value={chosen} set={choose} />
-          <Select label="Анализ" options={[levels, changes]} value={zmode} set={setZMode} />
-          <Num label="Порог |Z|" min={1} max={4} step={0.1} value={threshold} set={setZ} />
+          <Select
+            label="Что искать"
+            options={[
+              [levels, 'Необычные значения'],
+              [changes, 'Резкие изменения'],
+            ]}
+            value={zmode}
+            set={setZMode}
+          />
+          <Num label="Порог аномальности (σ)" min={1} max={4} step={0.1} value={threshold} set={setZ} />
+        </div>
+        <div className="numbers anomaly-stats">
+          {[
+            [zmode === changes ? 'Среднее изменение' : 'Среднее значение', fmt(m, 3) + ' ' + scoreUnit],
+            ['Стандартное отклонение', fmt(s, 3) + ' ' + (chosen === 'RATE' ? 'п. п.' : scoreUnit)],
+            ['Найдено аномалий', s ? out.length + ' из ' + obs.length : '—'],
+            ['Максимальное отклонение', s ? fmt(maxScore) + ' σ' : '—'],
+          ].map(([title, value]) => (
+            <div key={title}>
+              <small>{title}</small>
+              <b>{value}</b>
+            </div>
+          ))}
         </div>
         {s ? (
           <>
@@ -379,16 +413,24 @@ function Results({ ids, dates, daily }: Sample) {
                 series={[{ ...line(name(chosen), zraw.slice(-zd.length)), points: out }]}
               />
               <Chart
-                title="Z-score"
+                title="Отклонение от среднего (Z-score)"
                 axisNames={{ x: 'Дата', y: 'Отклонение от среднего\nв ст. откл.' }}
                 labels={zd}
-                series={[{ ...line('Z', scores), marks: [threshold, -threshold], points: out }]}
+                series={[{ ...line('Z', scores), threshold, points: out }]}
               />
             </div>
             <p>
-              Z = (значение − среднее) / стандартное отклонение. Найдено {out.length} из {obs.length} (
-              {fmt((100 * out.length) / obs.length)}%). Максимум |Z| ={' '}
-              {fmt(Math.max(...scores.map(Math.abs)))}.
+              {zmode === changes
+                ? 'Z = (изменение за ' +
+                  (daily ? 'день' : 'месяц') +
+                  ' − среднее изменение) / стандартное отклонение изменений.'
+                : 'Z = (значение − среднее значение) / стандартное отклонение.'}{' '}
+              Штриховка показывает зоны аномалий (|Z| ≥ {fmt(threshold)}).{' '}
+              {out.length
+                ? 'Ромбами отмечены аномалии на обоих графиках (' +
+                  fmt((100 * out.length) / obs.length) +
+                  '% наблюдений).'
+                : 'При выбранном пороге аномалий нет.'}
             </p>
             <Table
               title="Аномальные наблюдения"
@@ -400,7 +442,7 @@ function Results({ ids, dates, daily }: Sample) {
                   zraw[j],
                   j ? zraw[j] - zraw[j - 1] : '—',
                   scores[i],
-                  scores[i] > 0 ? 'Выше' : 'Ниже',
+                  scores[i] > 0 ? 'Выше среднего' : 'Ниже среднего',
                 ]
               })}
             />
@@ -408,17 +450,6 @@ function Results({ ids, dates, daily }: Sample) {
         ) : (
           <Alert text="Ряд постоянный. Стандартное отклонение равно нулю, Z-score не определён." />
         )}
-      </Section>
-      <Section
-        title="Распределение"
-        tools={<Select label="Показатель" options={options} value={dist} set={setDist} />}
-      >
-        <Distribution name={label(dist)} unit={unitLabel(dist)} v={raw[ids.indexOf(dist)]} />
-        <Table
-          title="Данные распределения"
-          cols={['Дата', label(dist)]}
-          rows={dates.map((d, i) => [d, raw[ids.indexOf(dist)][i]])}
-        />
       </Section>
     </>
   )

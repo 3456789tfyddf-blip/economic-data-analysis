@@ -7,6 +7,7 @@ import {
   TooltipComponent,
   DataZoomComponent,
   MarkLineComponent,
+  MarkAreaComponent,
   MarkPointComponent,
 } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
@@ -22,11 +23,15 @@ ec.use([
   TooltipComponent,
   DataZoomComponent,
   MarkLineComponent,
+  MarkAreaComponent,
   MarkPointComponent,
   CanvasRenderer,
 ])
 type Entry =
-  number | null | number[] | { value: number | number[]; name?: string; itemStyle?: { color: string } }
+  | number
+  | null
+  | number[]
+  | { value: number | number[]; name?: string; selected?: boolean; negative?: boolean }
 export type Series = {
   name: string
   data: Entry[]
@@ -38,9 +43,13 @@ export type Series = {
   symbolSize?: number
   step?: boolean
   marks?: (number | string)[]
+  threshold?: number
   points?: number[]
 }
 type Props = {
+  className?: string
+  controls?: React.ReactNode
+  labeledBars?: boolean
   title: string
   labels?: string[]
   series: Series[]
@@ -54,24 +63,55 @@ type Props = {
 export function line(name: string, data: (number | null)[], area = false): Series {
   return { name, data, area }
 }
-export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBothAxes, axisNames }: Props) {
+function stripedArea(color: string) {
+  const image = document.createElement('canvas')
+  image.width = image.height = 9
+  const ctx = image.getContext('2d')!
+  ctx.fillStyle = color
+  ctx.globalAlpha = 0.08
+  ctx.fillRect(0, 0, 9, 9)
+  ctx.globalAlpha = 0.35
+  ctx.strokeStyle = color
+  for (const x of [-9, 0, 9]) {
+    ctx.moveTo(x, 9)
+    ctx.lineTo(x + 9, 0)
+  }
+  ctx.stroke()
+  return { image, repeat: 'repeat' }
+}
+export function Chart({
+  className,
+  title,
+  labels,
+  series,
+  mini,
+  lead,
+  unit,
+  onPick,
+  zoomBothAxes,
+  axisNames,
+  controls,
+  labeledBars,
+}: Props) {
   const canvas = useRef<HTMLDivElement>(null),
     chart = useRef<ec.ECharts>(null),
     dialog = useRef<HTMLDialogElement>(null)
   const [zoom, set] = useState(false)
+  const [compact, setCompact] = useState(false)
   useEffect(() => {
     const el = canvas.current!,
       instance = ec.init(el, undefined, { height: el.clientHeight || 240, width: el.clientWidth || 300 })
     chart.current = instance
     const resize = new ResizeObserver(() => {
       if (el.clientWidth) instance.resize({ width: el.clientWidth, height: el.clientHeight })
+      if (labeledBars) setCompact(el.clientWidth < 88 * (labels?.length ?? 0) + 100)
     })
     resize.observe(el)
     return () => {
       resize.disconnect()
       instance.dispose()
     }
-  }, [])
+  }, [labeledBars, labeledBars && labels?.length])
   useEffect(() => {
     const el = canvas.current!,
       c = chart.current!,
@@ -82,13 +122,43 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBot
       paper = color('--paper'),
       border = color('--border'),
       reference = color('--chart-reference')
-    const colors = Array.from({ length: 6 }, (_, i) => color('--c' + i))
+    const colors = Array.from({ length: 5 }, (_, i) => color('--c' + i))
+    const hatch = () => ({ color: paper, dashArrayX: [1, 0], dashArrayY: [1.5, 5], rotation: -Math.PI / 4 })
+    const symbols = ['circle', 'diamond', 'rect', 'triangle', 'roundRect']
+    const strokes = ['solid', [10, 4], [3, 3], [12, 4, 2, 4], [6, 3, 2, 3]]
+    const pointStyle = (point: Entry, s: Series, index: number) => {
+      if (!point || typeof point !== 'object' || Array.isArray(point)) return point
+      if (s.symbolImage && point.name) {
+        return { ...point, symbol: 'image://' + s.symbolImage(point.name, colors[index]) }
+      }
+      if (s.type !== 'bar') return point
+      return {
+        value: point.value,
+        itemStyle: {
+          color: colors[point.negative ? 1 : 0],
+          decal: point.selected ? hatch() : undefined,
+          borderWidth: point.selected ? 2 : 0,
+          borderColor: text,
+        },
+      }
+    }
     const multi = series.length > 1 && !mini
     const box = series[0]?.type === 'boxplot'
+    const threshold = series[0]?.threshold
+    const bound = threshold
+      ? Math.ceil(
+          series[0].data.reduce<number>(
+            (max, v) => (typeof v === 'number' ? Math.max(max, Math.abs(v) + 0.25) : max),
+            threshold + 0.5,
+          ),
+        )
+      : undefined
     const xName = axisNames?.x,
       yName = axisNames?.y
     const axisNameStyle = { color: text, fontSize: 12, fontWeight: 500, lineHeight: 16 }
-    const zoomRange = zoomBothAxes ? { xAxisIndex: 0, yAxisIndex: 0, start: 0, end: 40 } : { start: 40, end: 100 }
+    const zoomRange = zoomBothAxes
+      ? { xAxisIndex: 0, yAxisIndex: 0, start: 0, end: 40 }
+      : { start: 40, end: 100 }
     const format = (s: string) => (/^\d{4}-\d\d-\d\d$/.test(s) ? date(s) : s)
     const axis = {
       show: !mini,
@@ -106,7 +176,7 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBot
         grid: mini
           ? { top: 5, left: 1, right: 1, bottom: 3 }
           : {
-              top: 15,
+              top: labeledBars ? (compact ? 65 : 28) : 15,
               left: yName ? 39 + yName.split('\n').length * 16 : 22,
               right: 40,
               bottom: (multi ? 50 : 9) + (xName ? 10 + xName.split('\n').length * 16 : 0),
@@ -116,8 +186,8 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBot
           show: multi,
           type: 'scroll',
           bottom: 0,
-          itemHeight: 8,
-          itemWidth: 16,
+          itemHeight: 10,
+          itemWidth: 24,
           textStyle: { color: text, fontSize: 12 },
           inactiveColor: muted,
           pageTextStyle: { color: muted },
@@ -172,64 +242,108 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBot
           scale: true,
           data: labels,
           boundaryGap: series.some((s) => s.type === 'bar') || box,
-          axisLabel: { ...axis.axisLabel, formatter: (s: string) => format(String(s)), interval: 'auto' },
+          axisLabel: labeledBars
+            ? {
+                ...axis.axisLabel,
+                interval: 0,
+                hideOverlap: false,
+                rotate: compact ? 65 : 0,
+                formatter: (s: string) => s.replace(' ', '\n'),
+              }
+            : { ...axis.axisLabel, formatter: (s: string) => format(String(s)), interval: 'auto' },
           splitLine: { show: false },
         },
         yAxis: {
           ...axis,
+          min: bound ? -bound : undefined,
+          max: bound,
           name: yName,
           nameLocation: 'middle',
           nameRotate: 90,
           nameGap: 52,
           nameTextStyle: axisNameStyle,
           type: 'value',
-          scale: true,
+          scale: !labeledBars,
           splitNumber: 4,
           axisLabel: { ...axis.axisLabel, formatter: (v: number) => fmt(v, 4) },
           splitLine: { lineStyle: { color: color('--row-border'), type: 'dashed' } },
         },
         dataZoom: zoom ? [{ type: 'inside', filterMode: 'none', ...zoomRange }] : [],
-        series: series.map((s, index) => ({
-          name: s.name,
-          data: s.symbolImage
-            ? s.data.map((point) => {
-                if (!point || typeof point !== 'object' || Array.isArray(point) || !point.name) return point
-                return {
-                  ...point,
-                  symbol: 'image://' + s.symbolImage!(point.name, colors[index % colors.length]),
+        series: series.map((s, index) => {
+          const seriesColor = s.colorToken
+            ? color(s.colorToken)
+            : lead
+              ? color('--second')
+              : colors[index % colors.length]
+          const slot = colors.indexOf(seriesColor)
+          const marks = s.threshold ? [s.threshold, -s.threshold] : s.marks
+          return {
+            name: s.name,
+            data:
+              s.symbolImage || s.type === 'bar' ? s.data.map((point) => pointStyle(point, s, index)) : s.data,
+            type: s.type || 'line',
+            symbol: s.symbolImage ? 'circle' : (symbols[slot] ?? 'circle'),
+            showSymbol: labels?.length === 1 || !!(s.dash && labels && s.colorToken),
+            symbolSize: s.symbolSize ?? (s.type === 'scatter' ? 9 : 5),
+            step: s.step ? 'end' : false,
+            sampling: s.type || s.step || s.points ? undefined : 'lttb',
+            barMaxWidth: 56,
+            label: labeledBars
+              ? {
+                  show: true,
+                  position: 'top',
+                  color: text,
+                  fontSize: 11,
+                  rotate: compact ? 90 : 0,
+                  align: compact ? 'left' : 'center',
+                  verticalAlign: compact ? 'middle' : 'bottom',
+                  formatter: ({ value }: { value: number }) => fmt(Number(value.toPrecision(4)), 6),
                 }
-              })
-            : s.data,
-          type: s.type || 'line',
-          symbol: 'circle',
-          showSymbol: labels?.length === 1,
-          symbolSize: s.symbolSize ?? (s.type === 'scatter' ? 9 : 5),
-          step: s.step ? 'end' : false,
-          sampling: s.type || s.step || s.points ? undefined : 'lttb',
-          barMaxWidth: 56,
-          lineStyle: { width: mini ? 1.8 : 2.4, type: s.dash ? 'dashed' : 'solid' },
-          color: s.colorToken && color(s.colorToken),
-          itemStyle: s.type === 'boxplot' ? { color: paper, borderColor: colors[0] } : undefined,
-          areaStyle: s.area ? { opacity: mini ? 0.11 : 0.08 } : undefined,
-          markPoint: s.points
-            ? {
-                symbol: 'circle',
-                symbolSize: 9,
-                label: { show: false },
-                itemStyle: { color: color('--chart-anomaly') },
-                data: s.points.map((i) => ({ coord: [i, s.data[i]] })),
-              }
-            : undefined,
-          markLine: s.marks
-            ? {
-                silent: true,
-                symbol: 'none',
-                label: { show: false },
-                lineStyle: { color: reference },
-                data: s.marks.map((v) => (typeof v === 'string' ? { xAxis: v } : { yAxis: v })),
-              }
-            : undefined,
-        })),
+              : undefined,
+            lineStyle: {
+              width: mini ? 1.8 : 2.4,
+              type: s.dash ? 'dashed' : multi && labels && !s.colorToken ? strokes[slot] : 'solid',
+            },
+            color: seriesColor,
+            itemStyle:
+              s.type === 'boxplot'
+                ? { color: paper, borderColor: colors[0] }
+                : s.type === 'bar' && index % 2 === 1
+                  ? { decal: hatch() }
+                  : undefined,
+            areaStyle: s.area ? { opacity: mini ? 0.11 : 0.08 } : undefined,
+            markPoint: s.points
+              ? {
+                  symbol: 'diamond',
+                  symbolSize: 12,
+                  label: { show: false },
+                  itemStyle: { color: color('--chart-anomaly'), borderColor: paper, borderWidth: 1.5 },
+                  data: s.points.map((i) => ({ coord: [i, s.data[i]] })),
+                }
+              : undefined,
+            markArea:
+              s.threshold && bound
+                ? {
+                    silent: true,
+                    z: 0,
+                    itemStyle: { color: stripedArea(color('--chart-anomaly')) },
+                    data: [
+                      [{ yAxis: s.threshold }, { yAxis: bound }],
+                      [{ yAxis: -bound }, { yAxis: -s.threshold }],
+                    ],
+                  }
+                : undefined,
+            markLine: marks
+              ? {
+                  silent: true,
+                  symbol: 'none',
+                  label: { show: false },
+                  lineStyle: { color: s.threshold ? color('--chart-anomaly') : reference },
+                  data: marks.map((v) => (typeof v === 'string' ? { xAxis: v } : { yAxis: v })),
+                }
+              : undefined,
+          }
+        }),
       },
       true,
     )
@@ -256,13 +370,18 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBot
     ctx.fillText('Демонстрационные данные' + period, 28, out.height - 30, out.width - 56)
     save(out.toDataURL(), title + '.png')
   }
-  const description = [title, axisNames?.x && 'Ось X. ' + axisNames.x, axisNames?.y && 'Ось Y. ' + axisNames.y]
+  const description = [
+    title,
+    axisNames?.x && 'Ось X. ' + axisNames.x,
+    axisNames?.y && 'Ось Y. ' + axisNames.y,
+  ]
     .filter(Boolean)
     .join(' · ')
   return (
-    <div className={mini ? 'mini' : 'chart'}>
-      <div className="bar">
+    <div className={mini ? 'mini' : className ? 'chart ' + className : 'chart'}>
+      <div className={controls ? 'bar chart-controls' : 'bar'}>
         {!mini && <h3>{title}</h3>}
+        {controls}
         <div className="tools">
           {!mini && (
             <>
@@ -285,7 +404,7 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBot
       </div>
       <div
         ref={canvas}
-        className={axisNames ? 'plot plot-with-axis-names' : 'plot'}
+        className={labeledBars ? 'plot plot-bars' : axisNames ? 'plot plot-with-axis-names' : 'plot'}
         role="img"
         aria-label={description}
       />
@@ -295,7 +414,10 @@ export function Chart({ title, labels, series, mini, lead, unit, onPick, zoomBot
           if (e.target === dialog.current) dialog.current.close()
         }}
       >
-        <FullChart props={{ title, labels, series, unit, onPick, zoomBothAxes, axisNames }} dialog={dialog} />
+        <FullChart
+          props={{ title, labels, series, unit, onPick, zoomBothAxes, axisNames, controls, labeledBars }}
+          dialog={dialog}
+        />
       </dialog>
     </div>
   )

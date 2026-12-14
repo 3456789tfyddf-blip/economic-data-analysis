@@ -141,10 +141,6 @@ export default function Forecast() {
               }
             />
           )}
-          <small>
-            Демонстрационный расчёт в браузере. Курсы приводятся к единице валюты. Дневной ряд моделирует
-            будние дни без учёта праздников.
-          </small>
         </div>
       </Section>
       {busy ? (
@@ -187,14 +183,8 @@ function Output({ data }: { data: Result }) {
   const { o, v, split, dates, results, futureDates, baseline } = data,
     best = results[0],
     c = meta(o.id)
-  const [choice, choose] = useState(best.model),
-    [metric, change] = useState('MAE'),
-    [scope, show] = useState('Весь период'),
-    [only, setOnly] = useState(false)
-  const r = results.find((a) => a.model === choice)!,
-    truth = v.slice(split),
-    low = Math.min(...truth, ...r.test),
-    high = Math.max(...truth, ...r.test)
+  const [scope, show] = useState('Весь период')
+  const truth = v.slice(split)
   const offset = scope === 'Тестирование' ? split : scope === 'Прогноз' ? Math.max(0, v.length - 12) : 0,
     stop = scope === 'Тестирование' ? v.length : v.length + o.horizon
   const labels = [...dates, ...futureDates].slice(offset, stop)
@@ -205,10 +195,11 @@ function Output({ data }: { data: Result }) {
       marks: [dates[split], dates.at(-1)!].filter((d) => labels.includes(d)),
     },
   ]
-  for (const [i, m] of (only ? [best] : results).entries()) {
+  for (const [i, m] of results.entries()) {
     const colorToken = `--c${i}` as const
     const blank = Array(split).fill(null)
-    if (scope !== 'Прогноз') series.push({ ...line(m.model, [...blank, ...m.test].slice(offset)), colorToken })
+    if (scope !== 'Прогноз')
+      series.push({ ...line(m.model, [...blank, ...m.test].slice(offset)), colorToken })
     if (scope !== 'Тестирование')
       series.push({
         ...line(m.model, [...Array(v.length - 1).fill(null), v.at(-1), ...m.future].slice(offset)),
@@ -232,19 +223,27 @@ function Output({ data }: { data: Result }) {
             </div>
           ))}
         </div>
-        <div className="fields">
-          <Select
-            label="Диапазон"
-            value={scope}
-            set={show}
-            options={['Весь период', 'Тестирование', 'Прогноз']}
-          />
-          <label className="check">
-            <input type="checkbox" checked={only} onChange={() => setOnly(!only)} />
-            Только лучшая модель
-          </label>
-        </div>
-        <Chart title={c.name + ', ' + c.unit} labels={labels} series={series} unit={c.unit} />
+        <Chart
+          className="forecast-chart"
+          title={c.name + ', ' + c.unit}
+          labels={labels}
+          series={series}
+          unit={c.unit}
+          controls={
+            <Select
+              label="Диапазон"
+              value={scope}
+              set={show}
+              options={['Весь период', 'Тестирование', 'Прогноз']}
+            />
+          }
+        />
+        <Table
+          equalColumns
+          title={'Будущие значения, ' + c.unit + ' · первой указана лучшая модель'}
+          cols={['Дата', ...results.map((m) => m.model)]}
+          rows={futureDates.map((d, i) => [d, ...results.map((m) => m.future[i])])}
+        />
         <p>
           Обучение с {date(dates[0])}, тест с {date(dates[split])}, прогноз с {date(futureDates[0])}{' '}
           (пунктир).{' '}
@@ -253,10 +252,7 @@ function Output({ data }: { data: Result }) {
             : 'Минимальная ошибка у модели «' + best.model + '».'}
         </p>
       </Section>
-      <Section
-        title="Качество моделей"
-        tools={<Select label="Метрика" value={metric} set={change} options={['MAE', 'RMSE']} />}
-      >
+      <Section title="Качество моделей">
         <div className="grid2">
           <Table
             title={'Ошибки, ' + c.unit}
@@ -264,10 +260,12 @@ function Output({ data }: { data: Result }) {
             rows={results.map((m) => [m.model, m.mae, m.rmse])}
           />
           <Chart
-            title={metric + ', ' + c.unit}
+            title={'MAE и RMSE, ' + c.unit}
+            labeledBars
             labels={results.map((m) => m.model)}
             series={[
-              { type: 'bar', name: metric, data: results.map((m) => (metric === 'MAE' ? m.mae : m.rmse)) },
+              { type: 'bar', name: 'MAE', data: results.map((m) => m.mae) },
+              { type: 'bar', name: 'RMSE', data: results.map((m) => m.rmse) },
             ]}
           />
         </div>
@@ -276,59 +274,36 @@ function Output({ data }: { data: Result }) {
           на крупные промахи. Меньше — лучше.
         </p>
       </Section>
-      <Section
-        title="Анализ ошибок"
-        tools={<Select label="Модель" value={choice} set={choose} options={results.map((m) => m.model)} />}
-      >
-        <Chart
-          title={'Факт − прогноз, ' + c.unit}
-          labels={dates.slice(split)}
-          series={[{ ...line('Остаток', r.errors), marks: [0] }]}
-        />
-        <div className="grid2">
-          <Histogram title="Распределение остатков" v={r.errors} />
-          <Chart
-            title={'Факт (X) и прогноз (Y), ' + c.unit}
-            series={[
-              { name: 'Тест', type: 'scatter', data: truth.map((x, i) => [x, r.test[i]]) },
-              {
-                name: 'Идеальный прогноз',
-                data: [
-                  [low, low],
-                  [high, high],
-                ],
-                dash: true,
-              },
-            ]}
-          />
-        </div>
-      </Section>
-      <Section title="Важность признаков">
-        {results.map((m) =>
-          m.weights ? (
+      {results.map((r) => {
+        const low = Math.min(...truth, ...r.test)
+        const high = Math.max(...truth, ...r.test)
+        return (
+          <Section key={r.model} title={'Анализ ошибок · ' + r.model}>
             <Chart
-              key={m.model}
-              title={
-                m.model +
-                (m.bias == null ? ' · важность, %' : ' · коэффициенты, свободный член ' + fmt(m.bias, 5))
-              }
-              labels={m.weights.map((_, i) => 'Лаг ' + (i + 1))}
-              series={[{ name: m.model, type: 'bar', data: m.weights }]}
+              title={'Факт − прогноз, ' + c.unit}
+              labels={dates.slice(split)}
+              series={[{ ...line('Остаток', r.errors), marks: [0] }]}
             />
-          ) : null,
-        )}
-        <p>
-          У ансамблей показана доля снижения квадратичной ошибки при разбиениях по каждому лагу. У наивной
-          модели и скользящего среднего обучаемых весов нет.
-        </p>
-      </Section>
-      <Section title="Будущие значения">
-        <Table
-          title={'Прогноз, ' + c.unit + ' · первой указана лучшая модель'}
-          cols={['Дата', ...results.map((m) => m.model)]}
-          rows={futureDates.map((d, i) => [d, ...results.map((m) => m.future[i])])}
-        />
-      </Section>
+            <div className="grid2">
+              <Histogram title="Распределение остатков" v={r.errors} />
+              <Chart
+                title={'Факт (X) и прогноз (Y), ' + c.unit}
+                series={[
+                  { name: 'Тест', type: 'scatter', data: truth.map((x, i) => [x, r.test[i]]) },
+                  {
+                    name: 'Идеальный прогноз',
+                    data: [
+                      [low, low],
+                      [high, high],
+                    ],
+                    dash: true,
+                  },
+                ]}
+              />
+            </div>
+          </Section>
+        )
+      })}
     </>
   )
 }
