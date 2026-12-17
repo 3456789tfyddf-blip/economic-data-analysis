@@ -122,6 +122,11 @@ export const banks = [
   'Кредит Европа Банк',
   'Экспобанк',
   'Абсолют Банк',
+  'Озон Банк',
+  'ВБ Банк',
+  'Яндекс Банк',
+  'Банк Точка',
+  'Модульбанк',
 ]
 export const metrics = ['Активы', 'Капитал', 'Прибыль']
 export function bank(i: number, d: string, k: number) {

@@ -14,7 +14,7 @@ import {
   meta,
   type Period,
 } from '../api/client'
-import { Section, Table, Dates, Select, Icon, Alert, Busy, notify } from '../components/ui'
+import { Section, Table, Dates, Icon, Alert, Busy, notify } from '../components/ui'
 import { Chart, line } from '../components/Chart'
 import { delta, mean, quantiles } from '../utils/math'
 import Banks from '../components/Banks'
@@ -95,48 +95,39 @@ function Card({ id, period, lead }: { id: string; period: Period; lead: boolean 
     </article>
   )
 }
-function DataTables({ period }: { period: Period }) {
-  const [group, set] = useState(groups[0]),
-    dates = between(period),
-    items = catalog.filter((c) => groups[c.group] === group)
+function DataTables({ items, dates, period }: { items: typeof catalog; dates: string[]; period: Period }) {
+  if (!dates.length) return <Alert text="В диапазоне нет полных месячных наблюдений." />
+  const interval = '(' + period.map(date).join(' — ') + ')'
   const fields = items.map(
     (c) => [c.short + ' (' + c.unit + (c.group === 1 ? ' / 1' : '') + ')', values(c.id, dates)] as const,
   )
   return (
-    <Section
-      title="Статистика и история"
-      tools={<Select label="Группа" value={group} set={set} options={groups} />}
-    >
-      {dates.length ? (
-        <>
-          <Table
-            title="Сводка за период"
-            size={12}
-            cols={['Показатель', 'Начало', 'Конец', 'Минимум', 'Максимум', 'Среднее', 'Медиана', 'Δ', 'Δ, %']}
-            rows={fields.map(([name, v], i) => [
-              name,
-              v[0],
-              v.at(-1)!,
-              Math.min(...v),
-              Math.max(...v),
-              mean(v),
-              quantiles(v)[2],
-              delta(v),
-              items[i].id === 'RATE' ? '—' : (delta(v) / v[0]) * 100,
-            ])}
-          />
-          <Table
-            title="История по месяцам"
-            reverse
-            cols={['Дата', ...fields.map((f) => f[0])]}
-            rows={dates.map((d, i) => [d, ...fields.map((f) => f[1][i])])}
-          />
-          <p>Курсы приведены к одной единице валюты. Изменение ставки указано в процентных пунктах.</p>
-        </>
-      ) : (
-        <Alert text="В диапазоне нет полных месячных наблюдений." />
-      )}
-    </Section>
+    <>
+      <Table
+        title={'Сводка за период ' + interval}
+        size={12}
+        cols={['Показатель', 'Начало', 'Конец', 'Минимум', 'Максимум', 'Среднее', 'Медиана', 'Δ', 'Δ, %']}
+        rows={fields.map(([name, v], i) => [
+          name,
+          v[0],
+          v.at(-1)!,
+          Math.min(...v),
+          Math.max(...v),
+          mean(v),
+          quantiles(v)[2],
+          delta(v),
+          items[i].id === 'RATE' ? '—' : (delta(v) / v[0]) * 100,
+        ])}
+      />
+      <Table
+        title={'История по месяцам ' + interval}
+        reverse
+        cols={['Дата', ...fields.map((f) => f[0])]}
+        rows={dates.map((d, i) => [d, ...fields.map((f) => f[1][i])])}
+      />
+      {items[0].group === 0 && <p>Изменение ставки указано в процентных пунктах.</p>}
+      {items[0].group === 1 && <p>Курсы в таблицах приведены к одной единице валюты.</p>}
+    </>
   )
 }
 export default function Overview() {
@@ -171,22 +162,23 @@ export default function Overview() {
         <Alert text="В выбранном периоде нет наблюдений. Расширьте диапазон." />
       ) : (
         <>
-          {groups.map((group, i) => (
-            <Section
-              key={group}
-              title={['Основные показатели', 'Курсы валют', 'Драгоценные металлы'][i]}
-              tools={<small>{['Ставка и объёмы', 'К рублю', 'Цена за грамм'][i]}</small>}
-            >
-              <div className={i === 0 ? 'macro-grid' : 'grid4'}>
-                {catalog
-                  .filter((c) => c.group === i)
-                  .map((c) => (
+          {groups.map((group, i) => {
+            const items = catalog.filter((c) => c.group === i)
+            return (
+              <Section
+                key={group}
+                title={['Основные показатели', 'Курсы валют', 'Драгоценные металлы'][i]}
+                tools={<small>{['Ставка и объёмы', 'К рублю', 'Цена за грамм'][i]}</small>}
+              >
+                <div className={i === 0 ? 'macro-grid' : 'grid4'}>
+                  {items.map((c) => (
                     <Card key={c.id} id={c.id} period={period} lead={c.id === 'RATE'} />
                   ))}
-              </div>
-            </Section>
-          ))}
-          <DataTables period={period} />
+                </div>
+                <DataTables items={items} dates={data.monthly} period={period} />
+              </Section>
+            )
+          })}
           <Banks period={period} />
         </>
       )}

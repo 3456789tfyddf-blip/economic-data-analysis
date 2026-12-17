@@ -6,15 +6,14 @@ import { Section, Picker, Select, Table, Busy, Alert, notify } from './ui'
 import { line, Chart } from './Chart'
 import { cluster, mean } from '../utils/math'
 export default function Banks({ period }: { period: Period }) {
-  const months = between(period),
-    [selectedReport, setReport] = useState(''),
-    [q, search] = useState(''),
-    [selected, pick] = useState(banks.slice(0, 3)),
-    [metric, change] = useState(metrics[0]),
+  const quarters = between(period).filter(
+    (d) => d >= '2023-09-30' && d <= '2026-06-30' && Number(d.slice(5, 7)) % 3 === 0,
+  )
+  const [selected, pick] = useState(banks.slice(0, 3)),
     [count, choose] = useState('3')
-  const report = months.includes(selectedReport) ? selectedReport : (months.at(-1) ?? '')
+  const report = quarters.at(-1) ?? ''
   const rows = banks.map((_, i) => metrics.map((_, j) => bank(i, report, j)))
-  const features = rows.map(([assets, capital]) => [assets, capital])
+  const features = rows.map(([assets, , profit]) => [assets, profit])
   const k = Number(count)
   const {
     data: labels,
@@ -30,124 +29,108 @@ export default function Banks({ period }: { period: Period }) {
     const result = await refetch()
     notify(result.error ? result.error.message : 'Банки сгруппированы', Boolean(result.error))
   }
-  if (!months.length)
+  if (!report)
     return (
       <Section title="Банковский сектор">
-        <Alert text="Выберите период с отчётными датами на конец месяца." />
+        <Alert text="Выберите период, включающий конец квартала с 30.09.2023 по 30.06.2026." />
       </Section>
     )
   const points = banks.map((name, i) => ({ name, value: features[i] }))
   const clusters = Array.from({ length: k }, (_, j) => points.filter((_, i) => labels?.[i] === j))
   return (
-    <>
-      <Section title="Банковский сектор" tools={<small>25 банков · демо-выборка</small>}>
-        <div className="fields">
-          <label>
-            Поиск
-            <input
-              type="search"
-              value={q}
-              placeholder="Название банка"
-              onChange={(e) => search(e.target.value)}
+    <Section title="Банковский сектор" tools={<small>{banks.length} банков · демо-выборка</small>}>
+      <Table
+        key={report}
+        title={'Рейтинг банков на ' + date(report) + ', млрд ₽'}
+        size={10}
+        cols={['Банк', ...metrics]}
+        renderFirstCell={(name) => (
+          <span className="bank-name">
+            <img
+              src={bankIcon(String(name))}
+              width={22}
+              height={22}
+              style={{
+                outlineColor: labels
+                  ? 'var(--c' + labels[banks.indexOf(String(name))] + ')'
+                  : 'var(--border)',
+              }}
+              alt=""
             />
-          </label>
-          <Select
-            label="Отчётная дата"
-            value={report}
-            set={setReport}
-            options={[...months].reverse().map((d) => [d, date(d)])}
-          />
-        </div>
-        <Table
-          title="Рейтинг банков, млрд ₽"
-          cols={['Банк', ...metrics]}
-          renderFirstCell={(name) => (
-            <span className="bank-name">
-              <img
-                src={bankIcon(String(name))}
-                width={22}
-                height={22}
-                style={{
-                  outlineColor: labels
-                    ? 'var(--c' + labels[banks.indexOf(String(name))] + ')'
-                    : 'var(--border)',
-                }}
-                alt=""
-              />
-              {name}
-            </span>
-          )}
-          rows={banks
-            .map((b, i) => [b, ...rows[i]])
-            .filter((r) => String(r[0]).toLowerCase().includes(q.trim().toLowerCase()))
-            .sort((a, b) => Number(b[1]) - Number(a[1]))}
-        />
-      </Section>
-      <Section title="Сравнение банков">
+            {name}
+          </span>
+        )}
+        rows={banks.map((b, i) => [b, ...rows[i]]).sort((a, b) => Number(b[1]) - Number(a[1]))}
+      />
+      <div className="bank-comparison">
         <div className="fields">
+          <h3>Сравнение банков</h3>
           <Picker items={banks} ids={selected} set={pick} />
-          <Select label="Показатель" options={metrics} value={metric} set={change} />
         </div>
-        {selected.length < 2 || months.length < 2 ? (
-          <Alert text="Выберите 2–5 банков и как минимум две отчётные даты в общем периоде." />
+        {selected.length < 2 || quarters.length < 2 ? (
+          <Alert text="Выберите 2–5 банков и период хотя бы с двумя квартальными отчётами." />
         ) : (
-          <Chart
-            title={metric + ', млрд ₽'}
-            unit="млрд ₽"
-            labels={months}
-            series={selected.map((b) =>
-              line(
-                b,
-                months.map((d) => bank(banks.indexOf(b), d, metrics.indexOf(metric))),
-              ),
-            )}
-          />
+          metrics.map((metric, index) => (
+            <Chart
+              key={metric}
+              compactLines
+              title={metric + ', млрд ₽'}
+              unit="млрд ₽"
+              labels={quarters}
+              series={selected.map((b) =>
+                line(
+                  b,
+                  quarters.map((d) => bank(banks.indexOf(b), d, index)),
+                ),
+              )}
+            />
+          ))
         )}
-      </Section>
-      <Section title="Группировка банков">
-        <div className="fields">
-          <Select label="Число групп" options={['2', '3', '4', '5']} value={count} set={choose} />
-          <button className="primary" disabled={isFetching} onClick={group}>
-            Сгруппировать
-          </button>
-          <p>K-means по активам и капиталу на {date(report)}. Оба признака стандартизованы.</p>
-        </div>
-        {isFetching ? (
-          <Busy />
-        ) : error ? (
-          <Alert text={error.message} retry={group} />
-        ) : (
-          labels && (
-            <>
-              <div className="bank-clusters">
-                <Chart
-                  title="Активы (X) и капитал (Y), млрд ₽"
-                  zoomBothAxes
-                  series={clusters.map((data, i) => ({
-                    name: 'Группа ' + (i + 1),
-                    data,
-                    type: 'scatter',
-                    symbolImage: bankIcon,
-                    symbolSize: 26,
-                  }))}
-                />
-              </div>
-              <div className="notes">
-                {clusters.map((a, i) => (
-                  <p key={i}>
-                    <b>
-                      Группа {i + 1} · {a.length} банков
-                    </b>{' '}
-                    — средние активы {fmt(mean(a.map((p) => p.value[0])))} млрд ₽, капитал{' '}
-                    {fmt(mean(a.map((p) => p.value[1])))} млрд ₽. {a.map((p) => p.name).join(', ')}.
-                  </p>
-                ))}
-              </div>
-              <p>Группы отражают сходство размеров банков. По ним нельзя судить о надёжности.</p>
-            </>
-          )
-        )}
-      </Section>
-    </>
+      </div>
+      <div className="fields bank-grouping">
+        <h3>Группировка банков</h3>
+        <Select label="Число групп" options={['2', '3', '4', '5']} value={count} set={choose} />
+        <button className="primary" disabled={isFetching} onClick={group}>
+          Сгруппировать
+        </button>
+        <p>K-means по активам и прибыли на {date(report)}</p>
+      </div>
+      {isFetching ? (
+        <Busy />
+      ) : error ? (
+        <Alert text={error.message} retry={group} />
+      ) : (
+        labels && (
+          <>
+            <div className="bank-clusters">
+              <Chart
+                title="Активы (X) и прибыль (Y), млрд ₽"
+                zoomBothAxes
+                series={clusters.map((data, i) => ({
+                  name: 'Группа ' + (i + 1),
+                  data,
+                  outline: data.map((point) => point.value),
+                  type: 'scatter',
+                  symbolImage: bankIcon,
+                  symbolSize: 26,
+                }))}
+              />
+            </div>
+            <div className="notes">
+              {clusters.map((a, i) => (
+                <p key={i}>
+                  <b>
+                    Группа {i + 1} ({a.length})
+                  </b>{' '}
+                  — средние активы {fmt(mean(a.map((p) => p.value[0])))} млрд ₽, прибыль{' '}
+                  {fmt(mean(a.map((p) => p.value[1])))} млрд ₽. {a.map((p) => p.name).join(', ')}.
+                </p>
+              ))}
+            </div>
+            <p>Перед группировкой активы и прибыль стандартизируются.</p>
+          </>
+        )
+      )}
+    </Section>
   )
 }

@@ -514,8 +514,35 @@ td,
   height: 65px;
   margin: 12px 0;
 }
+.bank-comparison {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.bank-comparison > .chart {
+  padding: 8px 14px;
+}
+.bank-comparison > .chart > .bar {
+  margin-bottom: 0;
+}
+.bank-comparison > .chart > .plot {
+  height: clamp(120px, calc(29vh - 60px), 215px);
+}
+.bank-comparison .fields,
+.fields.bank-grouping {
+  align-items: center;
+}
+.bank-grouping > label {
+  flex-direction: row;
+  align-items: center;
+  white-space: nowrap;
+}
+.bank-grouping > label select {
+  width: auto;
+}
 .bank-clusters > .chart > .plot {
-  height: clamp(310px, 42vh, 430px);
+  height: clamp(360px, 54vh, 540px);
 }
 .forecast-chart > .plot {
   height: clamp(500px, 64vh, 760px);
@@ -808,7 +835,7 @@ tbody tr:hover {
   background: var(--row-hover);
 }
 .pager {
-  justify-content: flex-end;
+  justify-content: center;
   margin-top: 12px;
   gap: 12px;
 }

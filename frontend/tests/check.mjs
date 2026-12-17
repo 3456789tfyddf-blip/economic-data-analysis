@@ -2,7 +2,10 @@ import { chromium } from 'playwright-core'
 import path from 'node:path'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-const browser = await chromium.launch({ channel: 'chrome', args: ['--disable-gpu'] })
+const browser = await chromium.launch({
+  channel: 'chrome',
+  args: ['--disable-gpu'],
+})
 const page = await browser.newPage({
   viewport: { width: 1440, height: 960 },
   locale: 'ru-RU',
@@ -37,18 +40,36 @@ const snap = async (name) => {
     ]),
   )
   assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth))
-  if (process.env.SHOTS) await page.screenshot({ path: path.resolve(process.env.SHOTS, name + '.png') })
+  if (process.env.SHOTS)
+    await page.screenshot({
+      path: path.resolve(process.env.SHOTS, name + '.png'),
+    })
 }
 try {
   await page.goto(process.env.DEMO || 'http://localhost:4173/')
   await wait('Основные показатели')
-  const macroHeading = page.getByRole('button', { name: 'Основные показатели' })
+  const macroHeading = page.getByRole('button', {
+    name: 'Основные показатели',
+  })
   const macro = page.locator('section').filter({ has: macroHeading })
   assert.equal(await macro.locator('.metric').count(), 4)
+  const groups = page.locator('section').filter({ has: page.locator('.metric') })
+  assert.equal(await groups.count(), 3)
+  for (const [i, count] of [4, 12, 4].entries()) {
+    const tables = groups.nth(i).locator('.content > .tableBox')
+    assert.deepEqual(await tables.locator('h3').allTextContents(), [
+      'Сводка за период (30.11.2025 — 30.11.2026)',
+      'История по месяцам (30.11.2025 — 30.11.2026)',
+    ])
+    assert.equal(await tables.first().locator('tbody tr').count(), count)
+    assert.equal(await tables.last().locator('th').count(), count + 1)
+  }
+  assert.equal(await page.getByRole('heading', { name: 'Статистика и история' }).count(), 0)
   assert.equal(await page.getByRole('heading', { name: 'Динамика показателей' }).count(), 0)
   await snap('overview')
   await macroHeading.click()
   assert(!(await macro.locator('.metric').first().isVisible()))
+  assert.equal(await macro.locator('.tableBox:visible').count(), 0)
   await macroHeading.click()
   const palette = page.getByRole('button', { name: 'Сменить палитру' })
   const theme = page.getByRole('button', { name: 'Тёмная тема' })
@@ -81,24 +102,33 @@ try {
   console.log((await csv).suggestedFilename())
   await page.getByText('Курсы валют', { exact: true }).scrollIntoViewIfNeeded()
   await snap('currencies')
-  const grouping = page
+  const sector = page
     .locator('section')
-    .filter({ has: page.getByRole('heading', { name: 'Группировка банков' }) })
-  const summaries = grouping.locator('.notes p')
-  await wait('Активы (X) и капитал (Y), млрд ₽')
+    .filter({ has: page.getByRole('button', { name: 'Банковский сектор' }) })
+  assert.equal(await sector.locator('h2').count(), 1)
+  assert.equal(await sector.getByLabel('Отчётная дата').count(), 0)
+  assert.equal(await sector.getByPlaceholder('Название банка').count(), 0)
+  const names = new Set()
+  for (let i = 1; i <= 3; i++) {
+    assert.equal(await sector.locator('.bank-name').count(), 10)
+    for (const name of await sector.locator('.bank-name').allTextContents()) names.add(name)
+    assert.equal((await sector.locator('.pager').innerText()).trim(), i + ' / 3')
+    if (i < 3) await sector.getByLabel('Далее').click()
+  }
+  assert.equal(names.size, 30)
+  const comparison = sector.locator('.bank-comparison')
+  assert.equal(await comparison.locator('.chart').count(), 3)
+  assert.ok((await comparison.boundingBox()).height <= page.viewportSize().height)
+  const summaries = sector.locator('.notes p')
+  await wait('Активы (X) и прибыль (Y), млрд ₽')
   assert.equal(await summaries.count(), 3)
   await page.getByLabel('Число групп').selectOption('4')
   await summaries.nth(3).waitFor()
-  const report = page.getByLabel('Отчётная дата')
-  await report.selectOption({ index: 1 })
-  const reportDate = await report.locator('option:checked').innerText()
-  await grouping.getByText(`на ${reportDate}.`).waitFor()
-  await wait('Активы (X) и капитал (Y), млрд ₽')
-  assert.equal(await summaries.count(), 4)
   await click('Сгруппировать')
   await wait('Банки сгруппированы')
-  await page.getByPlaceholder('Название банка').fill('нетбанка')
-  await wait('Нет подходящих данных')
+  await sector.getByRole('button', { name: 'Банковский сектор' }).click()
+  assert.equal(await sector.locator('.chart:visible, .tableBox:visible').count(), 0)
+  await sector.getByRole('button', { name: 'Банковский сектор' }).click()
   await page.evaluate(() => scrollTo(0, 0))
   await page.setViewportSize({ width: 390, height: 844 })
   await snap('mobile')
@@ -146,16 +176,17 @@ try {
       const canvas = document.querySelector('.plot-bars canvas')
       const style = getComputedStyle(canvas)
       const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data
-      return ['--c0', '--c1'].every(token => {
+      return ['--c0', '--c1'].every((token) => {
         const rgb = parseInt(style.getPropertyValue(token).trim().slice(1), 16)
         let matches = 0
         for (let j = 0; j < pixels.length; j += 4) {
-          if ((pixels[j] << 16 | pixels[j + 1] << 8 | pixels[j + 2]) === rgb && ++matches > 100) return true
+          if (((pixels[j] << 16) | (pixels[j + 1] << 8) | pixels[j + 2]) === rgb && ++matches > 100)
+            return true
         }
         return false
       })
     })
-    palettes.add(await bars.evaluate(el => getComputedStyle(el).getPropertyValue('--c0')))
+    palettes.add(await bars.evaluate((el) => getComputedStyle(el).getPropertyValue('--c0')))
     await palette.click()
     if (i % 3 === 2) await theme.click()
   }

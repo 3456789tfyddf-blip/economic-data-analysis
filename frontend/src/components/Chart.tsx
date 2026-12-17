@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import * as ec from 'echarts/core'
-import { LineChart, BarChart, ScatterChart, BoxplotChart } from 'echarts/charts'
+import { LineChart, BarChart, ScatterChart, BoxplotChart, CustomChart } from 'echarts/charts'
 import {
   GridComponent,
   LegendComponent,
@@ -15,6 +15,7 @@ import { Icon, save } from './ui'
 import { date, fmt } from '../api/client'
 ec.use([
   LineChart,
+  CustomChart,
   BarChart,
   ScatterChart,
   BoxplotChart,
@@ -31,7 +32,12 @@ type Entry =
   | number
   | null
   | number[]
-  | { value: number | number[]; name?: string; selected?: boolean; negative?: boolean }
+  | {
+      value: number | number[]
+      name?: string
+      selected?: boolean
+      negative?: boolean
+    }
 export type Series = {
   name: string
   data: Entry[]
@@ -40,6 +46,7 @@ export type Series = {
   dash?: boolean
   colorToken?: `--${string}`
   symbolImage?: (name: string, color: string) => string
+  outline?: number[][]
   symbolSize?: number
   step?: boolean
   marks?: (number | string)[]
@@ -53,6 +60,7 @@ type Props = {
   title: string
   labels?: string[]
   series: Series[]
+  compactLines?: boolean
   mini?: boolean
   lead?: boolean
   unit?: string
@@ -79,11 +87,39 @@ function stripedArea(color: string) {
   ctx.stroke()
   return { image, repeat: 'repeat' }
 }
+// Выпуклая оболочка вокруг значков в экранных координатах.
+// Отступ в пикселях сохраняется при масштабировании даже для группы из одного банка.
+function clusterOutline(centers: number[][], radius: number) {
+  const points = centers.flatMap(([x, y]) =>
+    Array.from({ length: 24 }, (_, i) => {
+      const angle = (i * Math.PI) / 12
+      return [x + radius * Math.cos(angle), y + radius * Math.sin(angle)]
+    }),
+  )
+  points.sort((a, b) => a[0] - b[0] || a[1] - b[1])
+  function half(sorted: number[][]) {
+    const hull: number[][] = []
+    for (const p of sorted) {
+      while (hull.length >= 2) {
+        const a = hull.at(-2)!,
+          b = hull.at(-1)!
+        if ((b[0] - a[0]) * (p[1] - a[1]) > (b[1] - a[1]) * (p[0] - a[0])) break
+        hull.pop()
+      }
+      hull.push(p)
+    }
+    hull.pop()
+    return hull
+  }
+  return half(points).concat(half(points.reverse()))
+}
+
 export function Chart({
   className,
   title,
   labels,
   series,
+  compactLines,
   mini,
   lead,
   unit,
@@ -100,7 +136,10 @@ export function Chart({
   const [compact, setCompact] = useState(false)
   useEffect(() => {
     const el = canvas.current!,
-      instance = ec.init(el, undefined, { height: el.clientHeight || 240, width: el.clientWidth || 300 })
+      instance = ec.init(el, undefined, {
+        height: el.clientHeight || 240,
+        width: el.clientWidth || 300,
+      })
     chart.current = instance
     const resize = new ResizeObserver(() => {
       if (el.clientWidth) instance.resize({ width: el.clientWidth, height: el.clientHeight })
@@ -123,13 +162,21 @@ export function Chart({
       border = color('--border'),
       reference = color('--chart-reference')
     const colors = Array.from({ length: 5 }, (_, i) => color('--c' + i))
-    const hatch = () => ({ color: paper, dashArrayX: [1, 0], dashArrayY: [1.5, 5], rotation: -Math.PI / 4 })
+    const hatch = () => ({
+      color: paper,
+      dashArrayX: [1, 0],
+      dashArrayY: [1.5, 5],
+      rotation: -Math.PI / 4,
+    })
     const symbols = ['circle', 'diamond', 'rect', 'triangle', 'roundRect']
     const strokes = ['solid', [10, 4], [3, 3], [12, 4, 2, 4], [6, 3, 2, 3]]
     const pointStyle = (point: Entry, s: Series, index: number) => {
       if (!point || typeof point !== 'object' || Array.isArray(point)) return point
       if (s.symbolImage && point.name) {
-        return { ...point, symbol: 'image://' + s.symbolImage(point.name, colors[index]) }
+        return {
+          ...point,
+          symbol: 'image://' + s.symbolImage(point.name, colors[index]),
+        }
       }
       if (s.type !== 'bar') return point
       return {
@@ -142,7 +189,7 @@ export function Chart({
         },
       }
     }
-    const multi = series.length > 1 && !mini
+    const multi = series.length > 1 && !mini && !compactLines
     const box = series[0]?.type === 'boxplot'
     const threshold = series[0]?.threshold
     const bound = threshold
@@ -155,10 +202,30 @@ export function Chart({
       : undefined
     const xName = axisNames?.x,
       yName = axisNames?.y
-    const axisNameStyle = { color: text, fontSize: 12, fontWeight: 500, lineHeight: 16 }
-    const zoomRange = zoomBothAxes
-      ? { xAxisIndex: 0, yAxisIndex: 0, start: 0, end: 40 }
-      : { start: 40, end: 100 }
+    const axisNameStyle = {
+      color: text,
+      fontSize: 12,
+      fontWeight: 500,
+      lineHeight: 16,
+    }
+    // При увеличении приближаем самую многочисленную группу по обеим осям.
+    const dense = series.reduce<number[][]>(
+      (best, s) => (s.outline && s.outline.length > best.length ? s.outline : best),
+      [],
+    )
+    const zoomAxes = [0, 1].map((axis) => {
+      const values = dense.map((p) => p[axis])
+      const low = Math.min(...values),
+        high = Math.max(...values)
+      const pad = (high - low || Math.abs(low) || 1) * 0.18
+      return {
+        type: 'inside',
+        filterMode: 'none',
+        [axis ? 'yAxisIndex' : 'xAxisIndex']: 0,
+        startValue: low - pad,
+        endValue: high + pad,
+      }
+    })
     const format = (s: string) => (/^\d{4}-\d\d-\d\d$/.test(s) ? date(s) : s)
     const axis = {
       show: !mini,
@@ -184,6 +251,7 @@ export function Chart({
             },
         legend: {
           show: multi,
+          data: series.map((s) => s.name),
           type: 'scroll',
           bottom: 0,
           itemHeight: 10,
@@ -241,7 +309,7 @@ export function Chart({
           type: labels ? 'category' : 'value',
           scale: true,
           data: labels,
-          boundaryGap: series.some((s) => s.type === 'bar') || box,
+          boundaryGap: zoomBothAxes ? ['7%', '7%'] : series.some((s) => s.type === 'bar') || box,
           axisLabel: labeledBars
             ? {
                 ...axis.axisLabel,
@@ -250,7 +318,11 @@ export function Chart({
                 rotate: compact ? 65 : 0,
                 formatter: (s: string) => s.replace(' ', '\n'),
               }
-            : { ...axis.axisLabel, formatter: (s: string) => format(String(s)), interval: 'auto' },
+            : {
+                ...axis.axisLabel,
+                formatter: (s: string) => format(String(s)),
+                interval: 'auto',
+              },
           splitLine: { show: false },
         },
         yAxis: {
@@ -264,86 +336,137 @@ export function Chart({
           nameTextStyle: axisNameStyle,
           type: 'value',
           scale: !labeledBars,
-          splitNumber: 4,
+          boundaryGap: zoomBothAxes ? ['9%', '9%'] : undefined,
+          splitNumber: compactLines ? 2 : 4,
           axisLabel: { ...axis.axisLabel, formatter: (v: number) => fmt(v, 4) },
-          splitLine: { lineStyle: { color: color('--row-border'), type: 'dashed' } },
+          splitLine: {
+            lineStyle: { color: color('--row-border'), type: 'dashed' },
+          },
         },
-        dataZoom: zoom ? [{ type: 'inside', filterMode: 'none', ...zoomRange }] : [],
-        series: series.map((s, index) => {
-          const seriesColor = s.colorToken
-            ? color(s.colorToken)
-            : lead
-              ? color('--second')
-              : colors[index % colors.length]
-          const slot = colors.indexOf(seriesColor)
-          const marks = s.threshold ? [s.threshold, -s.threshold] : s.marks
-          return {
-            name: s.name,
-            data:
-              s.symbolImage || s.type === 'bar' ? s.data.map((point) => pointStyle(point, s, index)) : s.data,
-            type: s.type || 'line',
-            symbol: s.symbolImage ? 'circle' : (symbols[slot] ?? 'circle'),
-            showSymbol: labels?.length === 1 || !!(s.dash && labels && s.colorToken),
-            symbolSize: s.symbolSize ?? (s.type === 'scatter' ? 9 : 5),
-            step: s.step ? 'end' : false,
-            sampling: s.type || s.step || s.points ? undefined : 'lttb',
-            barMaxWidth: 56,
-            label: labeledBars
-              ? {
-                  show: true,
-                  position: 'top',
-                  color: text,
-                  fontSize: 11,
-                  rotate: compact ? 90 : 0,
-                  align: compact ? 'left' : 'center',
-                  verticalAlign: compact ? 'middle' : 'bottom',
-                  formatter: ({ value }: { value: number }) => fmt(Number(value.toPrecision(4)), 6),
-                }
-              : undefined,
-            lineStyle: {
-              width: mini ? 1.8 : 2.4,
-              type: s.dash ? 'dashed' : multi && labels && !s.colorToken ? strokes[slot] : 'solid',
-            },
-            color: seriesColor,
-            itemStyle:
-              s.type === 'boxplot'
-                ? { color: paper, borderColor: colors[0] }
-                : s.type === 'bar' && index % 2 === 1
-                  ? { decal: hatch() }
-                  : undefined,
-            areaStyle: s.area ? { opacity: mini ? 0.11 : 0.08 } : undefined,
-            markPoint: s.points
-              ? {
-                  symbol: 'diamond',
-                  symbolSize: 12,
-                  label: { show: false },
-                  itemStyle: { color: color('--chart-anomaly'), borderColor: paper, borderWidth: 1.5 },
-                  data: s.points.map((i) => ({ coord: [i, s.data[i]] })),
-                }
-              : undefined,
-            markArea:
-              s.threshold && bound
+        dataZoom: !zoom
+          ? []
+          : zoomBothAxes && dense.length
+            ? zoomAxes
+            : [{ type: 'inside', filterMode: 'none', start: 40, end: 100 }],
+        series: [
+          ...series.map((s, index) => {
+            const seriesColor = s.colorToken
+              ? color(s.colorToken)
+              : lead
+                ? color('--second')
+                : colors[index % colors.length]
+            const slot = colors.indexOf(seriesColor)
+            const marks = s.threshold ? [s.threshold, -s.threshold] : s.marks
+            return {
+              name: s.name,
+              data:
+                s.symbolImage || s.type === 'bar'
+                  ? s.data.map((point) => pointStyle(point, s, index))
+                  : s.data,
+              type: s.type || 'line',
+              symbol: s.symbolImage ? 'circle' : (symbols[slot] ?? 'circle'),
+              showSymbol: labels?.length === 1 || !!(s.dash && labels && s.colorToken),
+              symbolSize: s.symbolSize ?? (s.type === 'scatter' ? 9 : 5),
+              step: s.step ? 'end' : false,
+              sampling: s.type || s.step || s.points ? undefined : 'lttb',
+              barMaxWidth: 56,
+              label: labeledBars
                 ? {
-                    silent: true,
-                    z: 0,
-                    itemStyle: { color: stripedArea(color('--chart-anomaly')) },
-                    data: [
-                      [{ yAxis: s.threshold }, { yAxis: bound }],
-                      [{ yAxis: -bound }, { yAxis: -s.threshold }],
-                    ],
+                    show: true,
+                    position: 'top',
+                    color: text,
+                    fontSize: 11,
+                    rotate: compact ? 90 : 0,
+                    align: compact ? 'left' : 'center',
+                    verticalAlign: compact ? 'middle' : 'bottom',
+                    formatter: ({ value }: { value: number }) => fmt(Number(value.toPrecision(4)), 6),
                   }
                 : undefined,
-            markLine: marks
-              ? {
-                  silent: true,
-                  symbol: 'none',
-                  label: { show: false },
-                  lineStyle: { color: s.threshold ? color('--chart-anomaly') : reference },
-                  data: marks.map((v) => (typeof v === 'string' ? { xAxis: v } : { yAxis: v })),
-                }
-              : undefined,
-          }
-        }),
+              lineStyle: {
+                width: mini ? 1.8 : 2.4,
+                type: s.dash ? 'dashed' : multi && labels && !s.colorToken ? strokes[slot] : 'solid',
+              },
+              color: seriesColor,
+              itemStyle:
+                s.type === 'boxplot'
+                  ? { color: paper, borderColor: colors[0] }
+                  : s.type === 'bar' && index % 2 === 1
+                    ? { decal: hatch() }
+                    : undefined,
+              areaStyle: s.area ? { opacity: mini ? 0.11 : 0.08 } : undefined,
+              markPoint: s.points
+                ? {
+                    symbol: 'diamond',
+                    symbolSize: 12,
+                    label: { show: false },
+                    itemStyle: {
+                      color: color('--chart-anomaly'),
+                      borderColor: paper,
+                      borderWidth: 1.5,
+                    },
+                    data: s.points.map((i) => ({ coord: [i, s.data[i]] })),
+                  }
+                : undefined,
+              markArea:
+                s.threshold && bound
+                  ? {
+                      silent: true,
+                      z: 0,
+                      itemStyle: {
+                        color: stripedArea(color('--chart-anomaly')),
+                      },
+                      data: [
+                        [{ yAxis: s.threshold }, { yAxis: bound }],
+                        [{ yAxis: -bound }, { yAxis: -s.threshold }],
+                      ],
+                    }
+                  : undefined,
+              markLine: marks
+                ? {
+                    silent: true,
+                    symbol: 'none',
+                    label: { show: false },
+                    lineStyle: {
+                      color: s.threshold ? color('--chart-anomaly') : reference,
+                    },
+                    data: marks.map((v) => (typeof v === 'string' ? { xAxis: v } : { yAxis: v })),
+                  }
+                : undefined,
+            }
+          }),
+          ...series.flatMap((s, i) => {
+            const points = s.outline
+            if (!points?.length) return []
+            const color = colors[i % colors.length]
+            return [
+              {
+                name: s.name,
+                type: 'custom',
+                silent: true,
+                tooltip: { show: false },
+                z: 1,
+                clip: true,
+                animation: false,
+                data: [points[0]],
+                renderItem: (_: unknown, api: { coord: (v: number[]) => number[] }) => ({
+                  type: 'polygon',
+                  shape: {
+                    points: clusterOutline(
+                      points.map((p) => api.coord(p)),
+                      (s.symbolSize ?? 0) / 2 + 6,
+                    ),
+                  },
+                  style: {
+                    fill: color,
+                    fillOpacity: 0.1,
+                    stroke: color,
+                    lineWidth: 1.8,
+                  },
+                }),
+              },
+            ]
+          }),
+        ],
       },
       true,
     )
@@ -353,7 +476,10 @@ export function Chart({
   function download() {
     const css = getComputedStyle(canvas.current!)
     const backgroundColor = css.getPropertyValue('--paper').trim()
-    const bitmap = chart.current!.renderToCanvas({ pixelRatio: 2, backgroundColor })
+    const bitmap = chart.current!.renderToCanvas({
+      pixelRatio: 2,
+      backgroundColor,
+    })
     const out = document.createElement('canvas')
     out.width = bitmap.width
     out.height = bitmap.height + 146
@@ -415,7 +541,17 @@ export function Chart({
         }}
       >
         <FullChart
-          props={{ title, labels, series, unit, onPick, zoomBothAxes, axisNames, controls, labeledBars }}
+          props={{
+            title,
+            labels,
+            series,
+            unit,
+            onPick,
+            zoomBothAxes,
+            axisNames,
+            controls,
+            labeledBars,
+          }}
           dialog={dialog}
         />
       </dialog>
