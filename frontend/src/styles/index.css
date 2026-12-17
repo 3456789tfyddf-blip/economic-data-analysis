@@ -489,6 +489,12 @@ td,
   gap: 3px;
   flex-wrap: wrap;
 }
+.card-range {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  white-space: nowrap;
+}
 .metric.lead {
   background: var(--lead-bg);
   color: var(--lead-text);

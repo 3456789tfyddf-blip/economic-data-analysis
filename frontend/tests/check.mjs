@@ -63,6 +63,13 @@ try {
     ])
     assert.equal(await tables.first().locator('tbody tr').count(), count)
     assert.equal(await tables.last().locator('th').count(), count + 1)
+    assert.equal(await tables.last().locator('tbody tr').count(), 12)
+    const ranges = groups.nth(i).getByTitle('Минимум — максимум')
+    assert.equal(await ranges.count(), count)
+    for (const range of await ranges.all()) {
+      assert.ok(await range.isVisible())
+      assert.match(await range.innerText(), /Мин\. .+\s+Макс\. .+/)
+    }
   }
   assert.equal(await page.getByRole('heading', { name: 'Статистика и история' }).count(), 0)
   assert.equal(await page.getByRole('heading', { name: 'Динамика показателей' }).count(), 0)

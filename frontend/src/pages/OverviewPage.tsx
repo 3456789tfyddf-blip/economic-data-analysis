@@ -84,11 +84,10 @@ function Card({ id, period, lead }: { id: string; period: Period; lead: boolean 
           />
           <div className="stamp">
             <span>{date(dates.at(-1)!)}</span>
-            {c.group !== 0 && (
-              <span title="Минимум — максимум">
-                {fmt(Math.min(...v))} – {fmt(Math.max(...v))}
-              </span>
-            )}
+            <span className="card-range" title="Минимум — максимум">
+              <span>Мин. {fmt(Math.min(...v), money ? 4 : 2)}</span>
+              <span>Макс. {fmt(Math.max(...v), money ? 4 : 2)}</span>
+            </span>
           </div>
         </>
       )}
@@ -121,6 +120,7 @@ function DataTables({ items, dates, period }: { items: typeof catalog; dates: st
       />
       <Table
         title={'История по месяцам ' + interval}
+        size={12}
         reverse
         cols={['Дата', ...fields.map((f) => f[0])]}
         rows={dates.map((d, i) => [d, ...fields.map((f) => f[1][i])])}
