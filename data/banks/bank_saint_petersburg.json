@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:06:26+05:00",
+  "data": {
+    "name": "Банк Санкт-Петербург",
+    "registration_number": "436",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 958464003000,
+        "capital": 168542184000,
+        "profit": 9780991000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 1056199094000,
+        "capital": 173422535000,
+        "profit": 10665815000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 1011819716000,
+        "capital": 181883338000,
+        "profit": 14389237000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 1073376345000,
+        "capital": 180151470000,
+        "profit": 10539244000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 1040478578000,
+        "capital": 194037780000,
+        "profit": 15581714000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 1139231114000,
+        "capital": 201387663000,
+        "profit": 12138323000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 1137446586000,
+        "capital": 211066372000,
+        "profit": 15590934000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 1256886156000,
+        "capital": 202094003000,
+        "profit": 11649724000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 1351466781000,
+        "capital": 210877306000,
+        "profit": 6420870000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 1301499259000,
+        "capital": 204192312000,
+        "profit": 6052253000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 1387307469000,
+        "capital": 212858089000,
+        "profit": 9615769000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 1349108293000,
+        "capital": 195465669000,
+        "profit": 6938681000
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:06:39+05:00",
+  "data": {
+    "name": "Новикомбанк",
+    "registration_number": "2546",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 823760807000,
+        "capital": 90060081000,
+        "profit": 7277622000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 916575924000,
+        "capital": 92937564000,
+        "profit": 2780979000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 1061839984000,
+        "capital": 102822365000,
+        "profit": 8182188000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 926745657000,
+        "capital": 108012486000,
+        "profit": 5404792000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 839592853000,
+        "capital": 111998082000,
+        "profit": 8697142000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 1038141786000,
+        "capital": 118458482000,
+        "profit": 8578206000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 1030462927000,
+        "capital": 121779766000,
+        "profit": 5134984000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 1079838403000,
+        "capital": 131102061000,
+        "profit": 9413276000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 1029925130000,
+        "capital": 126385308000,
+        "profit": 7789406000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 1465022434000,
+        "capital": 128355973000,
+        "profit": 4438061000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 1302157286000,
+        "capital": 135192314000,
+        "profit": 7467579000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 1512368447000,
+        "capital": 137190289000,
+        "profit": 3689868000
+      }
+    ]
+  }
+}

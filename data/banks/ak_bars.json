@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:08:10+05:00",
+  "data": {
+    "name": "Ак Барс",
+    "registration_number": "2590",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 915666642000,
+        "capital": 98507730000,
+        "profit": 164673000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 837684837000,
+        "capital": 96462363000,
+        "profit": 5568089000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 877764565000,
+        "capital": 98387936000,
+        "profit": 4620353000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 950948563000,
+        "capital": 100148701000,
+        "profit": 4681433000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 998304653000,
+        "capital": 113131460000,
+        "profit": 4709405000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 931506637000,
+        "capital": 100778404000,
+        "profit": 1855967000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 930078789000,
+        "capital": 103760817000,
+        "profit": 1806323000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 977158136000,
+        "capital": 99909388000,
+        "profit": 6035285000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 1108590064000,
+        "capital": 109276273000,
+        "profit": 5507117000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 1140677946000,
+        "capital": 102522199000,
+        "profit": 5237003000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 1131692163000,
+        "capital": 111066266000,
+        "profit": 4335496000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 1217424727000,
+        "capital": 102057036000,
+        "profit": 3842704000
+      }
+    ]
+  }
+}

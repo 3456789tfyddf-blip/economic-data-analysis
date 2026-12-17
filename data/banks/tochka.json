@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:07:04+05:00",
+  "data": {
+    "name": "Банк Точка",
+    "registration_number": "3545",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 246359534000,
+        "capital": 10800474000,
+        "profit": 2492053000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 306632352000,
+        "capital": 10707099000,
+        "profit": -52668000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 272806612000,
+        "capital": 11641381000,
+        "profit": 1491276000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 294181147000,
+        "capital": 14256064000,
+        "profit": 2797874000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 307992465000,
+        "capital": 18317299000,
+        "profit": 3989015000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 340938681000,
+        "capital": 21068856000,
+        "profit": 3156989000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 310186014000,
+        "capital": 24538045000,
+        "profit": 3626368000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 310000187000,
+        "capital": 26924038000,
+        "profit": 2536785000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 340834090000,
+        "capital": 29749155000,
+        "profit": 2942483000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 391557619000,
+        "capital": 32214087000,
+        "profit": 3243578000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 359296194000,
+        "capital": 39229155000,
+        "profit": 6836261000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 350835667000,
+        "capital": 19519693000,
+        "profit": 2674103000
+      }
+    ]
+  }
+}

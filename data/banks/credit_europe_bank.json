@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:10:11+05:00",
+  "data": {
+    "name": "Кредит Европа Банк",
+    "registration_number": "3311",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 245019877000,
+        "capital": 27098660000,
+        "profit": 4042604000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 212201810000,
+        "capital": 25055024000,
+        "profit": 3420355000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 226365842000,
+        "capital": 28537614000,
+        "profit": 4259667000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 222438408000,
+        "capital": 23482810000,
+        "profit": 2409438000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 213527396000,
+        "capital": 27849359000,
+        "profit": 5326133000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 194276941000,
+        "capital": 24024301000,
+        "profit": 3421953000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 208740783000,
+        "capital": 28235829000,
+        "profit": 4403170000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 201873798000,
+        "capital": 25403914000,
+        "profit": 1957585000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 225913028000,
+        "capital": 29445150000,
+        "profit": 4359909000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 242933744000,
+        "capital": 25585397000,
+        "profit": 2717688000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 219129722000,
+        "capital": 28471137000,
+        "profit": 3099266000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 232145848000,
+        "capital": 26501584000,
+        "profit": 3204027000
+      }
+    ]
+  }
+}

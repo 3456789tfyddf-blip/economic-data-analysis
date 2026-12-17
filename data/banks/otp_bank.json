@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:09:21+05:00",
+  "data": {
+    "name": "ОТП Банк",
+    "registration_number": "2766",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 335632704000,
+        "capital": 51258772000,
+        "profit": 6490209000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 354613425000,
+        "capital": 44216539000,
+        "profit": 5262964000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 409052856000,
+        "capital": 51485277000,
+        "profit": 7983283000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 445690504000,
+        "capital": 51530116000,
+        "profit": 6581022000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 536337898000,
+        "capital": 54560095000,
+        "profit": 7942760000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 605618450000,
+        "capital": 62876467000,
+        "profit": 10126068000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 653344677000,
+        "capital": 82769143000,
+        "profit": 20395420000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 661746975000,
+        "capital": 89735948000,
+        "profit": 10473256000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 704676127000,
+        "capital": 86601889000,
+        "profit": 10132909000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 758490123000,
+        "capital": 100883542000,
+        "profit": 9236846000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 794137573000,
+        "capital": 109777975000,
+        "profit": 9934082000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 858129737000,
+        "capital": 125044053000,
+        "profit": 14130003000
+      }
+    ]
+  }
+}

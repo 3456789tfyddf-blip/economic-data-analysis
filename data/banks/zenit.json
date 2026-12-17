@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:09:20+05:00",
+  "data": {
+    "name": "Банк Зенит",
+    "registration_number": "3255",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 292724420000,
+        "capital": 37852831000,
+        "profit": -1620847000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 306313013000,
+        "capital": 37546503000,
+        "profit": 467214000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 302356557000,
+        "capital": 36890897000,
+        "profit": 174114000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 313440298000,
+        "capital": 38604901000,
+        "profit": 654024000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 292639604000,
+        "capital": 40090240000,
+        "profit": 6910604000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 304636089000,
+        "capital": 39208449000,
+        "profit": 2006446000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 274388404000,
+        "capital": 38802026000,
+        "profit": 3482000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 279722690000,
+        "capital": 37678522000,
+        "profit": -553320000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 279838214000,
+        "capital": 37891530000,
+        "profit": 1078113000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 283774250000,
+        "capital": 37302482000,
+        "profit": 1594407000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 269691694000,
+        "capital": 36091911000,
+        "profit": 354861000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 279056925000,
+        "capital": 35338444000,
+        "profit": 193576000
+      }
+    ]
+  }
+}

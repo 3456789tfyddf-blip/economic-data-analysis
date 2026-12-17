@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:06:21+05:00",
+  "data": {
+    "name": "МКБ",
+    "registration_number": "1978",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 4961834330000,
+        "capital": 392482865000,
+        "profit": 19005807000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 4761062164000,
+        "capital": 389463531000,
+        "profit": 2468199000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 4925455000000,
+        "capital": 402028986000,
+        "profit": 13265994000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 4920817257000,
+        "capital": 383080340000,
+        "profit": 8216893000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 5183649395000,
+        "capital": 377439590000,
+        "profit": 7133684000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 5104261874000,
+        "capital": 382432124000,
+        "profit": 3233610000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 4886351757000,
+        "capital": 361450412000,
+        "profit": 5345280000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 4648504553000,
+        "capital": 334371421000,
+        "profit": 11835631000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 5489051304000,
+        "capital": 341176341000,
+        "profit": 12932225000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 4924751405000,
+        "capital": 342924147000,
+        "profit": -9047425000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 4787778676000,
+        "capital": 355407495000,
+        "profit": 12996973000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 4698570238000,
+        "capital": 349829028000,
+        "profit": 2122615000
+      }
+    ]
+  }
+}

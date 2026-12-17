@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:10:32+05:00",
+  "data": {
+    "name": "Абсолют Банк",
+    "registration_number": "2306",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 268070864000,
+        "capital": 46477563000,
+        "profit": 1862175000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 262861354000,
+        "capital": 48153195000,
+        "profit": -1509986000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 267884857000,
+        "capital": 50026885000,
+        "profit": 875925000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 271748737000,
+        "capital": 49885795000,
+        "profit": 165928000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 280142574000,
+        "capital": 50363792000,
+        "profit": 1946164000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 291039046000,
+        "capital": 48277778000,
+        "profit": 634808000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 292908233000,
+        "capital": 49654173000,
+        "profit": 1321627000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 291177599000,
+        "capital": 47332121000,
+        "profit": -1076068000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 311654597000,
+        "capital": 49068174000,
+        "profit": 1553990000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 332172731000,
+        "capital": 48391392000,
+        "profit": 669529000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 317223917000,
+        "capital": 49098880000,
+        "profit": 1209779000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 303444354000,
+        "capital": 46371037000,
+        "profit": 438156000
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:06:21+05:00",
+  "data": {
+    "name": "Банк ДОМ.РФ",
+    "registration_number": "2312",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 2161063337000,
+        "capital": 263213650000,
+        "profit": 11503024000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 2558199188000,
+        "capital": 262117603000,
+        "profit": 5611803000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 2629248223000,
+        "capital": 266088094000,
+        "profit": 12791601000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 2995516967000,
+        "capital": 289013403000,
+        "profit": 4485235000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 3176214869000,
+        "capital": 303576724000,
+        "profit": 20150241000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 3562897224000,
+        "capital": 345930423000,
+        "profit": 8388374000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 3468478392000,
+        "capital": 353163129000,
+        "profit": 9745871000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 3724750515000,
+        "capital": 366991865000,
+        "profit": 21214011000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 3840524293000,
+        "capital": 382603897000,
+        "profit": 20059732000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 4295524466000,
+        "capital": 408124484000,
+        "profit": 29265232000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 4552567403000,
+        "capital": 429200623000,
+        "profit": 31232796000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 4764262959000,
+        "capital": 449471468000,
+        "profit": 24434405000
+      }
+    ]
+  }
+}

@@ -1,0 +1,3089 @@
+{
+  "updated_at": "2026-12-17T16:07:46+05:00",
+  "data": {
+    "code": "dep",
+    "name": "Депозиты",
+    "history": [
+      {
+        "date": "2014-01-31",
+        "report_date": "2014-02-01",
+        "value": 30030200000000,
+        "transferable_rub": {
+          "other_financial": 501800000000,
+          "nonfinancial": 5019700000000,
+          "households": 2510300000000
+        },
+        "other_rub": {
+          "other_financial": 1189900000000,
+          "nonfinancial": 3216800000000,
+          "households": 10759500000000
+        },
+        "foreign_currency": {
+          "other_financial": 87800000000,
+          "nonfinancial": 3597700000000,
+          "households": 3146700000000
+        }
+      },
+      {
+        "date": "2014-02-28",
+        "report_date": "2014-03-01",
+        "value": 30575800000000,
+        "transferable_rub": {
+          "other_financial": 516400000000,
+          "nonfinancial": 5173400000000,
+          "households": 2581800000000
+        },
+        "other_rub": {
+          "other_financial": 1191300000000,
+          "nonfinancial": 3250400000000,
+          "households": 10755800000000
+        },
+        "foreign_currency": {
+          "other_financial": 83600000000,
+          "nonfinancial": 3743500000000,
+          "households": 3279600000000
+        }
+      },
+      {
+        "date": "2014-03-31",
+        "report_date": "2014-04-01",
+        "value": 30105400000000,
+        "transferable_rub": {
+          "other_financial": 485000000000,
+          "nonfinancial": 5133000000000,
+          "households": 2516900000000
+        },
+        "other_rub": {
+          "other_financial": 1172200000000,
+          "nonfinancial": 3067900000000,
+          "households": 10536200000000
+        },
+        "foreign_currency": {
+          "other_financial": 95200000000,
+          "nonfinancial": 3835100000000,
+          "households": 3263900000000
+        }
+      },
+      {
+        "date": "2014-04-30",
+        "report_date": "2014-05-01",
+        "value": 30158100000000,
+        "transferable_rub": {
+          "other_financial": 498500000000,
+          "nonfinancial": 4799600000000,
+          "households": 2701600000000
+        },
+        "other_rub": {
+          "other_financial": 1196200000000,
+          "nonfinancial": 3271500000000,
+          "households": 10634900000000
+        },
+        "foreign_currency": {
+          "other_financial": 89200000000,
+          "nonfinancial": 3727400000000,
+          "households": 3239200000000
+        }
+      },
+      {
+        "date": "2014-05-31",
+        "report_date": "2014-06-01",
+        "value": 30179400000000,
+        "transferable_rub": {
+          "other_financial": 514600000000,
+          "nonfinancial": 4789100000000,
+          "households": 2633400000000
+        },
+        "other_rub": {
+          "other_financial": 1195100000000,
+          "nonfinancial": 3272700000000,
+          "households": 10722800000000
+        },
+        "foreign_currency": {
+          "other_financial": 96400000000,
+          "nonfinancial": 3808400000000,
+          "households": 3146900000000
+        }
+      },
+      {
+        "date": "2014-06-30",
+        "report_date": "2014-07-01",
+        "value": 30066800000000,
+        "transferable_rub": {
+          "other_financial": 492400000000,
+          "nonfinancial": 4949600000000,
+          "households": 2735200000000
+        },
+        "other_rub": {
+          "other_financial": 1187400000000,
+          "nonfinancial": 3130800000000,
+          "households": 10814100000000
+        },
+        "foreign_currency": {
+          "other_financial": 93700000000,
+          "nonfinancial": 3575000000000,
+          "households": 3088600000000
+        }
+      },
+      {
+        "date": "2014-07-31",
+        "report_date": "2014-08-01",
+        "value": 30193300000000,
+        "transferable_rub": {
+          "other_financial": 476000000000,
+          "nonfinancial": 4726500000000,
+          "households": 2717600000000
+        },
+        "other_rub": {
+          "other_financial": 1271800000000,
+          "nonfinancial": 3195700000000,
+          "households": 10919500000000
+        },
+        "foreign_currency": {
+          "other_financial": 92900000000,
+          "nonfinancial": 3580900000000,
+          "households": 3212400000000
+        }
+      },
+      {
+        "date": "2014-08-31",
+        "report_date": "2014-09-01",
+        "value": 30357600000000,
+        "transferable_rub": {
+          "other_financial": 441200000000,
+          "nonfinancial": 4619900000000,
+          "households": 2759100000000
+        },
+        "other_rub": {
+          "other_financial": 1255300000000,
+          "nonfinancial": 3284900000000,
+          "households": 11014200000000
+        },
+        "foreign_currency": {
+          "other_financial": 93200000000,
+          "nonfinancial": 3646700000000,
+          "households": 3243100000000
+        }
+      },
+      {
+        "date": "2014-09-30",
+        "report_date": "2014-10-01",
+        "value": 30791000000000,
+        "transferable_rub": {
+          "other_financial": 405600000000,
+          "nonfinancial": 4717800000000,
+          "households": 2664300000000
+        },
+        "other_rub": {
+          "other_financial": 1251600000000,
+          "nonfinancial": 3241900000000,
+          "households": 11057100000000
+        },
+        "foreign_currency": {
+          "other_financial": 94200000000,
+          "nonfinancial": 4044700000000,
+          "households": 3313800000000
+        }
+      },
+      {
+        "date": "2014-10-31",
+        "report_date": "2014-11-01",
+        "value": 31503000000000,
+        "transferable_rub": {
+          "other_financial": 372300000000,
+          "nonfinancial": 4316500000000,
+          "households": 2663700000000
+        },
+        "other_rub": {
+          "other_financial": 1271000000000,
+          "nonfinancial": 3313200000000,
+          "households": 10986900000000
+        },
+        "foreign_currency": {
+          "other_financial": 111800000000,
+          "nonfinancial": 4727300000000,
+          "households": 3740300000000
+        }
+      },
+      {
+        "date": "2014-11-30",
+        "report_date": "2014-12-01",
+        "value": 32748800000000,
+        "transferable_rub": {
+          "other_financial": 424200000000,
+          "nonfinancial": 4704000000000,
+          "households": 2672800000000
+        },
+        "other_rub": {
+          "other_financial": 1275100000000,
+          "nonfinancial": 3237500000000,
+          "households": 10908300000000
+        },
+        "foreign_currency": {
+          "other_financial": 109400000000,
+          "nonfinancial": 5246800000000,
+          "households": 4170700000000
+        }
+      },
+      {
+        "date": "2014-12-31",
+        "report_date": "2015-01-01",
+        "value": 35271000000000,
+        "transferable_rub": {
+          "other_financial": 441200000000,
+          "nonfinancial": 4966000000000,
+          "households": 2762800000000
+        },
+        "other_rub": {
+          "other_financial": 1294700000000,
+          "nonfinancial": 4310100000000,
+          "households": 10669500000000
+        },
+        "foreign_currency": {
+          "other_financial": 125600000000,
+          "nonfinancial": 5993200000000,
+          "households": 4707900000000
+        }
+      },
+      {
+        "date": "2015-01-31",
+        "report_date": "2015-02-01",
+        "value": 37967800000000,
+        "transferable_rub": {
+          "other_financial": 431400000000,
+          "nonfinancial": 5462600000000,
+          "households": 2360900000000
+        },
+        "other_rub": {
+          "other_financial": 1331500000000,
+          "nonfinancial": 3879700000000,
+          "households": 10867200000000
+        },
+        "foreign_currency": {
+          "other_financial": 169500000000,
+          "nonfinancial": 7820000000000,
+          "households": 5645000000000
+        }
+      },
+      {
+        "date": "2015-02-28",
+        "report_date": "2015-03-01",
+        "value": 36702400000000,
+        "transferable_rub": {
+          "other_financial": 316400000000,
+          "nonfinancial": 5481600000000,
+          "households": 2451100000000
+        },
+        "other_rub": {
+          "other_financial": 1337500000000,
+          "nonfinancial": 3833500000000,
+          "households": 11132800000000
+        },
+        "foreign_currency": {
+          "other_financial": 153700000000,
+          "nonfinancial": 6954500000000,
+          "households": 5041300000000
+        }
+      },
+      {
+        "date": "2015-03-31",
+        "report_date": "2015-04-01",
+        "value": 36130500000000,
+        "transferable_rub": {
+          "other_financial": 429400000000,
+          "nonfinancial": 5369600000000,
+          "households": 2410000000000
+        },
+        "other_rub": {
+          "other_financial": 1317100000000,
+          "nonfinancial": 3613100000000,
+          "households": 11348400000000
+        },
+        "foreign_currency": {
+          "other_financial": 137300000000,
+          "nonfinancial": 6633300000000,
+          "households": 4872300000000
+        }
+      },
+      {
+        "date": "2015-04-30",
+        "report_date": "2015-05-01",
+        "value": 35550900000000,
+        "transferable_rub": {
+          "other_financial": 733500000000,
+          "nonfinancial": 4800800000000,
+          "households": 2599700000000
+        },
+        "other_rub": {
+          "other_financial": 1556800000000,
+          "nonfinancial": 3828000000000,
+          "households": 11558400000000
+        },
+        "foreign_currency": {
+          "other_financial": 153200000000,
+          "nonfinancial": 5813600000000,
+          "households": 4506900000000
+        }
+      },
+      {
+        "date": "2015-05-31",
+        "report_date": "2015-06-01",
+        "value": 35707000000000,
+        "transferable_rub": {
+          "other_financial": 661700000000,
+          "nonfinancial": 5017800000000,
+          "households": 2566900000000
+        },
+        "other_rub": {
+          "other_financial": 1586700000000,
+          "nonfinancial": 3731400000000,
+          "households": 11679300000000
+        },
+        "foreign_currency": {
+          "other_financial": 157700000000,
+          "nonfinancial": 5620800000000,
+          "households": 4684700000000
+        }
+      },
+      {
+        "date": "2015-06-30",
+        "report_date": "2015-07-01",
+        "value": 36508800000000,
+        "transferable_rub": {
+          "other_financial": 540600000000,
+          "nonfinancial": 5151100000000,
+          "households": 2673100000000
+        },
+        "other_rub": {
+          "other_financial": 1584400000000,
+          "nonfinancial": 3519500000000,
+          "households": 11808000000000
+        },
+        "foreign_currency": {
+          "other_financial": 174300000000,
+          "nonfinancial": 6108900000000,
+          "households": 4948900000000
+        }
+      },
+      {
+        "date": "2015-07-31",
+        "report_date": "2015-08-01",
+        "value": 37083700000000,
+        "transferable_rub": {
+          "other_financial": 552600000000,
+          "nonfinancial": 4915000000000,
+          "households": 2736400000000
+        },
+        "other_rub": {
+          "other_financial": 1482500000000,
+          "nonfinancial": 3661500000000,
+          "households": 11938400000000
+        },
+        "foreign_currency": {
+          "other_financial": 202900000000,
+          "nonfinancial": 6326400000000,
+          "households": 5268000000000
+        }
+      },
+      {
+        "date": "2015-08-31",
+        "report_date": "2015-09-01",
+        "value": 38983700000000,
+        "transferable_rub": {
+          "other_financial": 525500000000,
+          "nonfinancial": 5229200000000,
+          "households": 2638100000000
+        },
+        "other_rub": {
+          "other_financial": 1459700000000,
+          "nonfinancial": 3551600000000,
+          "households": 12067500000000
+        },
+        "foreign_currency": {
+          "other_financial": 212700000000,
+          "nonfinancial": 7335300000000,
+          "households": 5964100000000
+        }
+      },
+      {
+        "date": "2015-09-30",
+        "report_date": "2015-10-01",
+        "value": 39568800000000,
+        "transferable_rub": {
+          "other_financial": 496300000000,
+          "nonfinancial": 5104300000000,
+          "households": 2635700000000
+        },
+        "other_rub": {
+          "other_financial": 1445100000000,
+          "nonfinancial": 3476800000000,
+          "households": 12149500000000
+        },
+        "foreign_currency": {
+          "other_financial": 212900000000,
+          "nonfinancial": 8071800000000,
+          "households": 5976400000000
+        }
+      },
+      {
+        "date": "2015-10-31",
+        "report_date": "2015-11-01",
+        "value": 39293300000000,
+        "transferable_rub": {
+          "other_financial": 481500000000,
+          "nonfinancial": 4914400000000,
+          "households": 2605700000000
+        },
+        "other_rub": {
+          "other_financial": 1413000000000,
+          "nonfinancial": 3686500000000,
+          "households": 12273000000000
+        },
+        "foreign_currency": {
+          "other_financial": 223200000000,
+          "nonfinancial": 7848900000000,
+          "households": 5847100000000
+        }
+      },
+      {
+        "date": "2015-11-30",
+        "report_date": "2015-12-01",
+        "value": 40126700000000,
+        "transferable_rub": {
+          "other_financial": 524900000000,
+          "nonfinancial": 5310700000000,
+          "households": 2627300000000
+        },
+        "other_rub": {
+          "other_financial": 1349300000000,
+          "nonfinancial": 3725500000000,
+          "households": 12419100000000
+        },
+        "foreign_currency": {
+          "other_financial": 228800000000,
+          "nonfinancial": 7970100000000,
+          "households": 5971000000000
+        }
+      },
+      {
+        "date": "2015-12-31",
+        "report_date": "2016-01-01",
+        "value": 43554500000000,
+        "transferable_rub": {
+          "other_financial": 532800000000,
+          "nonfinancial": 5472900000000,
+          "households": 3270700000000
+        },
+        "other_rub": {
+          "other_financial": 1385200000000,
+          "nonfinancial": 4505000000000,
+          "households": 12773900000000
+        },
+        "foreign_currency": {
+          "other_financial": 256700000000,
+          "nonfinancial": 8753300000000,
+          "households": 6604000000000
+        }
+      },
+      {
+        "date": "2016-01-31",
+        "report_date": "2016-02-01",
+        "value": 43147700000000,
+        "transferable_rub": {
+          "other_financial": 558200000000,
+          "nonfinancial": 5554300000000,
+          "households": 2739700000000
+        },
+        "other_rub": {
+          "other_financial": 1349400000000,
+          "nonfinancial": 3776700000000,
+          "households": 12901600000000
+        },
+        "foreign_currency": {
+          "other_financial": 267000000000,
+          "nonfinancial": 9356900000000,
+          "households": 6643900000000
+        }
+      },
+      {
+        "date": "2016-02-29",
+        "report_date": "2016-03-01",
+        "value": 43394600000000,
+        "transferable_rub": {
+          "other_financial": 616600000000,
+          "nonfinancial": 5500900000000,
+          "households": 2826300000000
+        },
+        "other_rub": {
+          "other_financial": 1324700000000,
+          "nonfinancial": 3832500000000,
+          "households": 13058900000000
+        },
+        "foreign_currency": {
+          "other_financial": 255100000000,
+          "nonfinancial": 9448600000000,
+          "households": 6531000000000
+        }
+      },
+      {
+        "date": "2016-03-31",
+        "report_date": "2016-04-01",
+        "value": 42288500000000,
+        "transferable_rub": {
+          "other_financial": 906700000000,
+          "nonfinancial": 5517600000000,
+          "households": 2834900000000
+        },
+        "other_rub": {
+          "other_financial": 1370500000000,
+          "nonfinancial": 3738400000000,
+          "households": 13177800000000
+        },
+        "foreign_currency": {
+          "other_financial": 281800000000,
+          "nonfinancial": 8521500000000,
+          "households": 5939300000000
+        }
+      },
+      {
+        "date": "2016-04-30",
+        "report_date": "2016-05-01",
+        "value": 41746600000000,
+        "transferable_rub": {
+          "other_financial": 706900000000,
+          "nonfinancial": 5278800000000,
+          "households": 3023300000000
+        },
+        "other_rub": {
+          "other_financial": 1475700000000,
+          "nonfinancial": 3963400000000,
+          "households": 13354100000000
+        },
+        "foreign_currency": {
+          "other_financial": 256300000000,
+          "nonfinancial": 7970700000000,
+          "households": 5717400000000
+        }
+      },
+      {
+        "date": "2016-05-31",
+        "report_date": "2016-06-01",
+        "value": 42443800000000,
+        "transferable_rub": {
+          "other_financial": 785300000000,
+          "nonfinancial": 5584700000000,
+          "households": 3069300000000
+        },
+        "other_rub": {
+          "other_financial": 1424900000000,
+          "nonfinancial": 3989700000000,
+          "households": 13492200000000
+        },
+        "foreign_currency": {
+          "other_financial": 278700000000,
+          "nonfinancial": 7986600000000,
+          "households": 5832400000000
+        }
+      },
+      {
+        "date": "2016-06-30",
+        "report_date": "2016-07-01",
+        "value": 41988000000000,
+        "transferable_rub": {
+          "other_financial": 621800000000,
+          "nonfinancial": 5597500000000,
+          "households": 3258200000000
+        },
+        "other_rub": {
+          "other_financial": 1417600000000,
+          "nonfinancial": 4020400000000,
+          "households": 13568700000000
+        },
+        "foreign_currency": {
+          "other_financial": 240200000000,
+          "nonfinancial": 7534500000000,
+          "households": 5729100000000
+        }
+      },
+      {
+        "date": "2016-07-31",
+        "report_date": "2016-08-01",
+        "value": 42140100000000,
+        "transferable_rub": {
+          "other_financial": 700400000000,
+          "nonfinancial": 5219600000000,
+          "households": 3264800000000
+        },
+        "other_rub": {
+          "other_financial": 1376100000000,
+          "nonfinancial": 4331100000000,
+          "households": 13676800000000
+        },
+        "foreign_currency": {
+          "other_financial": 243300000000,
+          "nonfinancial": 7313500000000,
+          "households": 6014500000000
+        }
+      },
+      {
+        "date": "2016-08-31",
+        "report_date": "2016-09-01",
+        "value": 41716400000000,
+        "transferable_rub": {
+          "other_financial": 686700000000,
+          "nonfinancial": 5306900000000,
+          "households": 3265300000000
+        },
+        "other_rub": {
+          "other_financial": 1412400000000,
+          "nonfinancial": 4223600000000,
+          "households": 13812300000000
+        },
+        "foreign_currency": {
+          "other_financial": 231300000000,
+          "nonfinancial": 6925600000000,
+          "households": 5852300000000
+        }
+      },
+      {
+        "date": "2016-09-30",
+        "report_date": "2016-10-01",
+        "value": 41561300000000,
+        "transferable_rub": {
+          "other_financial": 652800000000,
+          "nonfinancial": 5192400000000,
+          "households": 3266300000000
+        },
+        "other_rub": {
+          "other_financial": 1423900000000,
+          "nonfinancial": 4367200000000,
+          "households": 13833900000000
+        },
+        "foreign_currency": {
+          "other_financial": 231000000000,
+          "nonfinancial": 6828700000000,
+          "households": 5765100000000
+        }
+      },
+      {
+        "date": "2016-10-31",
+        "report_date": "2016-11-01",
+        "value": 41287400000000,
+        "transferable_rub": {
+          "other_financial": 593500000000,
+          "nonfinancial": 5364600000000,
+          "households": 3197100000000
+        },
+        "other_rub": {
+          "other_financial": 1473800000000,
+          "nonfinancial": 4078600000000,
+          "households": 14004400000000
+        },
+        "foreign_currency": {
+          "other_financial": 247700000000,
+          "nonfinancial": 6569300000000,
+          "households": 5758400000000
+        }
+      },
+      {
+        "date": "2016-11-30",
+        "report_date": "2016-12-01",
+        "value": 42034800000000,
+        "transferable_rub": {
+          "other_financial": 637200000000,
+          "nonfinancial": 5444900000000,
+          "households": 3184600000000
+        },
+        "other_rub": {
+          "other_financial": 1353300000000,
+          "nonfinancial": 4252900000000,
+          "households": 14242800000000
+        },
+        "foreign_currency": {
+          "other_financial": 224900000000,
+          "nonfinancial": 6817300000000,
+          "households": 5876900000000
+        }
+      },
+      {
+        "date": "2016-12-31",
+        "report_date": "2017-01-01",
+        "value": 42692000000000,
+        "transferable_rub": {
+          "other_financial": 549000000000,
+          "nonfinancial": 5684200000000,
+          "households": 3694400000000
+        },
+        "other_rub": {
+          "other_financial": 1379800000000,
+          "nonfinancial": 4762000000000,
+          "households": 14633400000000
+        },
+        "foreign_currency": {
+          "other_financial": 217300000000,
+          "nonfinancial": 6253800000000,
+          "households": 5518100000000
+        }
+      },
+      {
+        "date": "2017-01-31",
+        "report_date": "2017-02-01",
+        "value": 43187300000000,
+        "transferable_rub": {
+          "other_financial": 621200000000,
+          "nonfinancial": 5767500000000,
+          "households": 3393400000000
+        },
+        "other_rub": {
+          "other_financial": 1363400000000,
+          "nonfinancial": 4526600000000,
+          "households": 14801300000000
+        },
+        "foreign_currency": {
+          "other_financial": 225000000000,
+          "nonfinancial": 7001800000000,
+          "households": 5487100000000
+        }
+      },
+      {
+        "date": "2017-02-28",
+        "report_date": "2017-03-01",
+        "value": 43054000000000,
+        "transferable_rub": {
+          "other_financial": 598200000000,
+          "nonfinancial": 5803800000000,
+          "households": 3507600000000
+        },
+        "other_rub": {
+          "other_financial": 1391500000000,
+          "nonfinancial": 4621000000000,
+          "households": 14953100000000
+        },
+        "foreign_currency": {
+          "other_financial": 214900000000,
+          "nonfinancial": 6671100000000,
+          "households": 5292800000000
+        }
+      },
+      {
+        "date": "2017-03-31",
+        "report_date": "2017-04-01",
+        "value": 42569600000000,
+        "transferable_rub": {
+          "other_financial": 751300000000,
+          "nonfinancial": 5450500000000,
+          "households": 3494100000000
+        },
+        "other_rub": {
+          "other_financial": 1376900000000,
+          "nonfinancial": 4837100000000,
+          "households": 15035400000000
+        },
+        "foreign_currency": {
+          "other_financial": 221200000000,
+          "nonfinancial": 6282800000000,
+          "households": 5120300000000
+        }
+      },
+      {
+        "date": "2017-04-30",
+        "report_date": "2017-05-01",
+        "value": 42608100000000,
+        "transferable_rub": {
+          "other_financial": 637200000000,
+          "nonfinancial": 5288100000000,
+          "households": 3587200000000
+        },
+        "other_rub": {
+          "other_financial": 1414100000000,
+          "nonfinancial": 4876100000000,
+          "households": 15086100000000
+        },
+        "foreign_currency": {
+          "other_financial": 256300000000,
+          "nonfinancial": 6205400000000,
+          "households": 5257600000000
+        }
+      },
+      {
+        "date": "2017-05-31",
+        "report_date": "2017-06-01",
+        "value": 43137700000000,
+        "transferable_rub": {
+          "other_financial": 667200000000,
+          "nonfinancial": 5597000000000,
+          "households": 3608400000000
+        },
+        "other_rub": {
+          "other_financial": 1345900000000,
+          "nonfinancial": 5000000000000,
+          "households": 15191400000000
+        },
+        "foreign_currency": {
+          "other_financial": 217700000000,
+          "nonfinancial": 6343400000000,
+          "households": 5166700000000
+        }
+      },
+      {
+        "date": "2017-06-30",
+        "report_date": "2017-07-01",
+        "value": 43718000000000,
+        "transferable_rub": {
+          "other_financial": 644500000000,
+          "nonfinancial": 5547200000000,
+          "households": 3901900000000
+        },
+        "other_rub": {
+          "other_financial": 1274100000000,
+          "nonfinancial": 5018700000000,
+          "households": 15289800000000
+        },
+        "foreign_currency": {
+          "other_financial": 226900000000,
+          "nonfinancial": 6410900000000,
+          "households": 5404000000000
+        }
+      },
+      {
+        "date": "2017-07-31",
+        "report_date": "2017-08-01",
+        "value": 43459100000000,
+        "transferable_rub": {
+          "other_financial": 635400000000,
+          "nonfinancial": 5465200000000,
+          "households": 3923600000000
+        },
+        "other_rub": {
+          "other_financial": 1207700000000,
+          "nonfinancial": 4740400000000,
+          "households": 15269700000000
+        },
+        "foreign_currency": {
+          "other_financial": 230700000000,
+          "nonfinancial": 6591200000000,
+          "households": 5395200000000
+        }
+      },
+      {
+        "date": "2017-08-31",
+        "report_date": "2017-09-01",
+        "value": 43355800000000,
+        "transferable_rub": {
+          "other_financial": 626500000000,
+          "nonfinancial": 5500200000000,
+          "households": 3883300000000
+        },
+        "other_rub": {
+          "other_financial": 1229900000000,
+          "nonfinancial": 4752500000000,
+          "households": 15360400000000
+        },
+        "foreign_currency": {
+          "other_financial": 231900000000,
+          "nonfinancial": 6460500000000,
+          "households": 5310600000000
+        }
+      },
+      {
+        "date": "2017-09-30",
+        "report_date": "2017-10-01",
+        "value": 43320800000000,
+        "transferable_rub": {
+          "other_financial": 577700000000,
+          "nonfinancial": 5469500000000,
+          "households": 3873100000000
+        },
+        "other_rub": {
+          "other_financial": 1215100000000,
+          "nonfinancial": 4903100000000,
+          "households": 15445000000000
+        },
+        "foreign_currency": {
+          "other_financial": 299500000000,
+          "nonfinancial": 6325100000000,
+          "households": 5212700000000
+        }
+      },
+      {
+        "date": "2017-10-31",
+        "report_date": "2017-11-01",
+        "value": 43321600000000,
+        "transferable_rub": {
+          "other_financial": 633500000000,
+          "nonfinancial": 5601800000000,
+          "households": 3832100000000
+        },
+        "other_rub": {
+          "other_financial": 1198700000000,
+          "nonfinancial": 4777800000000,
+          "households": 15553000000000
+        },
+        "foreign_currency": {
+          "other_financial": 229000000000,
+          "nonfinancial": 6340200000000,
+          "households": 5155500000000
+        }
+      },
+      {
+        "date": "2017-11-30",
+        "report_date": "2017-12-01",
+        "value": 44080700000000,
+        "transferable_rub": {
+          "other_financial": 628000000000,
+          "nonfinancial": 5767200000000,
+          "households": 3899700000000
+        },
+        "other_rub": {
+          "other_financial": 1188700000000,
+          "nonfinancial": 4844400000000,
+          "households": 15713300000000
+        },
+        "foreign_currency": {
+          "other_financial": 224000000000,
+          "nonfinancial": 6638400000000,
+          "households": 5177000000000
+        }
+      },
+      {
+        "date": "2017-12-31",
+        "report_date": "2018-01-01",
+        "value": 45831300000000,
+        "transferable_rub": {
+          "other_financial": 654500000000,
+          "nonfinancial": 5842400000000,
+          "households": 4565900000000
+        },
+        "other_rub": {
+          "other_financial": 1319200000000,
+          "nonfinancial": 5536900000000,
+          "households": 16077300000000
+        },
+        "foreign_currency": {
+          "other_financial": 217700000000,
+          "nonfinancial": 6490200000000,
+          "households": 5127200000000
+        }
+      },
+      {
+        "date": "2018-01-31",
+        "report_date": "2018-02-01",
+        "value": 45612600000000,
+        "transferable_rub": {
+          "other_financial": 744100000000,
+          "nonfinancial": 5897100000000,
+          "households": 4061100000000
+        },
+        "other_rub": {
+          "other_financial": 1321300000000,
+          "nonfinancial": 5220600000000,
+          "households": 16191200000000
+        },
+        "foreign_currency": {
+          "other_financial": 222900000000,
+          "nonfinancial": 6886700000000,
+          "households": 5067600000000
+        }
+      },
+      {
+        "date": "2018-02-28",
+        "report_date": "2018-03-01",
+        "value": 45345600000000,
+        "transferable_rub": {
+          "other_financial": 627500000000,
+          "nonfinancial": 5965500000000,
+          "households": 4357200000000
+        },
+        "other_rub": {
+          "other_financial": 1334900000000,
+          "nonfinancial": 5181800000000,
+          "households": 16279400000000
+        },
+        "foreign_currency": {
+          "other_financial": 216400000000,
+          "nonfinancial": 6399300000000,
+          "households": 4983600000000
+        }
+      },
+      {
+        "date": "2018-03-31",
+        "report_date": "2018-04-01",
+        "value": 45871900000000,
+        "transferable_rub": {
+          "other_financial": 641300000000,
+          "nonfinancial": 5884600000000,
+          "households": 4379300000000
+        },
+        "other_rub": {
+          "other_financial": 1290600000000,
+          "nonfinancial": 5260900000000,
+          "households": 16477800000000
+        },
+        "foreign_currency": {
+          "other_financial": 235900000000,
+          "nonfinancial": 6642400000000,
+          "households": 5059100000000
+        }
+      },
+      {
+        "date": "2018-04-30",
+        "report_date": "2018-05-01",
+        "value": 47107000000000,
+        "transferable_rub": {
+          "other_financial": 612900000000,
+          "nonfinancial": 5733300000000,
+          "households": 4702200000000
+        },
+        "other_rub": {
+          "other_financial": 1337300000000,
+          "nonfinancial": 5448000000000,
+          "households": 16577500000000
+        },
+        "foreign_currency": {
+          "other_financial": 208700000000,
+          "nonfinancial": 7198300000000,
+          "households": 5288800000000
+        }
+      },
+      {
+        "date": "2018-05-31",
+        "report_date": "2018-06-01",
+        "value": 47474500000000,
+        "transferable_rub": {
+          "other_financial": 590300000000,
+          "nonfinancial": 5956900000000,
+          "households": 4760100000000
+        },
+        "other_rub": {
+          "other_financial": 1326300000000,
+          "nonfinancial": 5325100000000,
+          "households": 16528400000000
+        },
+        "foreign_currency": {
+          "other_financial": 201700000000,
+          "nonfinancial": 7527100000000,
+          "households": 5258600000000
+        }
+      },
+      {
+        "date": "2018-06-30",
+        "report_date": "2018-07-01",
+        "value": 47898300000000,
+        "transferable_rub": {
+          "other_financial": 661800000000,
+          "nonfinancial": 5955800000000,
+          "households": 5041300000000
+        },
+        "other_rub": {
+          "other_financial": 1273000000000,
+          "nonfinancial": 5639200000000,
+          "households": 16610200000000
+        },
+        "foreign_currency": {
+          "other_financial": 196600000000,
+          "nonfinancial": 7241900000000,
+          "households": 5278500000000
+        }
+      },
+      {
+        "date": "2018-07-31",
+        "report_date": "2018-08-01",
+        "value": 47462800000000,
+        "transferable_rub": {
+          "other_financial": 554700000000,
+          "nonfinancial": 5963600000000,
+          "households": 5100200000000
+        },
+        "other_rub": {
+          "other_financial": 1212100000000,
+          "nonfinancial": 5376600000000,
+          "households": 16652000000000
+        },
+        "foreign_currency": {
+          "other_financial": 200800000000,
+          "nonfinancial": 7077000000000,
+          "households": 5325800000000
+        }
+      },
+      {
+        "date": "2018-08-31",
+        "report_date": "2018-09-01",
+        "value": 48558600000000,
+        "transferable_rub": {
+          "other_financial": 539000000000,
+          "nonfinancial": 5825100000000,
+          "households": 5084200000000
+        },
+        "other_rub": {
+          "other_financial": 1206800000000,
+          "nonfinancial": 5903900000000,
+          "households": 16662100000000
+        },
+        "foreign_currency": {
+          "other_financial": 202600000000,
+          "nonfinancial": 7432900000000,
+          "households": 5702000000000
+        }
+      },
+      {
+        "date": "2018-09-30",
+        "report_date": "2018-10-01",
+        "value": 48236800000000,
+        "transferable_rub": {
+          "other_financial": 546900000000,
+          "nonfinancial": 5851800000000,
+          "households": 5038300000000
+        },
+        "other_rub": {
+          "other_financial": 1243600000000,
+          "nonfinancial": 5831600000000,
+          "households": 16603900000000
+        },
+        "foreign_currency": {
+          "other_financial": 214900000000,
+          "nonfinancial": 7448900000000,
+          "households": 5456900000000
+        }
+      },
+      {
+        "date": "2018-10-31",
+        "report_date": "2018-11-01",
+        "value": 48275500000000,
+        "transferable_rub": {
+          "other_financial": 561900000000,
+          "nonfinancial": 5732600000000,
+          "households": 5144100000000
+        },
+        "other_rub": {
+          "other_financial": 1301800000000,
+          "nonfinancial": 5724800000000,
+          "households": 16706800000000
+        },
+        "foreign_currency": {
+          "other_financial": 220600000000,
+          "nonfinancial": 7438900000000,
+          "households": 5444000000000
+        }
+      },
+      {
+        "date": "2018-11-30",
+        "report_date": "2018-12-01",
+        "value": 49277500000000,
+        "transferable_rub": {
+          "other_financial": 552600000000,
+          "nonfinancial": 6080300000000,
+          "households": 4961100000000
+        },
+        "other_rub": {
+          "other_financial": 1407800000000,
+          "nonfinancial": 6035900000000,
+          "households": 16874900000000
+        },
+        "foreign_currency": {
+          "other_financial": 229900000000,
+          "nonfinancial": 7558300000000,
+          "households": 5576700000000
+        }
+      },
+      {
+        "date": "2018-12-31",
+        "report_date": "2019-01-01",
+        "value": 51909800000000,
+        "transferable_rub": {
+          "other_financial": 480100000000,
+          "nonfinancial": 6104400000000,
+          "households": 5700500000000
+        },
+        "other_rub": {
+          "other_financial": 1309400000000,
+          "nonfinancial": 6990100000000,
+          "households": 17185600000000
+        },
+        "foreign_currency": {
+          "other_financial": 237000000000,
+          "nonfinancial": 8009300000000,
+          "households": 5893400000000
+        }
+      },
+      {
+        "date": "2019-01-31",
+        "report_date": "2019-02-01",
+        "value": 50661800000000,
+        "transferable_rub": {
+          "other_financial": 531900000000,
+          "nonfinancial": 6197300000000,
+          "households": 5032300000000
+        },
+        "other_rub": {
+          "other_financial": 1450100000000,
+          "nonfinancial": 6264100000000,
+          "households": 17258600000000
+        },
+        "foreign_currency": {
+          "other_financial": 249200000000,
+          "nonfinancial": 7905500000000,
+          "households": 5772800000000
+        }
+      },
+      {
+        "date": "2019-02-28",
+        "report_date": "2019-03-01",
+        "value": 51334400000000,
+        "transferable_rub": {
+          "other_financial": 486300000000,
+          "nonfinancial": 6227200000000,
+          "households": 5204000000000
+        },
+        "other_rub": {
+          "other_financial": 1507800000000,
+          "nonfinancial": 6325100000000,
+          "households": 17435500000000
+        },
+        "foreign_currency": {
+          "other_financial": 241000000000,
+          "nonfinancial": 8054700000000,
+          "households": 5852800000000
+        }
+      },
+      {
+        "date": "2019-03-31",
+        "report_date": "2019-04-01",
+        "value": 51082500000000,
+        "transferable_rub": {
+          "other_financial": 525200000000,
+          "nonfinancial": 6141600000000,
+          "households": 5163600000000
+        },
+        "other_rub": {
+          "other_financial": 1444100000000,
+          "nonfinancial": 6324000000000,
+          "households": 17562500000000
+        },
+        "foreign_currency": {
+          "other_financial": 246400000000,
+          "nonfinancial": 7823400000000,
+          "households": 5851700000000
+        }
+      },
+      {
+        "date": "2019-04-30",
+        "report_date": "2019-05-01",
+        "value": 51305600000000,
+        "transferable_rub": {
+          "other_financial": 488000000000,
+          "nonfinancial": 5997800000000,
+          "households": 5576900000000
+        },
+        "other_rub": {
+          "other_financial": 1430600000000,
+          "nonfinancial": 6095700000000,
+          "households": 17735800000000
+        },
+        "foreign_currency": {
+          "other_financial": 256200000000,
+          "nonfinancial": 7836400000000,
+          "households": 5888200000000
+        }
+      },
+      {
+        "date": "2019-05-31",
+        "report_date": "2019-06-01",
+        "value": 51793600000000,
+        "transferable_rub": {
+          "other_financial": 484700000000,
+          "nonfinancial": 5980300000000,
+          "households": 5515300000000
+        },
+        "other_rub": {
+          "other_financial": 1503200000000,
+          "nonfinancial": 6373600000000,
+          "households": 17770100000000
+        },
+        "foreign_currency": {
+          "other_financial": 260000000000,
+          "nonfinancial": 7960100000000,
+          "households": 5946300000000
+        }
+      },
+      {
+        "date": "2019-06-30",
+        "report_date": "2019-07-01",
+        "value": 51678300000000,
+        "transferable_rub": {
+          "other_financial": 476300000000,
+          "nonfinancial": 6274200000000,
+          "households": 5774400000000
+        },
+        "other_rub": {
+          "other_financial": 1451000000000,
+          "nonfinancial": 6370300000000,
+          "households": 17810300000000
+        },
+        "foreign_currency": {
+          "other_financial": 260200000000,
+          "nonfinancial": 7403300000000,
+          "households": 5858300000000
+        }
+      },
+      {
+        "date": "2019-07-31",
+        "report_date": "2019-08-01",
+        "value": 51622500000000,
+        "transferable_rub": {
+          "other_financial": 509200000000,
+          "nonfinancial": 6245100000000,
+          "households": 5737900000000
+        },
+        "other_rub": {
+          "other_financial": 1460100000000,
+          "nonfinancial": 6310400000000,
+          "households": 17836800000000
+        },
+        "foreign_currency": {
+          "other_financial": 262500000000,
+          "nonfinancial": 7337700000000,
+          "households": 5922800000000
+        }
+      },
+      {
+        "date": "2019-08-31",
+        "report_date": "2019-09-01",
+        "value": 52453300000000,
+        "transferable_rub": {
+          "other_financial": 500700000000,
+          "nonfinancial": 6281700000000,
+          "households": 5805900000000
+        },
+        "other_rub": {
+          "other_financial": 1509800000000,
+          "nonfinancial": 6127000000000,
+          "households": 17993800000000
+        },
+        "foreign_currency": {
+          "other_financial": 268100000000,
+          "nonfinancial": 7804500000000,
+          "households": 6161800000000
+        }
+      },
+      {
+        "date": "2019-09-30",
+        "report_date": "2019-10-01",
+        "value": 52492700000000,
+        "transferable_rub": {
+          "other_financial": 509600000000,
+          "nonfinancial": 6632100000000,
+          "households": 5876700000000
+        },
+        "other_rub": {
+          "other_financial": 1475600000000,
+          "nonfinancial": 6348600000000,
+          "households": 18012500000000
+        },
+        "foreign_currency": {
+          "other_financial": 256000000000,
+          "nonfinancial": 7362400000000,
+          "households": 6019200000000
+        }
+      },
+      {
+        "date": "2019-10-31",
+        "report_date": "2019-11-01",
+        "value": 52277800000000,
+        "transferable_rub": {
+          "other_financial": 490800000000,
+          "nonfinancial": 6428200000000,
+          "households": 5863400000000
+        },
+        "other_rub": {
+          "other_financial": 1515500000000,
+          "nonfinancial": 6343800000000,
+          "households": 18087800000000
+        },
+        "foreign_currency": {
+          "other_financial": 260100000000,
+          "nonfinancial": 7337500000000,
+          "households": 5950700000000
+        }
+      },
+      {
+        "date": "2019-11-30",
+        "report_date": "2019-12-01",
+        "value": 53295200000000,
+        "transferable_rub": {
+          "other_financial": 500500000000,
+          "nonfinancial": 6598000000000,
+          "households": 6036900000000
+        },
+        "other_rub": {
+          "other_financial": 1595300000000,
+          "nonfinancial": 6927100000000,
+          "households": 18145100000000
+        },
+        "foreign_currency": {
+          "other_financial": 247900000000,
+          "nonfinancial": 7319900000000,
+          "households": 5924500000000
+        }
+      },
+      {
+        "date": "2019-12-31",
+        "report_date": "2020-01-01",
+        "value": 54839700000000,
+        "transferable_rub": {
+          "other_financial": 511800000000,
+          "nonfinancial": 6821200000000,
+          "households": 6870200000000
+        },
+        "other_rub": {
+          "other_financial": 1557100000000,
+          "nonfinancial": 7843700000000,
+          "households": 18397800000000
+        },
+        "foreign_currency": {
+          "other_financial": 235900000000,
+          "nonfinancial": 6794100000000,
+          "households": 5807900000000
+        }
+      },
+      {
+        "date": "2020-01-31",
+        "report_date": "2020-02-01",
+        "value": 54392000000000,
+        "transferable_rub": {
+          "other_financial": 520500000000,
+          "nonfinancial": 7004400000000,
+          "households": 6343800000000
+        },
+        "other_rub": {
+          "other_financial": 1613300000000,
+          "nonfinancial": 7262200000000,
+          "households": 18390000000000
+        },
+        "foreign_currency": {
+          "other_financial": 244500000000,
+          "nonfinancial": 7127800000000,
+          "households": 5885500000000
+        }
+      },
+      {
+        "date": "2020-02-29",
+        "report_date": "2020-03-01",
+        "value": 55777800000000,
+        "transferable_rub": {
+          "other_financial": 546300000000,
+          "nonfinancial": 7177600000000,
+          "households": 6629400000000
+        },
+        "other_rub": {
+          "other_financial": 1622000000000,
+          "nonfinancial": 7213000000000,
+          "households": 18455200000000
+        },
+        "foreign_currency": {
+          "other_financial": 259100000000,
+          "nonfinancial": 7738300000000,
+          "households": 6136900000000
+        }
+      },
+      {
+        "date": "2020-03-31",
+        "report_date": "2020-04-01",
+        "value": 58052100000000,
+        "transferable_rub": {
+          "other_financial": 535700000000,
+          "nonfinancial": 7525500000000,
+          "households": 6834200000000
+        },
+        "other_rub": {
+          "other_financial": 1633700000000,
+          "nonfinancial": 7343900000000,
+          "households": 18213100000000
+        },
+        "foreign_currency": {
+          "other_financial": 325600000000,
+          "nonfinancial": 8894600000000,
+          "households": 6745800000000
+        }
+      },
+      {
+        "date": "2020-04-30",
+        "report_date": "2020-05-01",
+        "value": 57217700000000,
+        "transferable_rub": {
+          "other_financial": 471200000000,
+          "nonfinancial": 7173400000000,
+          "households": 7434700000000
+        },
+        "other_rub": {
+          "other_financial": 1723200000000,
+          "nonfinancial": 7289700000000,
+          "households": 17947500000000
+        },
+        "foreign_currency": {
+          "other_financial": 358500000000,
+          "nonfinancial": 8498500000000,
+          "households": 6321000000000
+        }
+      },
+      {
+        "date": "2020-05-31",
+        "report_date": "2020-06-01",
+        "value": 56618800000000,
+        "transferable_rub": {
+          "other_financial": 492900000000,
+          "nonfinancial": 7250300000000,
+          "households": 7518800000000
+        },
+        "other_rub": {
+          "other_financial": 1629900000000,
+          "nonfinancial": 7192700000000,
+          "households": 17773500000000
+        },
+        "foreign_currency": {
+          "other_financial": 335100000000,
+          "nonfinancial": 8306600000000,
+          "households": 6119000000000
+        }
+      },
+      {
+        "date": "2020-06-30",
+        "report_date": "2020-07-01",
+        "value": 57169300000000,
+        "transferable_rub": {
+          "other_financial": 503000000000,
+          "nonfinancial": 7713800000000,
+          "households": 8084100000000
+        },
+        "other_rub": {
+          "other_financial": 1539400000000,
+          "nonfinancial": 7281400000000,
+          "households": 17754500000000
+        },
+        "foreign_currency": {
+          "other_financial": 384800000000,
+          "nonfinancial": 7819400000000,
+          "households": 6088900000000
+        }
+      },
+      {
+        "date": "2020-07-31",
+        "report_date": "2020-08-01",
+        "value": 57955000000000,
+        "transferable_rub": {
+          "other_financial": 518500000000,
+          "nonfinancial": 7528900000000,
+          "households": 8223000000000
+        },
+        "other_rub": {
+          "other_financial": 1719600000000,
+          "nonfinancial": 7142400000000,
+          "households": 17736600000000
+        },
+        "foreign_currency": {
+          "other_financial": 415700000000,
+          "nonfinancial": 8277900000000,
+          "households": 6392400000000
+        }
+      },
+      {
+        "date": "2020-08-31",
+        "report_date": "2020-09-01",
+        "value": 58850700000000,
+        "transferable_rub": {
+          "other_financial": 586600000000,
+          "nonfinancial": 8034100000000,
+          "households": 8455400000000
+        },
+        "other_rub": {
+          "other_financial": 1679800000000,
+          "nonfinancial": 7083300000000,
+          "households": 17503200000000
+        },
+        "foreign_currency": {
+          "other_financial": 383800000000,
+          "nonfinancial": 8649900000000,
+          "households": 6474600000000
+        }
+      },
+      {
+        "date": "2020-09-30",
+        "report_date": "2020-10-01",
+        "value": 60365900000000,
+        "transferable_rub": {
+          "other_financial": 574000000000,
+          "nonfinancial": 8150100000000,
+          "households": 8716500000000
+        },
+        "other_rub": {
+          "other_financial": 1706400000000,
+          "nonfinancial": 7509500000000,
+          "households": 17295600000000
+        },
+        "foreign_currency": {
+          "other_financial": 366500000000,
+          "nonfinancial": 9235300000000,
+          "households": 6812000000000
+        }
+      },
+      {
+        "date": "2020-10-31",
+        "report_date": "2020-11-01",
+        "value": 60015900000000,
+        "transferable_rub": {
+          "other_financial": 557300000000,
+          "nonfinancial": 8099200000000,
+          "households": 8808100000000
+        },
+        "other_rub": {
+          "other_financial": 1747800000000,
+          "nonfinancial": 7543900000000,
+          "households": 16957100000000
+        },
+        "foreign_currency": {
+          "other_financial": 418500000000,
+          "nonfinancial": 9131600000000,
+          "households": 6752400000000
+        }
+      },
+      {
+        "date": "2020-11-30",
+        "report_date": "2020-12-01",
+        "value": 60375500000000,
+        "transferable_rub": {
+          "other_financial": 616000000000,
+          "nonfinancial": 8553500000000,
+          "households": 9090700000000
+        },
+        "other_rub": {
+          "other_financial": 1729700000000,
+          "nonfinancial": 7401100000000,
+          "households": 16597000000000
+        },
+        "foreign_currency": {
+          "other_financial": 362800000000,
+          "nonfinancial": 9464400000000,
+          "households": 6560300000000
+        }
+      },
+      {
+        "date": "2020-12-31",
+        "report_date": "2021-01-01",
+        "value": 62747400000000,
+        "transferable_rub": {
+          "other_financial": 508700000000,
+          "nonfinancial": 8404300000000,
+          "households": 10348700000000
+        },
+        "other_rub": {
+          "other_financial": 1766500000000,
+          "nonfinancial": 8414400000000,
+          "households": 16685600000000
+        },
+        "foreign_currency": {
+          "other_financial": 414200000000,
+          "nonfinancial": 9591500000000,
+          "households": 6613500000000
+        }
+      },
+      {
+        "date": "2021-01-31",
+        "report_date": "2021-02-01",
+        "value": 62494900000000,
+        "transferable_rub": {
+          "other_financial": 564100000000,
+          "nonfinancial": 8860800000000,
+          "households": 9666200000000
+        },
+        "other_rub": {
+          "other_financial": 1763800000000,
+          "nonfinancial": 7827600000000,
+          "households": 16486100000000
+        },
+        "foreign_currency": {
+          "other_financial": 398300000000,
+          "nonfinancial": 10133700000000,
+          "households": 6794300000000
+        }
+      },
+      {
+        "date": "2021-02-28",
+        "report_date": "2021-03-01",
+        "value": 62856300000000,
+        "transferable_rub": {
+          "other_financial": 599500000000,
+          "nonfinancial": 9078000000000,
+          "households": 9942300000000
+        },
+        "other_rub": {
+          "other_financial": 1778900000000,
+          "nonfinancial": 7914800000000,
+          "households": 16326700000000
+        },
+        "foreign_currency": {
+          "other_financial": 449100000000,
+          "nonfinancial": 10134800000000,
+          "households": 6632200000000
+        }
+      },
+      {
+        "date": "2021-03-31",
+        "report_date": "2021-04-01",
+        "value": 62827500000000,
+        "transferable_rub": {
+          "other_financial": 560200000000,
+          "nonfinancial": 8982000000000,
+          "households": 10086300000000
+        },
+        "other_rub": {
+          "other_financial": 1833700000000,
+          "nonfinancial": 8069400000000,
+          "households": 16161300000000
+        },
+        "foreign_currency": {
+          "other_financial": 450200000000,
+          "nonfinancial": 10017700000000,
+          "households": 6666700000000
+        }
+      },
+      {
+        "date": "2021-04-30",
+        "report_date": "2021-05-01",
+        "value": 63397700000000,
+        "transferable_rub": {
+          "other_financial": 564800000000,
+          "nonfinancial": 8631100000000,
+          "households": 10974500000000
+        },
+        "other_rub": {
+          "other_financial": 1892200000000,
+          "nonfinancial": 8174200000000,
+          "households": 16109200000000
+        },
+        "foreign_currency": {
+          "other_financial": 427600000000,
+          "nonfinancial": 10018900000000,
+          "households": 6605200000000
+        }
+      },
+      {
+        "date": "2021-05-31",
+        "report_date": "2021-06-01",
+        "value": 63573900000000,
+        "transferable_rub": {
+          "other_financial": 611500000000,
+          "nonfinancial": 9198100000000,
+          "households": 10714800000000
+        },
+        "other_rub": {
+          "other_financial": 1842700000000,
+          "nonfinancial": 8177200000000,
+          "households": 15897500000000
+        },
+        "foreign_currency": {
+          "other_financial": 424700000000,
+          "nonfinancial": 10147400000000,
+          "households": 6560000000000
+        }
+      },
+      {
+        "date": "2021-06-30",
+        "report_date": "2021-07-01",
+        "value": 63260200000000,
+        "transferable_rub": {
+          "other_financial": 568100000000,
+          "nonfinancial": 9497300000000,
+          "households": 10901800000000
+        },
+        "other_rub": {
+          "other_financial": 1896300000000,
+          "nonfinancial": 8153700000000,
+          "households": 15780200000000
+        },
+        "foreign_currency": {
+          "other_financial": 448100000000,
+          "nonfinancial": 9484800000000,
+          "households": 6529900000000
+        }
+      },
+      {
+        "date": "2021-07-31",
+        "report_date": "2021-08-01",
+        "value": 63134300000000,
+        "transferable_rub": {
+          "other_financial": 586000000000,
+          "nonfinancial": 8923600000000,
+          "households": 11070900000000
+        },
+        "other_rub": {
+          "other_financial": 1816400000000,
+          "nonfinancial": 8304300000000,
+          "households": 15739900000000
+        },
+        "foreign_currency": {
+          "other_financial": 459100000000,
+          "nonfinancial": 9648000000000,
+          "households": 6586100000000
+        }
+      },
+      {
+        "date": "2021-08-31",
+        "report_date": "2021-09-01",
+        "value": 64363000000000,
+        "transferable_rub": {
+          "other_financial": 599000000000,
+          "nonfinancial": 9157300000000,
+          "households": 11034600000000
+        },
+        "other_rub": {
+          "other_financial": 1873700000000,
+          "nonfinancial": 8294900000000,
+          "households": 15888100000000
+        },
+        "foreign_currency": {
+          "other_financial": 463600000000,
+          "nonfinancial": 10414500000000,
+          "households": 6637300000000
+        }
+      },
+      {
+        "date": "2021-09-30",
+        "report_date": "2021-10-01",
+        "value": 65191000000000,
+        "transferable_rub": {
+          "other_financial": 602100000000,
+          "nonfinancial": 9187400000000,
+          "households": 11061600000000
+        },
+        "other_rub": {
+          "other_financial": 2011400000000,
+          "nonfinancial": 8601900000000,
+          "households": 16054500000000
+        },
+        "foreign_currency": {
+          "other_financial": 498200000000,
+          "nonfinancial": 10508200000000,
+          "households": 6665700000000
+        }
+      },
+      {
+        "date": "2021-10-31",
+        "report_date": "2021-11-01",
+        "value": 64889900000000,
+        "transferable_rub": {
+          "other_financial": 681200000000,
+          "nonfinancial": 9052200000000,
+          "households": 11047700000000
+        },
+        "other_rub": {
+          "other_financial": 1960200000000,
+          "nonfinancial": 8847900000000,
+          "households": 16204000000000
+        },
+        "foreign_currency": {
+          "other_financial": 428500000000,
+          "nonfinancial": 10132300000000,
+          "households": 6535900000000
+        }
+      },
+      {
+        "date": "2021-11-30",
+        "report_date": "2021-12-01",
+        "value": 67350800000000,
+        "transferable_rub": {
+          "other_financial": 701600000000,
+          "nonfinancial": 9860000000000,
+          "households": 11028700000000
+        },
+        "other_rub": {
+          "other_financial": 2015900000000,
+          "nonfinancial": 9374900000000,
+          "households": 16377100000000
+        },
+        "foreign_currency": {
+          "other_financial": 501900000000,
+          "nonfinancial": 10727000000000,
+          "households": 6763700000000
+        }
+      },
+      {
+        "date": "2021-12-31",
+        "report_date": "2022-01-01",
+        "value": 70555400000000,
+        "transferable_rub": {
+          "other_financial": 651100000000,
+          "nonfinancial": 10275200000000,
+          "households": 11882000000000
+        },
+        "other_rub": {
+          "other_financial": 2295900000000,
+          "nonfinancial": 10779400000000,
+          "households": 17168900000000
+        },
+        "foreign_currency": {
+          "other_financial": 482200000000,
+          "nonfinancial": 10304900000000,
+          "households": 6715800000000
+        }
+      },
+      {
+        "date": "2022-01-31",
+        "report_date": "2022-02-01",
+        "value": 70962200000000,
+        "transferable_rub": {
+          "other_financial": 716900000000,
+          "nonfinancial": 11157500000000,
+          "households": 10995800000000
+        },
+        "other_rub": {
+          "other_financial": 2169000000000,
+          "nonfinancial": 9884900000000,
+          "households": 17359400000000
+        },
+        "foreign_currency": {
+          "other_financial": 455300000000,
+          "nonfinancial": 11355600000000,
+          "households": 6867800000000
+        }
+      },
+      {
+        "date": "2022-02-28",
+        "report_date": "2022-03-01",
+        "value": 71716200000000,
+        "transferable_rub": {
+          "other_financial": 852300000000,
+          "nonfinancial": 11766000000000,
+          "households": 10716700000000
+        },
+        "other_rub": {
+          "other_financial": 2169200000000,
+          "nonfinancial": 10181500000000,
+          "households": 17060700000000
+        },
+        "foreign_currency": {
+          "other_financial": 555100000000,
+          "nonfinancial": 11757100000000,
+          "households": 6657600000000
+        }
+      },
+      {
+        "date": "2022-03-31",
+        "report_date": "2022-04-01",
+        "value": 71655600000000,
+        "transferable_rub": {
+          "other_financial": 776900000000,
+          "nonfinancial": 11712100000000,
+          "households": 8549500000000
+        },
+        "other_rub": {
+          "other_financial": 2258900000000,
+          "nonfinancial": 11252900000000,
+          "households": 19818900000000
+        },
+        "foreign_currency": {
+          "other_financial": 393700000000,
+          "nonfinancial": 10976200000000,
+          "households": 5916500000000
+        }
+      },
+      {
+        "date": "2022-04-30",
+        "report_date": "2022-05-01",
+        "value": 70171200000000,
+        "transferable_rub": {
+          "other_financial": 700000000000,
+          "nonfinancial": 11210500000000,
+          "households": 8840500000000
+        },
+        "other_rub": {
+          "other_financial": 2258900000000,
+          "nonfinancial": 11120500000000,
+          "households": 20826400000000
+        },
+        "foreign_currency": {
+          "other_financial": 461500000000,
+          "nonfinancial": 9759700000000,
+          "households": 4993200000000
+        }
+      },
+      {
+        "date": "2022-05-31",
+        "report_date": "2022-06-01",
+        "value": 69688200000000,
+        "transferable_rub": {
+          "other_financial": 715000000000,
+          "nonfinancial": 11929400000000,
+          "households": 8842500000000
+        },
+        "other_rub": {
+          "other_financial": 2250900000000,
+          "nonfinancial": 10941700000000,
+          "households": 21080500000000
+        },
+        "foreign_currency": {
+          "other_financial": 406900000000,
+          "nonfinancial": 8934900000000,
+          "households": 4586400000000
+        }
+      },
+      {
+        "date": "2022-06-30",
+        "report_date": "2022-07-01",
+        "value": 67503600000000,
+        "transferable_rub": {
+          "other_financial": 787600000000,
+          "nonfinancial": 12168200000000,
+          "households": 10208900000000
+        },
+        "other_rub": {
+          "other_financial": 2219100000000,
+          "nonfinancial": 10748300000000,
+          "households": 20198000000000
+        },
+        "foreign_currency": {
+          "other_financial": 257500000000,
+          "nonfinancial": 7208400000000,
+          "households": 3707600000000
+        }
+      },
+      {
+        "date": "2022-07-31",
+        "report_date": "2022-08-01",
+        "value": 70433000000000,
+        "transferable_rub": {
+          "other_financial": 765200000000,
+          "nonfinancial": 12994700000000,
+          "households": 10495000000000
+        },
+        "other_rub": {
+          "other_financial": 2286300000000,
+          "nonfinancial": 10606400000000,
+          "households": 20286800000000
+        },
+        "foreign_currency": {
+          "other_financial": 320700000000,
+          "nonfinancial": 8411800000000,
+          "households": 4266100000000
+        }
+      },
+      {
+        "date": "2022-08-31",
+        "report_date": "2022-09-01",
+        "value": 72206300000000,
+        "transferable_rub": {
+          "other_financial": 1031300000000,
+          "nonfinancial": 13588600000000,
+          "households": 10913900000000
+        },
+        "other_rub": {
+          "other_financial": 2327400000000,
+          "nonfinancial": 11779500000000,
+          "households": 20210800000000
+        },
+        "foreign_currency": {
+          "other_financial": 312300000000,
+          "nonfinancial": 8022800000000,
+          "households": 4019700000000
+        }
+      },
+      {
+        "date": "2022-09-30",
+        "report_date": "2022-10-01",
+        "value": 71957900000000,
+        "transferable_rub": {
+          "other_financial": 765800000000,
+          "nonfinancial": 14228700000000,
+          "households": 11432100000000
+        },
+        "other_rub": {
+          "other_financial": 2589400000000,
+          "nonfinancial": 12334700000000,
+          "households": 19571000000000
+        },
+        "foreign_currency": {
+          "other_financial": 273200000000,
+          "nonfinancial": 7342800000000,
+          "households": 3420200000000
+        }
+      },
+      {
+        "date": "2022-10-31",
+        "report_date": "2022-11-01",
+        "value": 71980900000000,
+        "transferable_rub": {
+          "other_financial": 813900000000,
+          "nonfinancial": 14263400000000,
+          "households": 11575900000000
+        },
+        "other_rub": {
+          "other_financial": 2590300000000,
+          "nonfinancial": 12207000000000,
+          "households": 19516200000000
+        },
+        "foreign_currency": {
+          "other_financial": 268000000000,
+          "nonfinancial": 7300600000000,
+          "households": 3445600000000
+        }
+      },
+      {
+        "date": "2022-11-30",
+        "report_date": "2022-12-01",
+        "value": 73051600000000,
+        "transferable_rub": {
+          "other_financial": 923100000000,
+          "nonfinancial": 13867700000000,
+          "households": 11953500000000
+        },
+        "other_rub": {
+          "other_financial": 2650200000000,
+          "nonfinancial": 13157400000000,
+          "households": 19580100000000
+        },
+        "foreign_currency": {
+          "other_financial": 314300000000,
+          "nonfinancial": 7226200000000,
+          "households": 3379100000000
+        }
+      },
+      {
+        "date": "2022-12-31",
+        "report_date": "2023-01-01",
+        "value": 79275000000000,
+        "transferable_rub": {
+          "other_financial": 922000000000,
+          "nonfinancial": 13645300000000,
+          "households": 14015500000000
+        },
+        "other_rub": {
+          "other_financial": 2859600000000,
+          "nonfinancial": 15233200000000,
+          "households": 20276700000000
+        },
+        "foreign_currency": {
+          "other_financial": 318400000000,
+          "nonfinancial": 8197400000000,
+          "households": 3806900000000
+        }
+      },
+      {
+        "date": "2023-01-31",
+        "report_date": "2023-02-01",
+        "value": 79129800000000,
+        "transferable_rub": {
+          "other_financial": 1062400000000,
+          "nonfinancial": 15630100000000,
+          "households": 12910900000000
+        },
+        "other_rub": {
+          "other_financial": 3114600000000,
+          "nonfinancial": 13729900000000,
+          "households": 20412600000000
+        },
+        "foreign_currency": {
+          "other_financial": 325200000000,
+          "nonfinancial": 8209000000000,
+          "households": 3735100000000
+        }
+      },
+      {
+        "date": "2023-02-28",
+        "report_date": "2023-03-01",
+        "value": 81473400000000,
+        "transferable_rub": {
+          "other_financial": 971800000000,
+          "nonfinancial": 15510100000000,
+          "households": 13562500000000
+        },
+        "other_rub": {
+          "other_financial": 3430100000000,
+          "nonfinancial": 14302500000000,
+          "households": 20602300000000
+        },
+        "foreign_currency": {
+          "other_financial": 328200000000,
+          "nonfinancial": 8840200000000,
+          "households": 3925700000000
+        }
+      },
+      {
+        "date": "2023-03-31",
+        "report_date": "2023-04-01",
+        "value": 81950700000000,
+        "transferable_rub": {
+          "other_financial": 891600000000,
+          "nonfinancial": 14732300000000,
+          "households": 13906700000000
+        },
+        "other_rub": {
+          "other_financial": 4022700000000,
+          "nonfinancial": 14638500000000,
+          "households": 20801700000000
+        },
+        "foreign_currency": {
+          "other_financial": 408900000000,
+          "nonfinancial": 8783700000000,
+          "households": 3764600000000
+        }
+      },
+      {
+        "date": "2023-04-30",
+        "report_date": "2023-05-01",
+        "value": 81603900000000,
+        "transferable_rub": {
+          "other_financial": 905500000000,
+          "nonfinancial": 14332100000000,
+          "households": 14279300000000
+        },
+        "other_rub": {
+          "other_financial": 3313900000000,
+          "nonfinancial": 14369100000000,
+          "households": 21194100000000
+        },
+        "foreign_currency": {
+          "other_financial": 422900000000,
+          "nonfinancial": 9035100000000,
+          "households": 3751900000000
+        }
+      },
+      {
+        "date": "2023-05-31",
+        "report_date": "2023-06-01",
+        "value": 82748700000000,
+        "transferable_rub": {
+          "other_financial": 1050000000000,
+          "nonfinancial": 15225900000000,
+          "households": 14758000000000
+        },
+        "other_rub": {
+          "other_financial": 3097700000000,
+          "nonfinancial": 14231300000000,
+          "households": 21349000000000
+        },
+        "foreign_currency": {
+          "other_financial": 469100000000,
+          "nonfinancial": 8887400000000,
+          "households": 3680300000000
+        }
+      },
+      {
+        "date": "2023-06-30",
+        "report_date": "2023-07-01",
+        "value": 83993800000000,
+        "transferable_rub": {
+          "other_financial": 1151000000000,
+          "nonfinancial": 14761400000000,
+          "households": 15614700000000
+        },
+        "other_rub": {
+          "other_financial": 3268200000000,
+          "nonfinancial": 14129100000000,
+          "households": 21432000000000
+        },
+        "foreign_currency": {
+          "other_financial": 341400000000,
+          "nonfinancial": 9423300000000,
+          "households": 3872700000000
+        }
+      },
+      {
+        "date": "2023-07-31",
+        "report_date": "2023-08-01",
+        "value": 85436500000000,
+        "transferable_rub": {
+          "other_financial": 1143200000000,
+          "nonfinancial": 15049100000000,
+          "households": 16078800000000
+        },
+        "other_rub": {
+          "other_financial": 3275600000000,
+          "nonfinancial": 13955800000000,
+          "households": 21545600000000
+        },
+        "foreign_currency": {
+          "other_financial": 367700000000,
+          "nonfinancial": 10051400000000,
+          "households": 3969300000000
+        }
+      },
+      {
+        "date": "2023-08-31",
+        "report_date": "2023-09-01",
+        "value": 88064400000000,
+        "transferable_rub": {
+          "other_financial": 1206400000000,
+          "nonfinancial": 15410600000000,
+          "households": 15716300000000
+        },
+        "other_rub": {
+          "other_financial": 3378500000000,
+          "nonfinancial": 14542700000000,
+          "households": 22478900000000
+        },
+        "foreign_currency": {
+          "other_financial": 395500000000,
+          "nonfinancial": 10876800000000,
+          "households": 4058700000000
+        }
+      },
+      {
+        "date": "2023-09-30",
+        "report_date": "2023-10-01",
+        "value": 88795400000000,
+        "transferable_rub": {
+          "other_financial": 1181800000000,
+          "nonfinancial": 15198400000000,
+          "households": 15254800000000
+        },
+        "other_rub": {
+          "other_financial": 3268000000000,
+          "nonfinancial": 14834600000000,
+          "households": 23510200000000
+        },
+        "foreign_currency": {
+          "other_financial": 483700000000,
+          "nonfinancial": 11015100000000,
+          "households": 4048800000000
+        }
+      },
+      {
+        "date": "2023-10-31",
+        "report_date": "2023-11-01",
+        "value": 88786800000000,
+        "transferable_rub": {
+          "other_financial": 1228500000000,
+          "nonfinancial": 15232400000000,
+          "households": 14955000000000
+        },
+        "other_rub": {
+          "other_financial": 3366700000000,
+          "nonfinancial": 14658300000000,
+          "households": 24479700000000
+        },
+        "foreign_currency": {
+          "other_financial": 403800000000,
+          "nonfinancial": 10643500000000,
+          "households": 3818900000000
+        }
+      },
+      {
+        "date": "2023-11-30",
+        "report_date": "2023-12-01",
+        "value": 89950400000000,
+        "transferable_rub": {
+          "other_financial": 1290000000000,
+          "nonfinancial": 15234200000000,
+          "households": 14486100000000
+        },
+        "other_rub": {
+          "other_financial": 3610300000000,
+          "nonfinancial": 15198100000000,
+          "households": 25855100000000
+        },
+        "foreign_currency": {
+          "other_financial": 366500000000,
+          "nonfinancial": 10258700000000,
+          "households": 3651400000000
+        }
+      },
+      {
+        "date": "2023-12-31",
+        "report_date": "2024-01-01",
+        "value": 95345000000000,
+        "transferable_rub": {
+          "other_financial": 1253600000000,
+          "nonfinancial": 15244300000000,
+          "households": 16053900000000
+        },
+        "other_rub": {
+          "other_financial": 3783200000000,
+          "nonfinancial": 17530700000000,
+          "households": 27385800000000
+        },
+        "foreign_currency": {
+          "other_financial": 450900000000,
+          "nonfinancial": 9644400000000,
+          "households": 3998200000000
+        }
+      },
+      {
+        "date": "2024-01-31",
+        "report_date": "2024-02-01",
+        "value": 95016600000000,
+        "transferable_rub": {
+          "other_financial": 1384400000000,
+          "nonfinancial": 15375700000000,
+          "households": 15078700000000
+        },
+        "other_rub": {
+          "other_financial": 4151000000000,
+          "nonfinancial": 17027600000000,
+          "households": 28042900000000
+        },
+        "foreign_currency": {
+          "other_financial": 394200000000,
+          "nonfinancial": 9618700000000,
+          "households": 3943400000000
+        }
+      },
+      {
+        "date": "2024-02-29",
+        "report_date": "2024-03-01",
+        "value": 97131600000000,
+        "transferable_rub": {
+          "other_financial": 1350500000000,
+          "nonfinancial": 15575900000000,
+          "households": 15733500000000
+        },
+        "other_rub": {
+          "other_financial": 4342700000000,
+          "nonfinancial": 17095600000000,
+          "households": 28615000000000
+        },
+        "foreign_currency": {
+          "other_financial": 431700000000,
+          "nonfinancial": 9977800000000,
+          "households": 4008900000000
+        }
+      },
+      {
+        "date": "2024-03-31",
+        "report_date": "2024-04-01",
+        "value": 97479200000000,
+        "transferable_rub": {
+          "other_financial": 1320000000000,
+          "nonfinancial": 15458500000000,
+          "households": 15937100000000
+        },
+        "other_rub": {
+          "other_financial": 4304500000000,
+          "nonfinancial": 16558700000000,
+          "households": 29394600000000
+        },
+        "foreign_currency": {
+          "other_financial": 455100000000,
+          "nonfinancial": 10019900000000,
+          "households": 4030800000000
+        }
+      },
+      {
+        "date": "2024-04-30",
+        "report_date": "2024-05-01",
+        "value": 100854700000000,
+        "transferable_rub": {
+          "other_financial": 1364100000000,
+          "nonfinancial": 15940300000000,
+          "households": 16076800000000
+        },
+        "other_rub": {
+          "other_financial": 4200200000000,
+          "nonfinancial": 18452400000000,
+          "households": 30335400000000
+        },
+        "foreign_currency": {
+          "other_financial": 460900000000,
+          "nonfinancial": 10054500000000,
+          "households": 3970100000000
+        }
+      },
+      {
+        "date": "2024-05-31",
+        "report_date": "2024-06-01",
+        "value": 100204200000000,
+        "transferable_rub": {
+          "other_financial": 1444200000000,
+          "nonfinancial": 15011900000000,
+          "households": 16780100000000
+        },
+        "other_rub": {
+          "other_financial": 4558700000000,
+          "nonfinancial": 17008300000000,
+          "households": 30965000000000
+        },
+        "foreign_currency": {
+          "other_financial": 432800000000,
+          "nonfinancial": 10099200000000,
+          "households": 3904000000000
+        }
+      },
+      {
+        "date": "2024-06-30",
+        "report_date": "2024-07-01",
+        "value": 100099300000000,
+        "transferable_rub": {
+          "other_financial": 1475900000000,
+          "nonfinancial": 14965000000000,
+          "households": 17129800000000
+        },
+        "other_rub": {
+          "other_financial": 4531800000000,
+          "nonfinancial": 17091500000000,
+          "households": 31657400000000
+        },
+        "foreign_currency": {
+          "other_financial": 474800000000,
+          "nonfinancial": 9119100000000,
+          "households": 3654000000000
+        }
+      },
+      {
+        "date": "2024-07-31",
+        "report_date": "2024-08-01",
+        "value": 101145300000000,
+        "transferable_rub": {
+          "other_financial": 1549200000000,
+          "nonfinancial": 15323500000000,
+          "households": 17443500000000
+        },
+        "other_rub": {
+          "other_financial": 4443900000000,
+          "nonfinancial": 16851600000000,
+          "households": 31957500000000
+        },
+        "foreign_currency": {
+          "other_financial": 410300000000,
+          "nonfinancial": 9509500000000,
+          "households": 3656300000000
+        }
+      },
+      {
+        "date": "2024-08-31",
+        "report_date": "2024-09-01",
+        "value": 103172200000000,
+        "transferable_rub": {
+          "other_financial": 1485000000000,
+          "nonfinancial": 15074700000000,
+          "households": 17235300000000
+        },
+        "other_rub": {
+          "other_financial": 4899000000000,
+          "nonfinancial": 17709000000000,
+          "households": 33038200000000
+        },
+        "foreign_currency": {
+          "other_financial": 407300000000,
+          "nonfinancial": 9543400000000,
+          "households": 3780300000000
+        }
+      },
+      {
+        "date": "2024-09-30",
+        "report_date": "2024-10-01",
+        "value": 104960500000000,
+        "transferable_rub": {
+          "other_financial": 1580600000000,
+          "nonfinancial": 15337100000000,
+          "households": 17116600000000
+        },
+        "other_rub": {
+          "other_financial": 5048200000000,
+          "nonfinancial": 17818400000000,
+          "households": 33936500000000
+        },
+        "foreign_currency": {
+          "other_financial": 426900000000,
+          "nonfinancial": 9875000000000,
+          "households": 3821200000000
+        }
+      },
+      {
+        "date": "2024-10-31",
+        "report_date": "2024-11-01",
+        "value": 106607500000000,
+        "transferable_rub": {
+          "other_financial": 1558100000000,
+          "nonfinancial": 14868500000000,
+          "households": 16369500000000
+        },
+        "other_rub": {
+          "other_financial": 5284900000000,
+          "nonfinancial": 18536300000000,
+          "households": 35534700000000
+        },
+        "foreign_currency": {
+          "other_financial": 463300000000,
+          "nonfinancial": 10089100000000,
+          "households": 3903100000000
+        }
+      },
+      {
+        "date": "2024-11-30",
+        "report_date": "2024-12-01",
+        "value": 109777400000000,
+        "transferable_rub": {
+          "other_financial": 1468300000000,
+          "nonfinancial": 14663600000000,
+          "households": 15667200000000
+        },
+        "other_rub": {
+          "other_financial": 5928900000000,
+          "nonfinancial": 19420400000000,
+          "households": 37146100000000
+        },
+        "foreign_currency": {
+          "other_financial": 464600000000,
+          "nonfinancial": 10876700000000,
+          "households": 4141600000000
+        }
+      },
+      {
+        "date": "2024-12-31",
+        "report_date": "2025-01-01",
+        "value": 113860300000000,
+        "transferable_rub": {
+          "other_financial": 1422200000000,
+          "nonfinancial": 15488000000000,
+          "households": 17531200000000
+        },
+        "other_rub": {
+          "other_financial": 5856700000000,
+          "nonfinancial": 20300200000000,
+          "households": 39384000000000
+        },
+        "foreign_currency": {
+          "other_financial": 408500000000,
+          "nonfinancial": 9618100000000,
+          "households": 3851400000000
+        }
+      },
+      {
+        "date": "2025-01-31",
+        "report_date": "2025-02-01",
+        "value": 113627200000000,
+        "transferable_rub": {
+          "other_financial": 1587400000000,
+          "nonfinancial": 16191900000000,
+          "households": 16478200000000
+        },
+        "other_rub": {
+          "other_financial": 5929600000000,
+          "nonfinancial": 19595900000000,
+          "households": 39987500000000
+        },
+        "foreign_currency": {
+          "other_financial": 410000000000,
+          "nonfinancial": 9713100000000,
+          "households": 3733600000000
+        }
+      },
+      {
+        "date": "2025-02-28",
+        "report_date": "2025-03-01",
+        "value": 113582200000000,
+        "transferable_rub": {
+          "other_financial": 1538000000000,
+          "nonfinancial": 16623200000000,
+          "households": 16790200000000
+        },
+        "other_rub": {
+          "other_financial": 5878600000000,
+          "nonfinancial": 19427000000000,
+          "households": 40805300000000
+        },
+        "foreign_currency": {
+          "other_financial": 303700000000,
+          "nonfinancial": 8861700000000,
+          "households": 3354500000000
+        }
+      },
+      {
+        "date": "2025-03-31",
+        "report_date": "2025-04-01",
+        "value": 112188400000000,
+        "transferable_rub": {
+          "other_financial": 1517100000000,
+          "nonfinancial": 16420700000000,
+          "households": 16800300000000
+        },
+        "other_rub": {
+          "other_financial": 5683200000000,
+          "nonfinancial": 18228300000000,
+          "households": 41452600000000
+        },
+        "foreign_currency": {
+          "other_financial": 292600000000,
+          "nonfinancial": 8566200000000,
+          "households": 3227400000000
+        }
+      },
+      {
+        "date": "2025-04-30",
+        "report_date": "2025-05-01",
+        "value": 112918000000000,
+        "transferable_rub": {
+          "other_financial": 1473700000000,
+          "nonfinancial": 15449200000000,
+          "households": 17568800000000
+        },
+        "other_rub": {
+          "other_financial": 5495500000000,
+          "nonfinancial": 18764300000000,
+          "households": 42246200000000
+        },
+        "foreign_currency": {
+          "other_financial": 279100000000,
+          "nonfinancial": 8449800000000,
+          "households": 3191400000000
+        }
+      },
+      {
+        "date": "2025-05-31",
+        "report_date": "2025-06-01",
+        "value": 113341600000000,
+        "transferable_rub": {
+          "other_financial": 1430200000000,
+          "nonfinancial": 15900000000000,
+          "households": 17544900000000
+        },
+        "other_rub": {
+          "other_financial": 5554500000000,
+          "nonfinancial": 18772600000000,
+          "households": 42502400000000
+        },
+        "foreign_currency": {
+          "other_financial": 270900000000,
+          "nonfinancial": 8275400000000,
+          "households": 3090700000000
+        }
+      },
+      {
+        "date": "2025-06-30",
+        "report_date": "2025-07-01",
+        "value": 114175700000000,
+        "transferable_rub": {
+          "other_financial": 1535000000000,
+          "nonfinancial": 16137500000000,
+          "households": 18054300000000
+        },
+        "other_rub": {
+          "other_financial": 5829000000000,
+          "nonfinancial": 18253900000000,
+          "households": 42774000000000
+        },
+        "foreign_currency": {
+          "other_financial": 284800000000,
+          "nonfinancial": 8206200000000,
+          "households": 3101000000000
+        }
+      },
+      {
+        "date": "2025-07-31",
+        "report_date": "2025-08-01",
+        "value": 115539500000000,
+        "transferable_rub": {
+          "other_financial": 1491400000000,
+          "nonfinancial": 15827200000000,
+          "households": 18333300000000
+        },
+        "other_rub": {
+          "other_financial": 5838500000000,
+          "nonfinancial": 18616900000000,
+          "households": 43198600000000
+        },
+        "foreign_currency": {
+          "other_financial": 288400000000,
+          "nonfinancial": 8703000000000,
+          "households": 3242200000000
+        }
+      },
+      {
+        "date": "2025-08-31",
+        "report_date": "2025-09-01",
+        "value": 116927800000000,
+        "transferable_rub": {
+          "other_financial": 1631500000000,
+          "nonfinancial": 15786400000000,
+          "households": 18359000000000
+        },
+        "other_rub": {
+          "other_financial": 5936000000000,
+          "nonfinancial": 19581300000000,
+          "households": 43344500000000
+        },
+        "foreign_currency": {
+          "other_financial": 270900000000,
+          "nonfinancial": 8821100000000,
+          "households": 3197100000000
+        }
+      },
+      {
+        "date": "2025-09-30",
+        "report_date": "2025-10-01",
+        "value": 118010900000000,
+        "transferable_rub": {
+          "other_financial": 1523200000000,
+          "nonfinancial": 15870700000000,
+          "households": 18408800000000
+        },
+        "other_rub": {
+          "other_financial": 5959900000000,
+          "nonfinancial": 19086900000000,
+          "households": 43328400000000
+        },
+        "foreign_currency": {
+          "other_financial": 299800000000,
+          "nonfinancial": 10202400000000,
+          "households": 3330800000000
+        }
+      },
+      {
+        "date": "2025-10-31",
+        "report_date": "2025-11-01",
+        "value": 119773900000000,
+        "transferable_rub": {
+          "other_financial": 1598300000000,
+          "nonfinancial": 16086900000000,
+          "households": 18391900000000
+        },
+        "other_rub": {
+          "other_financial": 5886400000000,
+          "nonfinancial": 19886500000000,
+          "households": 44056100000000
+        },
+        "foreign_currency": {
+          "other_financial": 276600000000,
+          "nonfinancial": 10122300000000,
+          "households": 3468900000000
+        }
+      },
+      {
+        "date": "2025-11-30",
+        "report_date": "2025-12-01",
+        "value": 121157600000000,
+        "transferable_rub": {
+          "other_financial": 1580800000000,
+          "nonfinancial": 16735800000000,
+          "households": 18189700000000
+        },
+        "other_rub": {
+          "other_financial": 5987000000000,
+          "nonfinancial": 20790000000000,
+          "households": 44223800000000
+        },
+        "foreign_currency": {
+          "other_financial": 275700000000,
+          "nonfinancial": 9938200000000,
+          "households": 3436600000000
+        }
+      },
+      {
+        "date": "2025-12-31",
+        "report_date": "2026-01-01",
+        "value": 125234200000000,
+        "transferable_rub": {
+          "other_financial": 1454100000000,
+          "nonfinancial": 15874300000000,
+          "households": 20378400000000
+        },
+        "other_rub": {
+          "other_financial": 6245300000000,
+          "nonfinancial": 21949000000000,
+          "households": 45751100000000
+        },
+        "foreign_currency": {
+          "other_financial": 271900000000,
+          "nonfinancial": 9859400000000,
+          "households": 3450700000000
+        }
+      },
+      {
+        "date": "2026-01-31",
+        "report_date": "2026-02-01",
+        "value": 123675000000000,
+        "transferable_rub": {
+          "other_financial": 1626600000000,
+          "nonfinancial": 16662600000000,
+          "households": 18766100000000
+        },
+        "other_rub": {
+          "other_financial": 6327600000000,
+          "nonfinancial": 20608700000000,
+          "households": 46231500000000
+        },
+        "foreign_currency": {
+          "other_financial": 254500000000,
+          "nonfinancial": 9770000000000,
+          "households": 3427400000000
+        }
+      },
+      {
+        "date": "2026-02-28",
+        "report_date": "2026-03-01",
+        "value": 126814100000000,
+        "transferable_rub": {
+          "other_financial": 1595200000000,
+          "nonfinancial": 17387500000000,
+          "households": 19590700000000
+        },
+        "other_rub": {
+          "other_financial": 6448200000000,
+          "nonfinancial": 21493500000000,
+          "households": 46705200000000
+        },
+        "foreign_currency": {
+          "other_financial": 342300000000,
+          "nonfinancial": 9916100000000,
+          "households": 3335400000000
+        }
+      },
+      {
+        "date": "2026-03-31",
+        "report_date": "2026-04-01",
+        "value": 125829100000000,
+        "transferable_rub": {
+          "other_financial": 1615300000000,
+          "nonfinancial": 17363200000000,
+          "households": 20015400000000
+        },
+        "other_rub": {
+          "other_financial": 6540900000000,
+          "nonfinancial": 20053400000000,
+          "households": 46511900000000
+        },
+        "foreign_currency": {
+          "other_financial": 291000000000,
+          "nonfinancial": 10195200000000,
+          "households": 3242800000000
+        }
+      },
+      {
+        "date": "2026-04-30",
+        "report_date": "2026-05-01",
+        "value": 125913600000000,
+        "transferable_rub": {
+          "other_financial": 1565400000000,
+          "nonfinancial": 17285300000000,
+          "households": 21001100000000
+        },
+        "other_rub": {
+          "other_financial": 6433500000000,
+          "nonfinancial": 20449200000000,
+          "households": 46512900000000
+        },
+        "foreign_currency": {
+          "other_financial": 279800000000,
+          "nonfinancial": 9366500000000,
+          "households": 3019900000000
+        }
+      },
+      {
+        "date": "2026-05-31",
+        "report_date": "2026-06-01",
+        "value": 126569100000000,
+        "transferable_rub": {
+          "other_financial": 1542800000000,
+          "nonfinancial": 18275400000000,
+          "households": 20848500000000
+        },
+        "other_rub": {
+          "other_financial": 6563400000000,
+          "nonfinancial": 21050300000000,
+          "households": 46235200000000
+        },
+        "foreign_currency": {
+          "other_financial": 281000000000,
+          "nonfinancial": 8923200000000,
+          "households": 2849300000000
+        }
+      },
+      {
+        "date": "2026-06-30",
+        "report_date": "2026-07-01",
+        "value": 127905500000000,
+        "transferable_rub": {
+          "other_financial": 1847500000000,
+          "nonfinancial": 18535200000000,
+          "households": 21178600000000
+        },
+        "other_rub": {
+          "other_financial": 6403700000000,
+          "nonfinancial": 21047400000000,
+          "households": 46296900000000
+        },
+        "foreign_currency": {
+          "other_financial": 254400000000,
+          "nonfinancial": 9317800000000,
+          "households": 3024000000000
+        }
+      },
+      {
+        "date": "2026-07-31",
+        "report_date": "2026-08-01",
+        "value": 128486400000000,
+        "transferable_rub": {
+          "other_financial": 1828400000000,
+          "nonfinancial": 17751100000000,
+          "households": 21488000000000
+        },
+        "other_rub": {
+          "other_financial": 6498200000000,
+          "nonfinancial": 21869600000000,
+          "households": 46179000000000
+        },
+        "foreign_currency": {
+          "other_financial": 329700000000,
+          "nonfinancial": 9483300000000,
+          "households": 3059100000000
+        }
+      },
+      {
+        "date": "2026-08-31",
+        "report_date": "2026-09-01",
+        "value": 130590200000000,
+        "transferable_rub": {
+          "other_financial": 1835300000000,
+          "nonfinancial": 18604200000000,
+          "households": 21532400000000
+        },
+        "other_rub": {
+          "other_financial": 6609900000000,
+          "nonfinancial": 21995800000000,
+          "households": 46057600000000
+        },
+        "foreign_currency": {
+          "other_financial": 344800000000,
+          "nonfinancial": 10262900000000,
+          "households": 3347300000000
+        }
+      },
+      {
+        "date": "2026-09-30",
+        "report_date": "2026-10-01",
+        "value": 130251000000000,
+        "transferable_rub": {
+          "other_financial": 1826400000000,
+          "nonfinancial": 18306300000000,
+          "households": 21669900000000
+        },
+        "other_rub": {
+          "other_financial": 6757300000000,
+          "nonfinancial": 21834900000000,
+          "households": 46168600000000
+        },
+        "foreign_currency": {
+          "other_financial": 319900000000,
+          "nonfinancial": 10168300000000,
+          "households": 3199400000000
+        }
+      },
+      {
+        "date": "2026-10-31",
+        "report_date": "2026-11-01",
+        "value": 130116100000000,
+        "transferable_rub": {
+          "other_financial": 2041100000000,
+          "nonfinancial": 17515200000000,
+          "households": 21756100000000
+        },
+        "other_rub": {
+          "other_financial": 6782900000000,
+          "nonfinancial": 22756700000000,
+          "households": 46254500000000
+        },
+        "foreign_currency": {
+          "other_financial": 295100000000,
+          "nonfinancial": 9711900000000,
+          "households": 3002600000000
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:06:29+05:00",
+  "data": {
+    "name": "Уралсиб",
+    "registration_number": "2275",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 703251779000,
+        "capital": 87303183000,
+        "profit": 3985242000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 685989360000,
+        "capital": 93287447000,
+        "profit": 4728679000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 709103113000,
+        "capital": 97757650000,
+        "profit": 6262745000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 710438302000,
+        "capital": 92758508000,
+        "profit": 4148062000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 772800446000,
+        "capital": 98086037000,
+        "profit": 7427164000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 869705907000,
+        "capital": 98220140000,
+        "profit": 80988000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 844268342000,
+        "capital": 102133676000,
+        "profit": 5663138000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 820477948000,
+        "capital": 104196737000,
+        "profit": 4366888000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 831112862000,
+        "capital": 108913252000,
+        "profit": 6076431000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 790442136000,
+        "capital": 110472003000,
+        "profit": 890194000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 781824403000,
+        "capital": 111491699000,
+        "profit": 5811572000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 804532793000,
+        "capital": 108223827000,
+        "profit": 2219001000
+      }
+    ]
+  }
+}

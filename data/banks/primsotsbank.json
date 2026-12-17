@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:06:50+05:00",
+  "data": {
+    "name": "Примсоцбанк",
+    "registration_number": "2733",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 148511374000,
+        "capital": 17608221000,
+        "profit": 1547968000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 146952225000,
+        "capital": 18194618000,
+        "profit": 1407867000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 160485127000,
+        "capital": 19011306000,
+        "profit": 1099457000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 159490696000,
+        "capital": 19012625000,
+        "profit": 1250284000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 163370886000,
+        "capital": 20348033000,
+        "profit": 1350354000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 178475484000,
+        "capital": 21426141000,
+        "profit": 1053172000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 171664404000,
+        "capital": 20767955000,
+        "profit": 377772000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 176365590000,
+        "capital": 21006893000,
+        "profit": 560081000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 168943159000,
+        "capital": 21720564000,
+        "profit": 610491000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 176058134000,
+        "capital": 21960093000,
+        "profit": 696494000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 178411120000,
+        "capital": 22548964000,
+        "profit": 838763000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 182050973000,
+        "capital": 23063352000,
+        "profit": 742259000
+      }
+    ]
+  }
+}

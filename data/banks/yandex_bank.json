@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:07:04+05:00",
+  "data": {
+    "name": "Яндекс Банк",
+    "registration_number": "3027",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 17030816000,
+        "capital": 5583292000,
+        "profit": -657453000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 31441981000,
+        "capital": 6172215000,
+        "profit": -1763397000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 38539025000,
+        "capital": 8313708000,
+        "profit": -740226000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 74927660000,
+        "capital": 8725287000,
+        "profit": -1206046000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 86735356000,
+        "capital": 17327563000,
+        "profit": 28715000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 124508923000,
+        "capital": 16874858000,
+        "profit": -1069728000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 146480679000,
+        "capital": 17577375000,
+        "profit": 649210000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 197817056000,
+        "capital": 30314453000,
+        "profit": 3429105000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 237239078000,
+        "capital": 31521155000,
+        "profit": 2157486000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 294276119000,
+        "capital": 36766975000,
+        "profit": 419881000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 308570056000,
+        "capital": 37732043000,
+        "profit": 3644246000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 369647959000,
+        "capital": 49975449000,
+        "profit": 4401223000
+      }
+    ]
+  }
+}

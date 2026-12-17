@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:10:03+05:00",
+  "data": {
+    "name": "Локо-Банк",
+    "registration_number": "2707",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 164224496000,
+        "capital": 28119205000,
+        "profit": 2685172000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 130628756000,
+        "capital": 26681676000,
+        "profit": 1489141000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 160238741000,
+        "capital": 28294841000,
+        "profit": 1620231000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 150330320000,
+        "capital": 30481228000,
+        "profit": 2516152000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 152560825000,
+        "capital": 29049360000,
+        "profit": 844762000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 217419252000,
+        "capital": 31501654000,
+        "profit": 2476298000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 208644874000,
+        "capital": 30730141000,
+        "profit": -452727000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 204645346000,
+        "capital": 31107565000,
+        "profit": 415511000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 199193103000,
+        "capital": 30599579000,
+        "profit": 212958000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 214167650000,
+        "capital": 31082954000,
+        "profit": 1346291000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 225535772000,
+        "capital": 32660274000,
+        "profit": 1757014000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 243249352000,
+        "capital": 34237110000,
+        "profit": 2613773000
+      }
+    ]
+  }
+}

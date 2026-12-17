@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:06:21+05:00",
+  "data": {
+    "name": "Россельхозбанк",
+    "registration_number": "3349",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 4677318424000,
+        "capital": 602045195000,
+        "profit": 18651227000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 4722702376000,
+        "capital": 599352843000,
+        "profit": -12348376000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 4720936025000,
+        "capital": 611196238000,
+        "profit": 50652629000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 4931766384000,
+        "capital": 573627876000,
+        "profit": 2932528000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 5425000146000,
+        "capital": 563029424000,
+        "profit": 11275548000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 5542123242000,
+        "capital": 564509193000,
+        "profit": -15214453000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 5378809080000,
+        "capital": 551507808000,
+        "profit": 23011005000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 5535190341000,
+        "capital": 550882733000,
+        "profit": 9167119000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 6365109903000,
+        "capital": 577476456000,
+        "profit": 17752159000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 5836097242000,
+        "capital": 586214680000,
+        "profit": 5435880000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 5543242551000,
+        "capital": 593856994000,
+        "profit": 25120921000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 5483600669000,
+        "capital": 580090596000,
+        "profit": 9356892000
+      }
+    ]
+  }
+}

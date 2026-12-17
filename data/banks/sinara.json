@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:06:39+05:00",
+  "data": {
+    "name": "Банк Синара",
+    "registration_number": "705",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 187456919000,
+        "capital": 8166269000,
+        "profit": 543925000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 157229192000,
+        "capital": 9727884000,
+        "profit": 2259106000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 173262724000,
+        "capital": 10579931000,
+        "profit": 917890000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 170923586000,
+        "capital": 9488473000,
+        "profit": -105400000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 171999976000,
+        "capital": 9862435000,
+        "profit": 500483000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 177112575000,
+        "capital": 15706621000,
+        "profit": 5690224000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 155527029000,
+        "capital": 15117649000,
+        "profit": 257110000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 168123690000,
+        "capital": 21890111000,
+        "profit": -948049000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 164372564000,
+        "capital": 19519847000,
+        "profit": -1543645000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 176550278000,
+        "capital": 19790289000,
+        "profit": 295268000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 154254700000,
+        "capital": 18876131000,
+        "profit": -1081383000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 171312976000,
+        "capital": 18446865000,
+        "profit": -1175848000
+      }
+    ]
+  }
+}

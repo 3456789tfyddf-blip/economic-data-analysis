@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:10:34+05:00",
+  "data": {
+    "name": "ВБ Банк",
+    "registration_number": "841",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 2065366000,
+        "capital": 440697000,
+        "profit": 29497000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 3149916000,
+        "capital": 548789000,
+        "profit": 106466000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 13789047000,
+        "capital": 1345680000,
+        "profit": 706890000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 19623632000,
+        "capital": 5485346000,
+        "profit": 4074157000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 27193847000,
+        "capital": 12140799000,
+        "profit": 6692899000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 57156076000,
+        "capital": 21215927000,
+        "profit": 10336020000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 52058725000,
+        "capital": 31243846000,
+        "profit": 11013019000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 60874050000,
+        "capital": 35692735000,
+        "profit": 13660742000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 92533465000,
+        "capital": 53082064000,
+        "profit": 17445947000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 145025069000,
+        "capital": 38305647000,
+        "profit": 21844811000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 150251947000,
+        "capital": 63555951000,
+        "profit": 34557034000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 186886538000,
+        "capital": 65888007000,
+        "profit": 37675137000
+      }
+    ]
+  }
+}

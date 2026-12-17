@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:09:11+05:00",
+  "data": {
+    "name": "Центр-инвест",
+    "registration_number": "2225",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 125624855000,
+        "capital": 18017484000,
+        "profit": 1515231000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 127416974000,
+        "capital": 19416597000,
+        "profit": 1196013000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 129430591000,
+        "capital": 19456696000,
+        "profit": 628654000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 132850553000,
+        "capital": 19689078000,
+        "profit": 512744000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 140343578000,
+        "capital": 19386439000,
+        "profit": 674747000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 141287487000,
+        "capital": 19356986000,
+        "profit": 302385000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 145767924000,
+        "capital": 19343319000,
+        "profit": 152624000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 148667320000,
+        "capital": 19729514000,
+        "profit": 319082000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 149697121000,
+        "capital": 19657025000,
+        "profit": 469130000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 152240972000,
+        "capital": 19794439000,
+        "profit": 678734000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 153743343000,
+        "capital": 19903362000,
+        "profit": 470354000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 155094187000,
+        "capital": 19401255000,
+        "profit": 181887000
+      }
+    ]
+  }
+}

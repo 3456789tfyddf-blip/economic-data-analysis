@@ -1,0 +1,667 @@
+{
+  "updated_at": "2026-12-17T16:07:46+05:00",
+  "data": {
+    "code": "loan",
+    "name": "Кредиты",
+    "history": [
+      {
+        "date": "2019-01-31",
+        "report_date": "2019-02-01",
+        "value": 46655894000000,
+        "individuals": 15005779000000,
+        "organizations_and_entrepreneurs": 31650115000000
+      },
+      {
+        "date": "2019-02-28",
+        "report_date": "2019-03-01",
+        "value": 46869434000000,
+        "individuals": 15190019000000,
+        "organizations_and_entrepreneurs": 31679415000000
+      },
+      {
+        "date": "2019-03-31",
+        "report_date": "2019-04-01",
+        "value": 47229200000000,
+        "individuals": 15449315000000,
+        "organizations_and_entrepreneurs": 31779885000000
+      },
+      {
+        "date": "2019-04-30",
+        "report_date": "2019-05-01",
+        "value": 47648089000000,
+        "individuals": 15761207000000,
+        "organizations_and_entrepreneurs": 31886882000000
+      },
+      {
+        "date": "2019-05-31",
+        "report_date": "2019-06-01",
+        "value": 47972845000000,
+        "individuals": 16014846000000,
+        "organizations_and_entrepreneurs": 31957999000000
+      },
+      {
+        "date": "2019-06-30",
+        "report_date": "2019-07-01",
+        "value": 48186993000000,
+        "individuals": 16242106000000,
+        "organizations_and_entrepreneurs": 31944887000000
+      },
+      {
+        "date": "2019-07-31",
+        "report_date": "2019-08-01",
+        "value": 48632603000000,
+        "individuals": 16441352000000,
+        "organizations_and_entrepreneurs": 32191251000000
+      },
+      {
+        "date": "2019-08-31",
+        "report_date": "2019-09-01",
+        "value": 49556707000000,
+        "individuals": 16745367000000,
+        "organizations_and_entrepreneurs": 32811340000000
+      },
+      {
+        "date": "2019-09-30",
+        "report_date": "2019-10-01",
+        "value": 49723773000000,
+        "individuals": 17016514000000,
+        "organizations_and_entrepreneurs": 32707259000000
+      },
+      {
+        "date": "2019-10-31",
+        "report_date": "2019-11-01",
+        "value": 50169258000000,
+        "individuals": 17159230000000,
+        "organizations_and_entrepreneurs": 33010028000000
+      },
+      {
+        "date": "2019-11-30",
+        "report_date": "2019-12-01",
+        "value": 50546054000000,
+        "individuals": 17386131000000,
+        "organizations_and_entrepreneurs": 33159923000000
+      },
+      {
+        "date": "2019-12-31",
+        "report_date": "2020-01-01",
+        "value": 50620917000000,
+        "individuals": 17564174000000,
+        "organizations_and_entrepreneurs": 33056743000000
+      },
+      {
+        "date": "2020-01-31",
+        "report_date": "2020-02-01",
+        "value": 50855936000000,
+        "individuals": 17704026000000,
+        "organizations_and_entrepreneurs": 33151910000000
+      },
+      {
+        "date": "2020-02-29",
+        "report_date": "2020-03-01",
+        "value": 51391294000000,
+        "individuals": 17916773000000,
+        "organizations_and_entrepreneurs": 33474521000000
+      },
+      {
+        "date": "2020-03-31",
+        "report_date": "2020-04-01",
+        "value": 53616664000000,
+        "individuals": 18219292000000,
+        "organizations_and_entrepreneurs": 35397372000000
+      },
+      {
+        "date": "2020-04-30",
+        "report_date": "2020-05-01",
+        "value": 53585766000000,
+        "individuals": 18085341000000,
+        "organizations_and_entrepreneurs": 35500425000000
+      },
+      {
+        "date": "2020-05-31",
+        "report_date": "2020-06-01",
+        "value": 53209863000000,
+        "individuals": 18105602000000,
+        "organizations_and_entrepreneurs": 35104261000000
+      },
+      {
+        "date": "2020-06-30",
+        "report_date": "2020-07-01",
+        "value": 53539027000000,
+        "individuals": 18283966000000,
+        "organizations_and_entrepreneurs": 35255061000000
+      },
+      {
+        "date": "2020-07-31",
+        "report_date": "2020-08-01",
+        "value": 54487681000000,
+        "individuals": 18569191000000,
+        "organizations_and_entrepreneurs": 35918490000000
+      },
+      {
+        "date": "2020-08-31",
+        "report_date": "2020-09-01",
+        "value": 55404820000000,
+        "individuals": 18929530000000,
+        "organizations_and_entrepreneurs": 36475290000000
+      },
+      {
+        "date": "2020-09-30",
+        "report_date": "2020-10-01",
+        "value": 56573042000000,
+        "individuals": 19284924000000,
+        "organizations_and_entrepreneurs": 37288118000000
+      },
+      {
+        "date": "2020-10-31",
+        "report_date": "2020-11-01",
+        "value": 57396190000000,
+        "individuals": 19670887000000,
+        "organizations_and_entrepreneurs": 37725303000000
+      },
+      {
+        "date": "2020-11-30",
+        "report_date": "2020-12-01",
+        "value": 57437236000000,
+        "individuals": 19799600000000,
+        "organizations_and_entrepreneurs": 37637636000000
+      },
+      {
+        "date": "2020-12-31",
+        "report_date": "2021-01-01",
+        "value": 57168117000000,
+        "individuals": 19925665000000,
+        "organizations_and_entrepreneurs": 37242452000000
+      },
+      {
+        "date": "2021-01-31",
+        "report_date": "2021-02-01",
+        "value": 57559199000000,
+        "individuals": 20086737000000,
+        "organizations_and_entrepreneurs": 37472462000000
+      },
+      {
+        "date": "2021-02-28",
+        "report_date": "2021-03-01",
+        "value": 57806768000000,
+        "individuals": 20375898000000,
+        "organizations_and_entrepreneurs": 37430870000000
+      },
+      {
+        "date": "2021-03-31",
+        "report_date": "2021-04-01",
+        "value": 58594184000000,
+        "individuals": 20813283000000,
+        "organizations_and_entrepreneurs": 37780901000000
+      },
+      {
+        "date": "2021-04-30",
+        "report_date": "2021-05-01",
+        "value": 59683242000000,
+        "individuals": 21252394000000,
+        "organizations_and_entrepreneurs": 38430848000000
+      },
+      {
+        "date": "2021-05-31",
+        "report_date": "2021-06-01",
+        "value": 60473701000000,
+        "individuals": 21716466000000,
+        "organizations_and_entrepreneurs": 38757235000000
+      },
+      {
+        "date": "2021-06-30",
+        "report_date": "2021-07-01",
+        "value": 61363880000000,
+        "individuals": 22246726000000,
+        "organizations_and_entrepreneurs": 39117154000000
+      },
+      {
+        "date": "2021-07-31",
+        "report_date": "2021-08-01",
+        "value": 62587397000000,
+        "individuals": 22639709000000,
+        "organizations_and_entrepreneurs": 39947688000000
+      },
+      {
+        "date": "2021-08-31",
+        "report_date": "2021-09-01",
+        "value": 63682686000000,
+        "individuals": 23097365000000,
+        "organizations_and_entrepreneurs": 40585321000000
+      },
+      {
+        "date": "2021-09-30",
+        "report_date": "2021-10-01",
+        "value": 64598737000000,
+        "individuals": 23532034000000,
+        "organizations_and_entrepreneurs": 41066703000000
+      },
+      {
+        "date": "2021-10-31",
+        "report_date": "2021-11-01",
+        "value": 65607726000000,
+        "individuals": 23902365000000,
+        "organizations_and_entrepreneurs": 41705361000000
+      },
+      {
+        "date": "2021-11-30",
+        "report_date": "2021-12-01",
+        "value": 66639214000000,
+        "individuals": 24121739000000,
+        "organizations_and_entrepreneurs": 42517475000000
+      },
+      {
+        "date": "2021-12-31",
+        "report_date": "2022-01-01",
+        "value": 67214398000000,
+        "individuals": 24479744000000,
+        "organizations_and_entrepreneurs": 42734654000000
+      },
+      {
+        "date": "2022-01-31",
+        "report_date": "2022-02-01",
+        "value": 67924440000000,
+        "individuals": 24725702000000,
+        "organizations_and_entrepreneurs": 43198738000000
+      },
+      {
+        "date": "2022-02-28",
+        "report_date": "2022-03-01",
+        "value": 70085518000000,
+        "individuals": 25165054000000,
+        "organizations_and_entrepreneurs": 44920464000000
+      },
+      {
+        "date": "2022-03-31",
+        "report_date": "2022-04-01",
+        "value": 70343071000000,
+        "individuals": 25193666000000,
+        "organizations_and_entrepreneurs": 45149405000000
+      },
+      {
+        "date": "2022-04-30",
+        "report_date": "2022-05-01",
+        "value": 69669264000000,
+        "individuals": 24962647000000,
+        "organizations_and_entrepreneurs": 44706617000000
+      },
+      {
+        "date": "2022-05-31",
+        "report_date": "2022-06-01",
+        "value": 68988688000000,
+        "individuals": 24891462000000,
+        "organizations_and_entrepreneurs": 44097226000000
+      },
+      {
+        "date": "2022-06-30",
+        "report_date": "2022-07-01",
+        "value": 68505018000000,
+        "individuals": 24993365000000,
+        "organizations_and_entrepreneurs": 43511653000000
+      },
+      {
+        "date": "2022-07-31",
+        "report_date": "2022-08-01",
+        "value": 70031385000000,
+        "individuals": 25247935000000,
+        "organizations_and_entrepreneurs": 44783450000000
+      },
+      {
+        "date": "2022-08-31",
+        "report_date": "2022-09-01",
+        "value": 71500924000000,
+        "individuals": 25526493000000,
+        "organizations_and_entrepreneurs": 45974431000000
+      },
+      {
+        "date": "2022-09-30",
+        "report_date": "2022-10-01",
+        "value": 72692809000000,
+        "individuals": 25946336000000,
+        "organizations_and_entrepreneurs": 46746473000000
+      },
+      {
+        "date": "2022-10-31",
+        "report_date": "2022-11-01",
+        "value": 74591922000000,
+        "individuals": 26216720000000,
+        "organizations_and_entrepreneurs": 48375202000000
+      },
+      {
+        "date": "2022-11-30",
+        "report_date": "2022-12-01",
+        "value": 75699030000000,
+        "individuals": 26538592000000,
+        "organizations_and_entrepreneurs": 49160438000000
+      },
+      {
+        "date": "2022-12-31",
+        "report_date": "2023-01-01",
+        "value": 77714637000000,
+        "individuals": 26869679000000,
+        "organizations_and_entrepreneurs": 50844958000000
+      },
+      {
+        "date": "2023-01-31",
+        "report_date": "2023-02-01",
+        "value": 77723565000000,
+        "individuals": 27034176000000,
+        "organizations_and_entrepreneurs": 50689389000000
+      },
+      {
+        "date": "2023-02-28",
+        "report_date": "2023-03-01",
+        "value": 79525842000000,
+        "individuals": 27311746000000,
+        "organizations_and_entrepreneurs": 52214096000000
+      },
+      {
+        "date": "2023-03-31",
+        "report_date": "2023-04-01",
+        "value": 81188682000000,
+        "individuals": 27808293000000,
+        "organizations_and_entrepreneurs": 53380389000000
+      },
+      {
+        "date": "2023-04-30",
+        "report_date": "2023-05-01",
+        "value": 82862143000000,
+        "individuals": 28301704000000,
+        "organizations_and_entrepreneurs": 54560439000000
+      },
+      {
+        "date": "2023-05-31",
+        "report_date": "2023-06-01",
+        "value": 84297656000000,
+        "individuals": 28875219000000,
+        "organizations_and_entrepreneurs": 55422437000000
+      },
+      {
+        "date": "2023-06-30",
+        "report_date": "2023-07-01",
+        "value": 86097873000000,
+        "individuals": 29489943000000,
+        "organizations_and_entrepreneurs": 56607930000000
+      },
+      {
+        "date": "2023-07-31",
+        "report_date": "2023-08-01",
+        "value": 88792769000000,
+        "individuals": 30025252000000,
+        "organizations_and_entrepreneurs": 58767517000000
+      },
+      {
+        "date": "2023-08-31",
+        "report_date": "2023-09-01",
+        "value": 91286935000000,
+        "individuals": 31009718000000,
+        "organizations_and_entrepreneurs": 60277217000000
+      },
+      {
+        "date": "2023-09-30",
+        "report_date": "2023-10-01",
+        "value": 93746608000000,
+        "individuals": 31936015000000,
+        "organizations_and_entrepreneurs": 61810593000000
+      },
+      {
+        "date": "2023-10-31",
+        "report_date": "2023-11-01",
+        "value": 95672748000000,
+        "individuals": 32653774000000,
+        "organizations_and_entrepreneurs": 63018974000000
+      },
+      {
+        "date": "2023-11-30",
+        "report_date": "2023-12-01",
+        "value": 96921938000000,
+        "individuals": 33114086000000,
+        "organizations_and_entrepreneurs": 63807852000000
+      },
+      {
+        "date": "2023-12-31",
+        "report_date": "2024-01-01",
+        "value": 97973765000000,
+        "individuals": 33161519000000,
+        "organizations_and_entrepreneurs": 64812246000000
+      },
+      {
+        "date": "2024-01-31",
+        "report_date": "2024-02-01",
+        "value": 98397189000000,
+        "individuals": 33400964000000,
+        "organizations_and_entrepreneurs": 64996225000000
+      },
+      {
+        "date": "2024-02-29",
+        "report_date": "2024-03-01",
+        "value": 99440375000000,
+        "individuals": 33680785000000,
+        "organizations_and_entrepreneurs": 65759590000000
+      },
+      {
+        "date": "2024-03-31",
+        "report_date": "2024-04-01",
+        "value": 101206160000000,
+        "individuals": 34247228000000,
+        "organizations_and_entrepreneurs": 66958932000000
+      },
+      {
+        "date": "2024-04-30",
+        "report_date": "2024-05-01",
+        "value": 102840292000000,
+        "individuals": 34697724000000,
+        "organizations_and_entrepreneurs": 68142568000000
+      },
+      {
+        "date": "2024-05-31",
+        "report_date": "2024-06-01",
+        "value": 104685393000000,
+        "individuals": 35221343000000,
+        "organizations_and_entrepreneurs": 69464050000000
+      },
+      {
+        "date": "2024-06-30",
+        "report_date": "2024-07-01",
+        "value": 106124875000000,
+        "individuals": 36046250000000,
+        "organizations_and_entrepreneurs": 70078625000000
+      },
+      {
+        "date": "2024-07-31",
+        "report_date": "2024-08-01",
+        "value": 107638419000000,
+        "individuals": 36078672000000,
+        "organizations_and_entrepreneurs": 71559747000000
+      },
+      {
+        "date": "2024-08-31",
+        "report_date": "2024-09-01",
+        "value": 109534683000000,
+        "individuals": 36453090000000,
+        "organizations_and_entrepreneurs": 73081593000000
+      },
+      {
+        "date": "2024-09-30",
+        "report_date": "2024-10-01",
+        "value": 111192891000000,
+        "individuals": 36522017000000,
+        "organizations_and_entrepreneurs": 74670874000000
+      },
+      {
+        "date": "2024-10-31",
+        "report_date": "2024-11-01",
+        "value": 113168599000000,
+        "individuals": 36357620000000,
+        "organizations_and_entrepreneurs": 76810979000000
+      },
+      {
+        "date": "2024-11-30",
+        "report_date": "2024-12-01",
+        "value": 113687249000000,
+        "individuals": 35509526000000,
+        "organizations_and_entrepreneurs": 78177723000000
+      },
+      {
+        "date": "2024-12-31",
+        "report_date": "2025-01-01",
+        "value": 112697620000000,
+        "individuals": 34968261000000,
+        "organizations_and_entrepreneurs": 77729359000000
+      },
+      {
+        "date": "2025-01-31",
+        "report_date": "2025-02-01",
+        "value": 111237857000000,
+        "individuals": 34766820000000,
+        "organizations_and_entrepreneurs": 76471037000000
+      },
+      {
+        "date": "2025-02-28",
+        "report_date": "2025-03-01",
+        "value": 110410146000000,
+        "individuals": 34656777000000,
+        "organizations_and_entrepreneurs": 75753369000000
+      },
+      {
+        "date": "2025-03-31",
+        "report_date": "2025-04-01",
+        "value": 110868038000000,
+        "individuals": 34652400000000,
+        "organizations_and_entrepreneurs": 76215638000000
+      },
+      {
+        "date": "2025-04-30",
+        "report_date": "2025-05-01",
+        "value": 111740747000000,
+        "individuals": 34685101000000,
+        "organizations_and_entrepreneurs": 77055646000000
+      },
+      {
+        "date": "2025-05-31",
+        "report_date": "2025-06-01",
+        "value": 112036004000000,
+        "individuals": 34815608000000,
+        "organizations_and_entrepreneurs": 77220396000000
+      },
+      {
+        "date": "2025-06-30",
+        "report_date": "2025-07-01",
+        "value": 112621262000000,
+        "individuals": 34837725000000,
+        "organizations_and_entrepreneurs": 77783537000000
+      },
+      {
+        "date": "2025-07-31",
+        "report_date": "2025-08-01",
+        "value": 113451426000000,
+        "individuals": 34792201000000,
+        "organizations_and_entrepreneurs": 78659225000000
+      },
+      {
+        "date": "2025-08-31",
+        "report_date": "2025-09-01",
+        "value": 114794971000000,
+        "individuals": 35110119000000,
+        "organizations_and_entrepreneurs": 79684852000000
+      },
+      {
+        "date": "2025-09-30",
+        "report_date": "2025-10-01",
+        "value": 116083447000000,
+        "individuals": 35339043000000,
+        "organizations_and_entrepreneurs": 80744404000000
+      },
+      {
+        "date": "2025-10-31",
+        "report_date": "2025-11-01",
+        "value": 118374888000000,
+        "individuals": 35657960000000,
+        "organizations_and_entrepreneurs": 82716928000000
+      },
+      {
+        "date": "2025-11-30",
+        "report_date": "2025-12-01",
+        "value": 119861592000000,
+        "individuals": 35863355000000,
+        "organizations_and_entrepreneurs": 83998237000000
+      },
+      {
+        "date": "2025-12-31",
+        "report_date": "2026-01-01",
+        "value": 120981148000000,
+        "individuals": 36030312000000,
+        "organizations_and_entrepreneurs": 84950836000000
+      },
+      {
+        "date": "2026-01-31",
+        "report_date": "2026-02-01",
+        "value": 120399587000000,
+        "individuals": 36317600000000,
+        "organizations_and_entrepreneurs": 84081987000000
+      },
+      {
+        "date": "2026-02-28",
+        "report_date": "2026-03-01",
+        "value": 120466008000000,
+        "individuals": 36348128000000,
+        "organizations_and_entrepreneurs": 84117880000000
+      },
+      {
+        "date": "2026-03-31",
+        "report_date": "2026-04-01",
+        "value": 121045042000000,
+        "individuals": 36482776000000,
+        "organizations_and_entrepreneurs": 84562266000000
+      },
+      {
+        "date": "2026-04-30",
+        "report_date": "2026-05-01",
+        "value": 121878655000000,
+        "individuals": 36589548000000,
+        "organizations_and_entrepreneurs": 85289107000000
+      },
+      {
+        "date": "2026-05-31",
+        "report_date": "2026-06-01",
+        "value": 122499972000000,
+        "individuals": 36840183000000,
+        "organizations_and_entrepreneurs": 85659789000000
+      },
+      {
+        "date": "2026-06-30",
+        "report_date": "2026-07-01",
+        "value": 124037281000000,
+        "individuals": 37197884000000,
+        "organizations_and_entrepreneurs": 86839397000000
+      },
+      {
+        "date": "2026-07-31",
+        "report_date": "2026-08-01",
+        "value": 125863251000000,
+        "individuals": 37413036000000,
+        "organizations_and_entrepreneurs": 88450215000000
+      },
+      {
+        "date": "2026-08-31",
+        "report_date": "2026-09-01",
+        "value": 127772673000000,
+        "individuals": 37626981000000,
+        "organizations_and_entrepreneurs": 90145692000000
+      },
+      {
+        "date": "2026-09-30",
+        "report_date": "2026-10-01",
+        "value": 128776881000000,
+        "individuals": 37666225000000,
+        "organizations_and_entrepreneurs": 91110656000000
+      },
+      {
+        "date": "2026-10-31",
+        "report_date": "2026-11-01",
+        "value": 130069389000000,
+        "individuals": 37789908000000,
+        "organizations_and_entrepreneurs": 92279481000000
+      }
+    ]
+  }
+}

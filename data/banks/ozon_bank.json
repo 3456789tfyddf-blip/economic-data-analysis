@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:06:57+05:00",
+  "data": {
+    "name": "Озон Банк",
+    "registration_number": "3542",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 46966791000,
+        "capital": 8402076000,
+        "profit": 1085456000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 75932888000,
+        "capital": 9732899000,
+        "profit": 1223429000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 102150166000,
+        "capital": 11895869000,
+        "profit": 3029827000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 137780734000,
+        "capital": 15149550000,
+        "profit": 3185679000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 187512275000,
+        "capital": 19831728000,
+        "profit": 2969279000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 265505679000,
+        "capital": 28713385000,
+        "profit": 6137399000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 279763651000,
+        "capital": 33644593000,
+        "profit": 7316172000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 428965045000,
+        "capital": 40332167000,
+        "profit": 6159054000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 533821593000,
+        "capital": 52195076000,
+        "profit": 8032522000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 636468943000,
+        "capital": 58624313000,
+        "profit": 6572484000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 740956810000,
+        "capital": 66655832000,
+        "profit": 8852843000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 892891171000,
+        "capital": 74296429000,
+        "profit": 9960038000
+      }
+    ]
+  }
+}

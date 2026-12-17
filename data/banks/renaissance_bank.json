@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:08:31+05:00",
+  "data": {
+    "name": "Ренессанс Банк",
+    "registration_number": "3354",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 133516208000,
+        "capital": 15270823000,
+        "profit": -188485000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 126583282000,
+        "capital": 15725967000,
+        "profit": -667367000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 121345170000,
+        "capital": 15310427000,
+        "profit": 57626000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 122469316000,
+        "capital": 15032632000,
+        "profit": -529061000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 120230017000,
+        "capital": 15268989000,
+        "profit": 473988000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 113422562000,
+        "capital": 15234673000,
+        "profit": -839714000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 103818426000,
+        "capital": 15121274000,
+        "profit": -509511000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 105284255000,
+        "capital": 15177400000,
+        "profit": -112387000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 104908619000,
+        "capital": 15944509000,
+        "profit": 1055213000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 104597425000,
+        "capital": 16506948000,
+        "profit": 559188000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 104016472000,
+        "capital": 16382250000,
+        "profit": 484808000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 102298048000,
+        "capital": 17453237000,
+        "profit": 1008369000
+      }
+    ]
+  }
+}

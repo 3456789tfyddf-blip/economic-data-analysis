@@ -1,0 +1,5841 @@
+{
+  "updated_at": "2026-12-17T16:07:24+05:00",
+  "data": {
+    "code": "aed",
+    "name": "Дирхам ОАЭ",
+    "history": [
+      {
+        "date": "2023-01-19",
+        "nominal": 1,
+        "value": 18.7511,
+        "unit_rate": 18.7511
+      },
+      {
+        "date": "2023-01-20",
+        "nominal": 1,
+        "value": 18.744,
+        "unit_rate": 18.744
+      },
+      {
+        "date": "2023-01-21",
+        "nominal": 1,
+        "value": 18.6952,
+        "unit_rate": 18.6952
+      },
+      {
+        "date": "2023-01-24",
+        "nominal": 1,
+        "value": 18.6847,
+        "unit_rate": 18.6847
+      },
+      {
+        "date": "2023-01-25",
+        "nominal": 1,
+        "value": 18.7185,
+        "unit_rate": 18.7185
+      },
+      {
+        "date": "2023-01-26",
+        "nominal": 1,
+        "value": 18.7741,
+        "unit_rate": 18.7741
+      },
+      {
+        "date": "2023-01-27",
+        "nominal": 1,
+        "value": 18.8201,
+        "unit_rate": 18.8201
+      },
+      {
+        "date": "2023-01-28",
+        "nominal": 1,
+        "value": 18.8775,
+        "unit_rate": 18.8775
+      },
+      {
+        "date": "2023-01-31",
+        "nominal": 1,
+        "value": 18.9471,
+        "unit_rate": 18.9471
+      },
+      {
+        "date": "2023-02-01",
+        "nominal": 1,
+        "value": 19.1989,
+        "unit_rate": 19.1989
+      },
+      {
+        "date": "2023-02-02",
+        "nominal": 1,
+        "value": 19.0911,
+        "unit_rate": 19.0911
+      },
+      {
+        "date": "2023-02-03",
+        "nominal": 1,
+        "value": 19.0693,
+        "unit_rate": 19.0693
+      },
+      {
+        "date": "2023-02-04",
+        "nominal": 1,
+        "value": 19.1627,
+        "unit_rate": 19.1627
+      },
+      {
+        "date": "2023-02-07",
+        "nominal": 1,
+        "value": 19.2211,
+        "unit_rate": 19.2211
+      },
+      {
+        "date": "2023-02-08",
+        "nominal": 1,
+        "value": 19.301,
+        "unit_rate": 19.301
+      },
+      {
+        "date": "2023-02-09",
+        "nominal": 1,
+        "value": 19.4871,
+        "unit_rate": 19.4871
+      },
+      {
+        "date": "2023-02-10",
+        "nominal": 1,
+        "value": 19.8461,
+        "unit_rate": 19.8461
+      },
+      {
+        "date": "2023-02-11",
+        "nominal": 1,
+        "value": 19.8182,
+        "unit_rate": 19.8182
+      },
+      {
+        "date": "2023-02-14",
+        "nominal": 1,
+        "value": 20.0465,
+        "unit_rate": 20.0465
+      },
+      {
+        "date": "2023-02-15",
+        "nominal": 1,
+        "value": 20.1101,
+        "unit_rate": 20.1101
+      },
+      {
+        "date": "2023-02-16",
+        "nominal": 1,
+        "value": 20.2036,
+        "unit_rate": 20.2036
+      },
+      {
+        "date": "2023-02-17",
+        "nominal": 1,
+        "value": 20.3555,
+        "unit_rate": 20.3555
+      },
+      {
+        "date": "2023-02-18",
+        "nominal": 1,
+        "value": 20.3536,
+        "unit_rate": 20.3536
+      },
+      {
+        "date": "2023-02-21",
+        "nominal": 1,
+        "value": 20.1588,
+        "unit_rate": 20.1588
+      },
+      {
+        "date": "2023-02-22",
+        "nominal": 1,
+        "value": 20.3811,
+        "unit_rate": 20.3811
+      },
+      {
+        "date": "2023-02-23",
+        "nominal": 1,
+        "value": 20.34,
+        "unit_rate": 20.34
+      },
+      {
+        "date": "2023-02-28",
+        "nominal": 1,
+        "value": 20.5375,
+        "unit_rate": 20.5375
+      },
+      {
+        "date": "2023-03-01",
+        "nominal": 1,
+        "value": 20.3908,
+        "unit_rate": 20.3908
+      },
+      {
+        "date": "2023-03-02",
+        "nominal": 1,
+        "value": 20.4877,
+        "unit_rate": 20.4877
+      },
+      {
+        "date": "2023-03-03",
+        "nominal": 1,
+        "value": 20.548,
+        "unit_rate": 20.548
+      },
+      {
+        "date": "2023-03-04",
+        "nominal": 1,
+        "value": 20.5449,
+        "unit_rate": 20.5449
+      },
+      {
+        "date": "2023-03-07",
+        "nominal": 1,
+        "value": 20.5486,
+        "unit_rate": 20.5486
+      },
+      {
+        "date": "2023-03-08",
+        "nominal": 1,
+        "value": 20.5444,
+        "unit_rate": 20.5444
+      },
+      {
+        "date": "2023-03-10",
+        "nominal": 1,
+        "value": 20.6656,
+        "unit_rate": 20.6656
+      },
+      {
+        "date": "2023-03-11",
+        "nominal": 1,
+        "value": 20.677,
+        "unit_rate": 20.677
+      },
+      {
+        "date": "2023-03-14",
+        "nominal": 1,
+        "value": 20.5464,
+        "unit_rate": 20.5464
+      },
+      {
+        "date": "2023-03-15",
+        "nominal": 1,
+        "value": 20.4729,
+        "unit_rate": 20.4729
+      },
+      {
+        "date": "2023-03-16",
+        "nominal": 1,
+        "value": 20.6234,
+        "unit_rate": 20.6234
+      },
+      {
+        "date": "2023-03-17",
+        "nominal": 1,
+        "value": 20.8047,
+        "unit_rate": 20.8047
+      },
+      {
+        "date": "2023-03-18",
+        "nominal": 1,
+        "value": 20.8572,
+        "unit_rate": 20.8572
+      },
+      {
+        "date": "2023-03-21",
+        "nominal": 1,
+        "value": 21.0303,
+        "unit_rate": 21.0303
+      },
+      {
+        "date": "2023-03-22",
+        "nominal": 1,
+        "value": 20.9212,
+        "unit_rate": 20.9212
+      },
+      {
+        "date": "2023-03-23",
+        "nominal": 1,
+        "value": 20.9541,
+        "unit_rate": 20.9541
+      },
+      {
+        "date": "2023-03-24",
+        "nominal": 1,
+        "value": 20.778,
+        "unit_rate": 20.778
+      },
+      {
+        "date": "2023-03-25",
+        "nominal": 1,
+        "value": 20.8157,
+        "unit_rate": 20.8157
+      },
+      {
+        "date": "2023-03-28",
+        "nominal": 1,
+        "value": 20.8485,
+        "unit_rate": 20.8485
+      },
+      {
+        "date": "2023-03-29",
+        "nominal": 1,
+        "value": 20.8561,
+        "unit_rate": 20.8561
+      },
+      {
+        "date": "2023-03-30",
+        "nominal": 1,
+        "value": 20.9595,
+        "unit_rate": 20.9595
+      },
+      {
+        "date": "2023-03-31",
+        "nominal": 1,
+        "value": 20.9884,
+        "unit_rate": 20.9884
+      },
+      {
+        "date": "2023-04-01",
+        "nominal": 1,
+        "value": 21.053,
+        "unit_rate": 21.053
+      },
+      {
+        "date": "2023-04-04",
+        "nominal": 1,
+        "value": 21.2244,
+        "unit_rate": 21.2244
+      },
+      {
+        "date": "2023-04-05",
+        "nominal": 1,
+        "value": 21.6071,
+        "unit_rate": 21.6071
+      },
+      {
+        "date": "2023-04-06",
+        "nominal": 1,
+        "value": 21.6457,
+        "unit_rate": 21.6457
+      },
+      {
+        "date": "2023-04-07",
+        "nominal": 1,
+        "value": 21.9651,
+        "unit_rate": 21.9651
+      },
+      {
+        "date": "2023-04-08",
+        "nominal": 1,
+        "value": 22.4355,
+        "unit_rate": 22.4355
+      },
+      {
+        "date": "2023-04-11",
+        "nominal": 1,
+        "value": 22.2572,
+        "unit_rate": 22.2572
+      },
+      {
+        "date": "2023-04-12",
+        "nominal": 1,
+        "value": 22.3771,
+        "unit_rate": 22.3771
+      },
+      {
+        "date": "2023-04-13",
+        "nominal": 1,
+        "value": 22.3535,
+        "unit_rate": 22.3535
+      },
+      {
+        "date": "2023-04-14",
+        "nominal": 1,
+        "value": 22.2398,
+        "unit_rate": 22.2398
+      },
+      {
+        "date": "2023-04-15",
+        "nominal": 1,
+        "value": 22.1944,
+        "unit_rate": 22.1944
+      },
+      {
+        "date": "2023-04-18",
+        "nominal": 1,
+        "value": 22.2268,
+        "unit_rate": 22.2268
+      },
+      {
+        "date": "2023-04-19",
+        "nominal": 1,
+        "value": 22.2212,
+        "unit_rate": 22.2212
+      },
+      {
+        "date": "2023-04-20",
+        "nominal": 1,
+        "value": 22.2335,
+        "unit_rate": 22.2335
+      },
+      {
+        "date": "2023-04-21",
+        "nominal": 1,
+        "value": 22.2255,
+        "unit_rate": 22.2255
+      },
+      {
+        "date": "2023-04-22",
+        "nominal": 1,
+        "value": 22.1894,
+        "unit_rate": 22.1894
+      },
+      {
+        "date": "2023-04-25",
+        "nominal": 1,
+        "value": 22.1324,
+        "unit_rate": 22.1324
+      },
+      {
+        "date": "2023-04-26",
+        "nominal": 1,
+        "value": 22.2062,
+        "unit_rate": 22.2062
+      },
+      {
+        "date": "2023-04-27",
+        "nominal": 1,
+        "value": 22.2291,
+        "unit_rate": 22.2291
+      },
+      {
+        "date": "2023-04-28",
+        "nominal": 1,
+        "value": 22.2108,
+        "unit_rate": 22.2108
+      },
+      {
+        "date": "2023-04-29",
+        "nominal": 1,
+        "value": 21.9246,
+        "unit_rate": 21.9246
+      },
+      {
+        "date": "2023-05-03",
+        "nominal": 1,
+        "value": 21.7747,
+        "unit_rate": 21.7747
+      },
+      {
+        "date": "2023-05-04",
+        "nominal": 1,
+        "value": 21.596,
+        "unit_rate": 21.596
+      },
+      {
+        "date": "2023-05-05",
+        "nominal": 1,
+        "value": 21.4078,
+        "unit_rate": 21.4078
+      },
+      {
+        "date": "2023-05-06",
+        "nominal": 1,
+        "value": 20.9195,
+        "unit_rate": 20.9195
+      },
+      {
+        "date": "2023-05-11",
+        "nominal": 1,
+        "value": 20.8853,
+        "unit_rate": 20.8853
+      },
+      {
+        "date": "2023-05-12",
+        "nominal": 1,
+        "value": 20.6646,
+        "unit_rate": 20.6646
+      },
+      {
+        "date": "2023-05-13",
+        "nominal": 1,
+        "value": 21.0239,
+        "unit_rate": 21.0239
+      },
+      {
+        "date": "2023-05-16",
+        "nominal": 1,
+        "value": 21.5409,
+        "unit_rate": 21.5409
+      },
+      {
+        "date": "2023-05-17",
+        "nominal": 1,
+        "value": 21.7804,
+        "unit_rate": 21.7804
+      },
+      {
+        "date": "2023-05-18",
+        "nominal": 1,
+        "value": 21.9946,
+        "unit_rate": 21.9946
+      },
+      {
+        "date": "2023-05-19",
+        "nominal": 1,
+        "value": 21.7965,
+        "unit_rate": 21.7965
+      },
+      {
+        "date": "2023-05-20",
+        "nominal": 1,
+        "value": 21.7606,
+        "unit_rate": 21.7606
+      },
+      {
+        "date": "2023-05-23",
+        "nominal": 1,
+        "value": 21.7684,
+        "unit_rate": 21.7684
+      },
+      {
+        "date": "2023-05-24",
+        "nominal": 1,
+        "value": 21.8312,
+        "unit_rate": 21.8312
+      },
+      {
+        "date": "2023-05-25",
+        "nominal": 1,
+        "value": 21.7769,
+        "unit_rate": 21.7769
+      },
+      {
+        "date": "2023-05-26",
+        "nominal": 1,
+        "value": 21.7816,
+        "unit_rate": 21.7816
+      },
+      {
+        "date": "2023-05-27",
+        "nominal": 1,
+        "value": 21.7762,
+        "unit_rate": 21.7762
+      },
+      {
+        "date": "2023-05-30",
+        "nominal": 1,
+        "value": 21.7992,
+        "unit_rate": 21.7992
+      },
+      {
+        "date": "2023-05-31",
+        "nominal": 1,
+        "value": 21.9683,
+        "unit_rate": 21.9683
+      },
+      {
+        "date": "2023-06-01",
+        "nominal": 1,
+        "value": 22.0518,
+        "unit_rate": 22.0518
+      },
+      {
+        "date": "2023-06-02",
+        "nominal": 1,
+        "value": 22.0441,
+        "unit_rate": 22.0441
+      },
+      {
+        "date": "2023-06-03",
+        "nominal": 1,
+        "value": 22.0195,
+        "unit_rate": 22.0195
+      },
+      {
+        "date": "2023-06-06",
+        "nominal": 1,
+        "value": 22.1425,
+        "unit_rate": 22.1425
+      },
+      {
+        "date": "2023-06-07",
+        "nominal": 1,
+        "value": 22.1215,
+        "unit_rate": 22.1215
+      },
+      {
+        "date": "2023-06-08",
+        "nominal": 1,
+        "value": 22.1775,
+        "unit_rate": 22.1775
+      },
+      {
+        "date": "2023-06-09",
+        "nominal": 1,
+        "value": 22.3504,
+        "unit_rate": 22.3504
+      },
+      {
+        "date": "2023-06-10",
+        "nominal": 1,
+        "value": 22.4998,
+        "unit_rate": 22.4998
+      },
+      {
+        "date": "2023-06-14",
+        "nominal": 1,
+        "value": 22.7723,
+        "unit_rate": 22.7723
+      },
+      {
+        "date": "2023-06-15",
+        "nominal": 1,
+        "value": 22.9587,
+        "unit_rate": 22.9587
+      },
+      {
+        "date": "2023-06-16",
+        "nominal": 1,
+        "value": 22.8596,
+        "unit_rate": 22.8596
+      },
+      {
+        "date": "2023-06-17",
+        "nominal": 1,
+        "value": 22.7749,
+        "unit_rate": 22.7749
+      },
+      {
+        "date": "2023-06-20",
+        "nominal": 1,
+        "value": 22.8666,
+        "unit_rate": 22.8666
+      },
+      {
+        "date": "2023-06-21",
+        "nominal": 1,
+        "value": 22.9338,
+        "unit_rate": 22.9338
+      },
+      {
+        "date": "2023-06-22",
+        "nominal": 1,
+        "value": 22.9368,
+        "unit_rate": 22.9368
+      },
+      {
+        "date": "2023-06-23",
+        "nominal": 1,
+        "value": 22.7628,
+        "unit_rate": 22.7628
+      },
+      {
+        "date": "2023-06-24",
+        "nominal": 1,
+        "value": 22.8912,
+        "unit_rate": 22.8912
+      },
+      {
+        "date": "2023-06-27",
+        "nominal": 1,
+        "value": 23.0504,
+        "unit_rate": 23.0504
+      },
+      {
+        "date": "2023-06-28",
+        "nominal": 1,
+        "value": 23.1556,
+        "unit_rate": 23.1556
+      },
+      {
+        "date": "2023-06-29",
+        "nominal": 1,
+        "value": 23.3104,
+        "unit_rate": 23.3104
+      },
+      {
+        "date": "2023-06-30",
+        "nominal": 1,
+        "value": 23.6956,
+        "unit_rate": 23.6956
+      },
+      {
+        "date": "2023-07-01",
+        "nominal": 1,
+        "value": 24.0633,
+        "unit_rate": 24.0633
+      },
+      {
+        "date": "2023-07-04",
+        "nominal": 1,
+        "value": 24.3195,
+        "unit_rate": 24.3195
+      },
+      {
+        "date": "2023-07-05",
+        "nominal": 1,
+        "value": 24.3793,
+        "unit_rate": 24.3793
+      },
+      {
+        "date": "2023-07-06",
+        "nominal": 1,
+        "value": 24.5952,
+        "unit_rate": 24.5952
+      },
+      {
+        "date": "2023-07-07",
+        "nominal": 1,
+        "value": 25.2027,
+        "unit_rate": 25.2027
+      },
+      {
+        "date": "2023-07-08",
+        "nominal": 1,
+        "value": 24.9627,
+        "unit_rate": 24.9627
+      },
+      {
+        "date": "2023-07-11",
+        "nominal": 1,
+        "value": 24.909,
+        "unit_rate": 24.909
+      },
+      {
+        "date": "2023-07-12",
+        "nominal": 1,
+        "value": 24.6405,
+        "unit_rate": 24.6405
+      },
+      {
+        "date": "2023-07-13",
+        "nominal": 1,
+        "value": 24.6734,
+        "unit_rate": 24.6734
+      },
+      {
+        "date": "2023-07-14",
+        "nominal": 1,
+        "value": 24.551,
+        "unit_rate": 24.551
+      },
+      {
+        "date": "2023-07-15",
+        "nominal": 1,
+        "value": 24.5355,
+        "unit_rate": 24.5355
+      },
+      {
+        "date": "2023-07-18",
+        "nominal": 1,
+        "value": 24.6179,
+        "unit_rate": 24.6179
+      },
+      {
+        "date": "2023-07-19",
+        "nominal": 1,
+        "value": 24.6912,
+        "unit_rate": 24.6912
+      },
+      {
+        "date": "2023-07-20",
+        "nominal": 1,
+        "value": 24.8311,
+        "unit_rate": 24.8311
+      },
+      {
+        "date": "2023-07-21",
+        "nominal": 1,
+        "value": 24.7358,
+        "unit_rate": 24.7358
+      },
+      {
+        "date": "2023-07-22",
+        "nominal": 1,
+        "value": 24.6078,
+        "unit_rate": 24.6078
+      },
+      {
+        "date": "2023-07-25",
+        "nominal": 1,
+        "value": 24.6363,
+        "unit_rate": 24.6363
+      },
+      {
+        "date": "2023-07-26",
+        "nominal": 1,
+        "value": 24.5289,
+        "unit_rate": 24.5289
+      },
+      {
+        "date": "2023-07-27",
+        "nominal": 1,
+        "value": 24.5159,
+        "unit_rate": 24.5159
+      },
+      {
+        "date": "2023-07-28",
+        "nominal": 1,
+        "value": 24.5093,
+        "unit_rate": 24.5093
+      },
+      {
+        "date": "2023-07-29",
+        "nominal": 1,
+        "value": 24.7695,
+        "unit_rate": 24.7695
+      },
+      {
+        "date": "2023-08-01",
+        "nominal": 1,
+        "value": 24.9366,
+        "unit_rate": 24.9366
+      },
+      {
+        "date": "2023-08-02",
+        "nominal": 1,
+        "value": 24.9872,
+        "unit_rate": 24.9872
+      },
+      {
+        "date": "2023-08-03",
+        "nominal": 1,
+        "value": 25.2766,
+        "unit_rate": 25.2766
+      },
+      {
+        "date": "2023-08-04",
+        "nominal": 1,
+        "value": 25.532,
+        "unit_rate": 25.532
+      },
+      {
+        "date": "2023-08-05",
+        "nominal": 1,
+        "value": 25.812,
+        "unit_rate": 25.812
+      },
+      {
+        "date": "2023-08-08",
+        "nominal": 1,
+        "value": 26.291,
+        "unit_rate": 26.291
+      },
+      {
+        "date": "2023-08-09",
+        "nominal": 1,
+        "value": 26.1572,
+        "unit_rate": 26.1572
+      },
+      {
+        "date": "2023-08-10",
+        "nominal": 1,
+        "value": 26.5178,
+        "unit_rate": 26.5178
+      },
+      {
+        "date": "2023-08-11",
+        "nominal": 1,
+        "value": 26.485,
+        "unit_rate": 26.485
+      },
+      {
+        "date": "2023-08-12",
+        "nominal": 1,
+        "value": 26.7374,
+        "unit_rate": 26.7374
+      },
+      {
+        "date": "2023-08-15",
+        "nominal": 1,
+        "value": 27.5088,
+        "unit_rate": 27.5088
+      },
+      {
+        "date": "2023-08-16",
+        "nominal": 1,
+        "value": 26.5237,
+        "unit_rate": 26.5237
+      },
+      {
+        "date": "2023-08-17",
+        "nominal": 1,
+        "value": 26.3285,
+        "unit_rate": 26.3285
+      },
+      {
+        "date": "2023-08-18",
+        "nominal": 1,
+        "value": 25.523,
+        "unit_rate": 25.523
+      },
+      {
+        "date": "2023-08-19",
+        "nominal": 1,
+        "value": 25.4301,
+        "unit_rate": 25.4301
+      },
+      {
+        "date": "2023-08-22",
+        "nominal": 1,
+        "value": 25.6309,
+        "unit_rate": 25.6309
+      },
+      {
+        "date": "2023-08-23",
+        "nominal": 1,
+        "value": 25.6244,
+        "unit_rate": 25.6244
+      },
+      {
+        "date": "2023-08-24",
+        "nominal": 1,
+        "value": 25.7132,
+        "unit_rate": 25.7132
+      },
+      {
+        "date": "2023-08-25",
+        "nominal": 1,
+        "value": 25.7013,
+        "unit_rate": 25.7013
+      },
+      {
+        "date": "2023-08-26",
+        "nominal": 1,
+        "value": 25.7859,
+        "unit_rate": 25.7859
+      },
+      {
+        "date": "2023-08-29",
+        "nominal": 1,
+        "value": 25.9928,
+        "unit_rate": 25.9928
+      },
+      {
+        "date": "2023-08-30",
+        "nominal": 1,
+        "value": 26.0569,
+        "unit_rate": 26.0569
+      },
+      {
+        "date": "2023-08-31",
+        "nominal": 1,
+        "value": 26.1172,
+        "unit_rate": 26.1172
+      },
+      {
+        "date": "2023-09-01",
+        "nominal": 1,
+        "value": 26.2277,
+        "unit_rate": 26.2277
+      },
+      {
+        "date": "2023-09-02",
+        "nominal": 1,
+        "value": 26.2295,
+        "unit_rate": 26.2295
+      },
+      {
+        "date": "2023-09-05",
+        "nominal": 1,
+        "value": 26.3054,
+        "unit_rate": 26.3054
+      },
+      {
+        "date": "2023-09-06",
+        "nominal": 1,
+        "value": 26.5555,
+        "unit_rate": 26.5555
+      },
+      {
+        "date": "2023-09-07",
+        "nominal": 1,
+        "value": 26.6387,
+        "unit_rate": 26.6387
+      },
+      {
+        "date": "2023-09-08",
+        "nominal": 1,
+        "value": 26.7338,
+        "unit_rate": 26.7338
+      },
+      {
+        "date": "2023-09-09",
+        "nominal": 1,
+        "value": 26.6605,
+        "unit_rate": 26.6605
+      },
+      {
+        "date": "2023-09-12",
+        "nominal": 1,
+        "value": 26.2751,
+        "unit_rate": 26.2751
+      },
+      {
+        "date": "2023-09-13",
+        "nominal": 1,
+        "value": 25.7837,
+        "unit_rate": 25.7837
+      },
+      {
+        "date": "2023-09-14",
+        "nominal": 1,
+        "value": 26.1311,
+        "unit_rate": 26.1311
+      },
+      {
+        "date": "2023-09-15",
+        "nominal": 1,
+        "value": 26.1805,
+        "unit_rate": 26.1805
+      },
+      {
+        "date": "2023-09-16",
+        "nominal": 1,
+        "value": 26.3092,
+        "unit_rate": 26.3092
+      },
+      {
+        "date": "2023-09-19",
+        "nominal": 1,
+        "value": 26.3136,
+        "unit_rate": 26.3136
+      },
+      {
+        "date": "2023-09-20",
+        "nominal": 1,
+        "value": 26.1983,
+        "unit_rate": 26.1983
+      },
+      {
+        "date": "2023-09-21",
+        "nominal": 1,
+        "value": 26.3054,
+        "unit_rate": 26.3054
+      },
+      {
+        "date": "2023-09-22",
+        "nominal": 1,
+        "value": 26.1581,
+        "unit_rate": 26.1581
+      },
+      {
+        "date": "2023-09-23",
+        "nominal": 1,
+        "value": 26.1488,
+        "unit_rate": 26.1488
+      },
+      {
+        "date": "2023-09-26",
+        "nominal": 1,
+        "value": 26.1763,
+        "unit_rate": 26.1763
+      },
+      {
+        "date": "2023-09-27",
+        "nominal": 1,
+        "value": 26.2014,
+        "unit_rate": 26.2014
+      },
+      {
+        "date": "2023-09-28",
+        "nominal": 1,
+        "value": 26.2735,
+        "unit_rate": 26.2735
+      },
+      {
+        "date": "2023-09-29",
+        "nominal": 1,
+        "value": 26.4094,
+        "unit_rate": 26.4094
+      },
+      {
+        "date": "2023-09-30",
+        "nominal": 1,
+        "value": 26.5218,
+        "unit_rate": 26.5218
+      },
+      {
+        "date": "2023-10-03",
+        "nominal": 1,
+        "value": 26.8115,
+        "unit_rate": 26.8115
+      },
+      {
+        "date": "2023-10-04",
+        "nominal": 1,
+        "value": 27.0263,
+        "unit_rate": 27.0263
+      },
+      {
+        "date": "2023-10-05",
+        "nominal": 1,
+        "value": 27.0775,
+        "unit_rate": 27.0775
+      },
+      {
+        "date": "2023-10-06",
+        "nominal": 1,
+        "value": 27.1375,
+        "unit_rate": 27.1375
+      },
+      {
+        "date": "2023-10-07",
+        "nominal": 1,
+        "value": 27.3594,
+        "unit_rate": 27.3594
+      },
+      {
+        "date": "2023-10-10",
+        "nominal": 1,
+        "value": 27.5959,
+        "unit_rate": 27.5959
+      },
+      {
+        "date": "2023-10-11",
+        "nominal": 1,
+        "value": 27.208,
+        "unit_rate": 27.208
+      },
+      {
+        "date": "2023-10-12",
+        "nominal": 1,
+        "value": 27.2205,
+        "unit_rate": 27.2205
+      },
+      {
+        "date": "2023-10-13",
+        "nominal": 1,
+        "value": 26.4075,
+        "unit_rate": 26.4075
+      },
+      {
+        "date": "2023-10-14",
+        "nominal": 1,
+        "value": 26.4926,
+        "unit_rate": 26.4926
+      },
+      {
+        "date": "2023-10-17",
+        "nominal": 1,
+        "value": 26.4869,
+        "unit_rate": 26.4869
+      },
+      {
+        "date": "2023-10-18",
+        "nominal": 1,
+        "value": 26.5031,
+        "unit_rate": 26.5031
+      },
+      {
+        "date": "2023-10-19",
+        "nominal": 1,
+        "value": 26.5103,
+        "unit_rate": 26.5103
+      },
+      {
+        "date": "2023-10-20",
+        "nominal": 1,
+        "value": 26.4926,
+        "unit_rate": 26.4926
+      },
+      {
+        "date": "2023-10-21",
+        "nominal": 1,
+        "value": 26.1109,
+        "unit_rate": 26.1109
+      },
+      {
+        "date": "2023-10-24",
+        "nominal": 1,
+        "value": 25.7849,
+        "unit_rate": 25.7849
+      },
+      {
+        "date": "2023-10-25",
+        "nominal": 1,
+        "value": 25.4621,
+        "unit_rate": 25.4621
+      },
+      {
+        "date": "2023-10-26",
+        "nominal": 1,
+        "value": 25.3609,
+        "unit_rate": 25.3609
+      },
+      {
+        "date": "2023-10-27",
+        "nominal": 1,
+        "value": 25.4728,
+        "unit_rate": 25.4728
+      },
+      {
+        "date": "2023-10-28",
+        "nominal": 1,
+        "value": 25.3798,
+        "unit_rate": 25.3798
+      },
+      {
+        "date": "2023-10-31",
+        "nominal": 1,
+        "value": 25.3869,
+        "unit_rate": 25.3869
+      },
+      {
+        "date": "2023-11-01",
+        "nominal": 1,
+        "value": 25.0538,
+        "unit_rate": 25.0538
+      },
+      {
+        "date": "2023-11-02",
+        "nominal": 1,
+        "value": 25.3962,
+        "unit_rate": 25.3962
+      },
+      {
+        "date": "2023-11-03",
+        "nominal": 1,
+        "value": 25.367,
+        "unit_rate": 25.367
+      },
+      {
+        "date": "2023-11-04",
+        "nominal": 1,
+        "value": 25.3329,
+        "unit_rate": 25.3329
+      },
+      {
+        "date": "2023-11-08",
+        "nominal": 1,
+        "value": 25.1641,
+        "unit_rate": 25.1641
+      },
+      {
+        "date": "2023-11-09",
+        "nominal": 1,
+        "value": 25.1048,
+        "unit_rate": 25.1048
+      },
+      {
+        "date": "2023-11-10",
+        "nominal": 1,
+        "value": 25.0311,
+        "unit_rate": 25.0311
+      },
+      {
+        "date": "2023-11-11",
+        "nominal": 1,
+        "value": 25.0656,
+        "unit_rate": 25.0656
+      },
+      {
+        "date": "2023-11-14",
+        "nominal": 1,
+        "value": 25.0833,
+        "unit_rate": 25.0833
+      },
+      {
+        "date": "2023-11-15",
+        "nominal": 1,
+        "value": 24.8487,
+        "unit_rate": 24.8487
+      },
+      {
+        "date": "2023-11-16",
+        "nominal": 1,
+        "value": 24.3585,
+        "unit_rate": 24.3585
+      },
+      {
+        "date": "2023-11-17",
+        "nominal": 1,
+        "value": 24.2196,
+        "unit_rate": 24.2196
+      },
+      {
+        "date": "2023-11-18",
+        "nominal": 1,
+        "value": 24.2679,
+        "unit_rate": 24.2679
+      },
+      {
+        "date": "2023-11-21",
+        "nominal": 1,
+        "value": 24.0968,
+        "unit_rate": 24.0968
+      },
+      {
+        "date": "2023-11-22",
+        "nominal": 1,
+        "value": 23.9265,
+        "unit_rate": 23.9265
+      },
+      {
+        "date": "2023-11-23",
+        "nominal": 1,
+        "value": 24.0068,
+        "unit_rate": 24.0068
+      },
+      {
+        "date": "2023-11-24",
+        "nominal": 1,
+        "value": 23.9947,
+        "unit_rate": 23.9947
+      },
+      {
+        "date": "2023-11-25",
+        "nominal": 1,
+        "value": 24.1833,
+        "unit_rate": 24.1833
+      },
+      {
+        "date": "2023-11-28",
+        "nominal": 1,
+        "value": 24.1537,
+        "unit_rate": 24.1537
+      },
+      {
+        "date": "2023-11-29",
+        "nominal": 1,
+        "value": 24.128,
+        "unit_rate": 24.128
+      },
+      {
+        "date": "2023-11-30",
+        "nominal": 1,
+        "value": 24.2026,
+        "unit_rate": 24.2026
+      },
+      {
+        "date": "2023-12-01",
+        "nominal": 1,
+        "value": 24.1203,
+        "unit_rate": 24.1203
+      },
+      {
+        "date": "2023-12-02",
+        "nominal": 1,
+        "value": 24.4416,
+        "unit_rate": 24.4416
+      },
+      {
+        "date": "2023-12-05",
+        "nominal": 1,
+        "value": 24.6897,
+        "unit_rate": 24.6897
+      },
+      {
+        "date": "2023-12-06",
+        "nominal": 1,
+        "value": 24.9373,
+        "unit_rate": 24.9373
+      },
+      {
+        "date": "2023-12-07",
+        "nominal": 1,
+        "value": 25.2642,
+        "unit_rate": 25.2642
+      },
+      {
+        "date": "2023-12-08",
+        "nominal": 1,
+        "value": 25.205,
+        "unit_rate": 25.205
+      },
+      {
+        "date": "2023-12-09",
+        "nominal": 1,
+        "value": 24.9531,
+        "unit_rate": 24.9531
+      },
+      {
+        "date": "2023-12-12",
+        "nominal": 1,
+        "value": 24.7746,
+        "unit_rate": 24.7746
+      },
+      {
+        "date": "2023-12-13",
+        "nominal": 1,
+        "value": 24.5652,
+        "unit_rate": 24.5652
+      },
+      {
+        "date": "2023-12-14",
+        "nominal": 1,
+        "value": 24.4772,
+        "unit_rate": 24.4772
+      },
+      {
+        "date": "2023-12-15",
+        "nominal": 1,
+        "value": 24.4177,
+        "unit_rate": 24.4177
+      },
+      {
+        "date": "2023-12-16",
+        "nominal": 1,
+        "value": 24.4239,
+        "unit_rate": 24.4239
+      },
+      {
+        "date": "2023-12-19",
+        "nominal": 1,
+        "value": 24.6198,
+        "unit_rate": 24.6198
+      },
+      {
+        "date": "2023-12-20",
+        "nominal": 1,
+        "value": 24.5302,
+        "unit_rate": 24.5302
+      },
+      {
+        "date": "2023-12-21",
+        "nominal": 1,
+        "value": 24.6169,
+        "unit_rate": 24.6169
+      },
+      {
+        "date": "2023-12-22",
+        "nominal": 1,
+        "value": 24.9711,
+        "unit_rate": 24.9711
+      },
+      {
+        "date": "2023-12-23",
+        "nominal": 1,
+        "value": 25.0344,
+        "unit_rate": 25.0344
+      },
+      {
+        "date": "2023-12-26",
+        "nominal": 1,
+        "value": 25.0426,
+        "unit_rate": 25.0426
+      },
+      {
+        "date": "2023-12-27",
+        "nominal": 1,
+        "value": 24.9712,
+        "unit_rate": 24.9712
+      },
+      {
+        "date": "2023-12-28",
+        "nominal": 1,
+        "value": 24.9708,
+        "unit_rate": 24.9708
+      },
+      {
+        "date": "2023-12-29",
+        "nominal": 1,
+        "value": 24.5893,
+        "unit_rate": 24.5893
+      },
+      {
+        "date": "2023-12-30",
+        "nominal": 1,
+        "value": 24.4216,
+        "unit_rate": 24.4216
+      },
+      {
+        "date": "2024-01-10",
+        "nominal": 1,
+        "value": 24.6165,
+        "unit_rate": 24.6165
+      },
+      {
+        "date": "2024-01-11",
+        "nominal": 1,
+        "value": 24.3414,
+        "unit_rate": 24.3414
+      },
+      {
+        "date": "2024-01-12",
+        "nominal": 1,
+        "value": 24.1748,
+        "unit_rate": 24.1748
+      },
+      {
+        "date": "2024-01-13",
+        "nominal": 1,
+        "value": 23.9979,
+        "unit_rate": 23.9979
+      },
+      {
+        "date": "2024-01-16",
+        "nominal": 1,
+        "value": 23.874,
+        "unit_rate": 23.874
+      },
+      {
+        "date": "2024-01-17",
+        "nominal": 1,
+        "value": 23.8654,
+        "unit_rate": 23.8654
+      },
+      {
+        "date": "2024-01-18",
+        "nominal": 1,
+        "value": 24.0583,
+        "unit_rate": 24.0583
+      },
+      {
+        "date": "2024-01-19",
+        "nominal": 1,
+        "value": 24.1419,
+        "unit_rate": 24.1419
+      },
+      {
+        "date": "2024-01-20",
+        "nominal": 1,
+        "value": 24.1224,
+        "unit_rate": 24.1224
+      },
+      {
+        "date": "2024-01-23",
+        "nominal": 1,
+        "value": 23.9544,
+        "unit_rate": 23.9544
+      },
+      {
+        "date": "2024-01-24",
+        "nominal": 1,
+        "value": 23.9401,
+        "unit_rate": 23.9401
+      },
+      {
+        "date": "2024-01-25",
+        "nominal": 1,
+        "value": 24.0389,
+        "unit_rate": 24.0389
+      },
+      {
+        "date": "2024-01-26",
+        "nominal": 1,
+        "value": 24.1406,
+        "unit_rate": 24.1406
+      },
+      {
+        "date": "2024-01-27",
+        "nominal": 1,
+        "value": 24.3746,
+        "unit_rate": 24.3746
+      },
+      {
+        "date": "2024-01-30",
+        "nominal": 1,
+        "value": 24.4,
+        "unit_rate": 24.4
+      },
+      {
+        "date": "2024-01-31",
+        "nominal": 1,
+        "value": 24.3128,
+        "unit_rate": 24.3128
+      },
+      {
+        "date": "2024-02-01",
+        "nominal": 1,
+        "value": 24.416,
+        "unit_rate": 24.416
+      },
+      {
+        "date": "2024-02-02",
+        "nominal": 1,
+        "value": 24.5691,
+        "unit_rate": 24.5691
+      },
+      {
+        "date": "2024-02-03",
+        "nominal": 1,
+        "value": 24.6869,
+        "unit_rate": 24.6869
+      },
+      {
+        "date": "2024-02-06",
+        "nominal": 1,
+        "value": 24.845,
+        "unit_rate": 24.845
+      },
+      {
+        "date": "2024-02-07",
+        "nominal": 1,
+        "value": 24.6928,
+        "unit_rate": 24.6928
+      },
+      {
+        "date": "2024-02-08",
+        "nominal": 1,
+        "value": 24.82,
+        "unit_rate": 24.82
+      },
+      {
+        "date": "2024-02-09",
+        "nominal": 1,
+        "value": 24.8485,
+        "unit_rate": 24.8485
+      },
+      {
+        "date": "2024-02-10",
+        "nominal": 1,
+        "value": 24.7488,
+        "unit_rate": 24.7488
+      },
+      {
+        "date": "2024-02-13",
+        "nominal": 1,
+        "value": 24.7994,
+        "unit_rate": 24.7994
+      },
+      {
+        "date": "2024-02-14",
+        "nominal": 1,
+        "value": 24.8348,
+        "unit_rate": 24.8348
+      },
+      {
+        "date": "2024-02-15",
+        "nominal": 1,
+        "value": 24.8963,
+        "unit_rate": 24.8963
+      },
+      {
+        "date": "2024-02-16",
+        "nominal": 1,
+        "value": 25.003,
+        "unit_rate": 25.003
+      },
+      {
+        "date": "2024-02-17",
+        "nominal": 1,
+        "value": 25.2006,
+        "unit_rate": 25.2006
+      },
+      {
+        "date": "2024-02-20",
+        "nominal": 1,
+        "value": 25.1628,
+        "unit_rate": 25.1628
+      },
+      {
+        "date": "2024-02-21",
+        "nominal": 1,
+        "value": 25.1461,
+        "unit_rate": 25.1461
+      },
+      {
+        "date": "2024-02-22",
+        "nominal": 1,
+        "value": 25.1705,
+        "unit_rate": 25.1705
+      },
+      {
+        "date": "2024-02-23",
+        "nominal": 1,
+        "value": 25.2558,
+        "unit_rate": 25.2558
+      },
+      {
+        "date": "2024-02-27",
+        "nominal": 1,
+        "value": 25.2232,
+        "unit_rate": 25.2232
+      },
+      {
+        "date": "2024-02-28",
+        "nominal": 1,
+        "value": 25.0626,
+        "unit_rate": 25.0626
+      },
+      {
+        "date": "2024-02-29",
+        "nominal": 1,
+        "value": 25.0154,
+        "unit_rate": 25.0154
+      },
+      {
+        "date": "2024-03-01",
+        "nominal": 1,
+        "value": 24.7358,
+        "unit_rate": 24.7358
+      },
+      {
+        "date": "2024-03-02",
+        "nominal": 1,
+        "value": 24.8696,
+        "unit_rate": 24.8696
+      },
+      {
+        "date": "2024-03-05",
+        "nominal": 1,
+        "value": 24.875,
+        "unit_rate": 24.875
+      },
+      {
+        "date": "2024-03-06",
+        "nominal": 1,
+        "value": 24.8224,
+        "unit_rate": 24.8224
+      },
+      {
+        "date": "2024-03-07",
+        "nominal": 1,
+        "value": 24.5994,
+        "unit_rate": 24.5994
+      },
+      {
+        "date": "2024-03-08",
+        "nominal": 1,
+        "value": 24.7105,
+        "unit_rate": 24.7105
+      },
+      {
+        "date": "2024-03-12",
+        "nominal": 1,
+        "value": 24.6767,
+        "unit_rate": 24.6767
+      },
+      {
+        "date": "2024-03-13",
+        "nominal": 1,
+        "value": 24.7466,
+        "unit_rate": 24.7466
+      },
+      {
+        "date": "2024-03-14",
+        "nominal": 1,
+        "value": 24.9271,
+        "unit_rate": 24.9271
+      },
+      {
+        "date": "2024-03-15",
+        "nominal": 1,
+        "value": 24.9519,
+        "unit_rate": 24.9519
+      },
+      {
+        "date": "2024-03-16",
+        "nominal": 1,
+        "value": 25.0157,
+        "unit_rate": 25.0157
+      },
+      {
+        "date": "2024-03-19",
+        "nominal": 1,
+        "value": 25.0464,
+        "unit_rate": 25.0464
+      },
+      {
+        "date": "2024-03-20",
+        "nominal": 1,
+        "value": 25.1121,
+        "unit_rate": 25.1121
+      },
+      {
+        "date": "2024-03-21",
+        "nominal": 1,
+        "value": 25.2379,
+        "unit_rate": 25.2379
+      },
+      {
+        "date": "2024-03-22",
+        "nominal": 1,
+        "value": 25.0374,
+        "unit_rate": 25.0374
+      },
+      {
+        "date": "2024-03-23",
+        "nominal": 1,
+        "value": 25.2176,
+        "unit_rate": 25.2176
+      },
+      {
+        "date": "2024-03-26",
+        "nominal": 1,
+        "value": 25.2624,
+        "unit_rate": 25.2624
+      },
+      {
+        "date": "2024-03-27",
+        "nominal": 1,
+        "value": 25.2075,
+        "unit_rate": 25.2075
+      },
+      {
+        "date": "2024-03-28",
+        "nominal": 1,
+        "value": 25.2122,
+        "unit_rate": 25.2122
+      },
+      {
+        "date": "2024-03-29",
+        "nominal": 1,
+        "value": 25.1226,
+        "unit_rate": 25.1226
+      },
+      {
+        "date": "2024-03-30",
+        "nominal": 1,
+        "value": 25.1507,
+        "unit_rate": 25.1507
+      },
+      {
+        "date": "2024-04-02",
+        "nominal": 1,
+        "value": 25.1304,
+        "unit_rate": 25.1304
+      },
+      {
+        "date": "2024-04-03",
+        "nominal": 1,
+        "value": 25.1941,
+        "unit_rate": 25.1941
+      },
+      {
+        "date": "2024-04-04",
+        "nominal": 1,
+        "value": 25.157,
+        "unit_rate": 25.157
+      },
+      {
+        "date": "2024-04-05",
+        "nominal": 1,
+        "value": 25.1343,
+        "unit_rate": 25.1343
+      },
+      {
+        "date": "2024-04-06",
+        "nominal": 1,
+        "value": 25.1642,
+        "unit_rate": 25.1642
+      },
+      {
+        "date": "2024-04-09",
+        "nominal": 1,
+        "value": 25.2093,
+        "unit_rate": 25.2093
+      },
+      {
+        "date": "2024-04-10",
+        "nominal": 1,
+        "value": 25.2543,
+        "unit_rate": 25.2543
+      },
+      {
+        "date": "2024-04-11",
+        "nominal": 1,
+        "value": 25.3832,
+        "unit_rate": 25.3832
+      },
+      {
+        "date": "2024-04-12",
+        "nominal": 1,
+        "value": 25.5193,
+        "unit_rate": 25.5193
+      },
+      {
+        "date": "2024-04-13",
+        "nominal": 1,
+        "value": 25.4437,
+        "unit_rate": 25.4437
+      },
+      {
+        "date": "2024-04-16",
+        "nominal": 1,
+        "value": 25.4838,
+        "unit_rate": 25.4838
+      },
+      {
+        "date": "2024-04-17",
+        "nominal": 1,
+        "value": 25.6158,
+        "unit_rate": 25.6158
+      },
+      {
+        "date": "2024-04-18",
+        "nominal": 1,
+        "value": 25.6839,
+        "unit_rate": 25.6839
+      },
+      {
+        "date": "2024-04-19",
+        "nominal": 1,
+        "value": 25.6207,
+        "unit_rate": 25.6207
+      },
+      {
+        "date": "2024-04-20",
+        "nominal": 1,
+        "value": 25.4434,
+        "unit_rate": 25.4434
+      },
+      {
+        "date": "2024-04-23",
+        "nominal": 1,
+        "value": 25.3919,
+        "unit_rate": 25.3919
+      },
+      {
+        "date": "2024-04-24",
+        "nominal": 1,
+        "value": 25.4028,
+        "unit_rate": 25.4028
+      },
+      {
+        "date": "2024-04-25",
+        "nominal": 1,
+        "value": 25.1888,
+        "unit_rate": 25.1888
+      },
+      {
+        "date": "2024-04-26",
+        "nominal": 1,
+        "value": 25.0868,
+        "unit_rate": 25.0868
+      },
+      {
+        "date": "2024-04-27",
+        "nominal": 1,
+        "value": 25.0547,
+        "unit_rate": 25.0547
+      },
+      {
+        "date": "2024-04-28",
+        "nominal": 1,
+        "value": 24.9909,
+        "unit_rate": 24.9909
+      },
+      {
+        "date": "2024-05-03",
+        "nominal": 1,
+        "value": 25.0657,
+        "unit_rate": 25.0657
+      },
+      {
+        "date": "2024-05-04",
+        "nominal": 1,
+        "value": 24.9671,
+        "unit_rate": 24.9671
+      },
+      {
+        "date": "2024-05-07",
+        "nominal": 1,
+        "value": 24.8638,
+        "unit_rate": 24.8638
+      },
+      {
+        "date": "2024-05-08",
+        "nominal": 1,
+        "value": 24.8123,
+        "unit_rate": 24.8123
+      },
+      {
+        "date": "2024-05-09",
+        "nominal": 1,
+        "value": 25.0031,
+        "unit_rate": 25.0031
+      },
+      {
+        "date": "2024-05-14",
+        "nominal": 1,
+        "value": 24.9511,
+        "unit_rate": 24.9511
+      },
+      {
+        "date": "2024-05-15",
+        "nominal": 1,
+        "value": 24.8765,
+        "unit_rate": 24.8765
+      },
+      {
+        "date": "2024-05-16",
+        "nominal": 1,
+        "value": 24.8488,
+        "unit_rate": 24.8488
+      },
+      {
+        "date": "2024-05-17",
+        "nominal": 1,
+        "value": 24.758,
+        "unit_rate": 24.758
+      },
+      {
+        "date": "2024-05-18",
+        "nominal": 1,
+        "value": 24.7753,
+        "unit_rate": 24.7753
+      },
+      {
+        "date": "2024-05-21",
+        "nominal": 1,
+        "value": 24.6845,
+        "unit_rate": 24.6845
+      },
+      {
+        "date": "2024-05-22",
+        "nominal": 1,
+        "value": 24.6176,
+        "unit_rate": 24.6176
+      },
+      {
+        "date": "2024-05-23",
+        "nominal": 1,
+        "value": 24.5578,
+        "unit_rate": 24.5578
+      },
+      {
+        "date": "2024-05-24",
+        "nominal": 1,
+        "value": 24.5742,
+        "unit_rate": 24.5742
+      },
+      {
+        "date": "2024-05-25",
+        "nominal": 1,
+        "value": 24.4255,
+        "unit_rate": 24.4255
+      },
+      {
+        "date": "2024-05-28",
+        "nominal": 1,
+        "value": 24.1485,
+        "unit_rate": 24.1485
+      },
+      {
+        "date": "2024-05-29",
+        "nominal": 1,
+        "value": 24.081,
+        "unit_rate": 24.081
+      },
+      {
+        "date": "2024-05-30",
+        "nominal": 1,
+        "value": 24.3047,
+        "unit_rate": 24.3047
+      },
+      {
+        "date": "2024-05-31",
+        "nominal": 1,
+        "value": 24.4484,
+        "unit_rate": 24.4484
+      },
+      {
+        "date": "2024-06-01",
+        "nominal": 1,
+        "value": 24.5586,
+        "unit_rate": 24.5586
+      },
+      {
+        "date": "2024-06-04",
+        "nominal": 1,
+        "value": 24.3364,
+        "unit_rate": 24.3364
+      },
+      {
+        "date": "2024-06-05",
+        "nominal": 1,
+        "value": 24.1681,
+        "unit_rate": 24.1681
+      },
+      {
+        "date": "2024-06-06",
+        "nominal": 1,
+        "value": 24.1644,
+        "unit_rate": 24.1644
+      },
+      {
+        "date": "2024-06-07",
+        "nominal": 1,
+        "value": 24.1689,
+        "unit_rate": 24.1689
+      },
+      {
+        "date": "2024-06-08",
+        "nominal": 1,
+        "value": 24.169,
+        "unit_rate": 24.169
+      },
+      {
+        "date": "2024-06-11",
+        "nominal": 1,
+        "value": 24.2326,
+        "unit_rate": 24.2326
+      },
+      {
+        "date": "2024-06-12",
+        "nominal": 1,
+        "value": 24.24,
+        "unit_rate": 24.24
+      },
+      {
+        "date": "2024-06-14",
+        "nominal": 1,
+        "value": 24.0185,
+        "unit_rate": 24.0185
+      },
+      {
+        "date": "2024-06-15",
+        "nominal": 1,
+        "value": 24.2521,
+        "unit_rate": 24.2521
+      },
+      {
+        "date": "2024-06-18",
+        "nominal": 1,
+        "value": 24.2478,
+        "unit_rate": 24.2478
+      },
+      {
+        "date": "2024-06-19",
+        "nominal": 1,
+        "value": 23.6992,
+        "unit_rate": 23.6992
+      },
+      {
+        "date": "2024-06-20",
+        "nominal": 1,
+        "value": 22.4992,
+        "unit_rate": 22.4992
+      },
+      {
+        "date": "2024-06-21",
+        "nominal": 1,
+        "value": 23.2587,
+        "unit_rate": 23.2587
+      },
+      {
+        "date": "2024-06-22",
+        "nominal": 1,
+        "value": 23.9509,
+        "unit_rate": 23.9509
+      },
+      {
+        "date": "2024-06-25",
+        "nominal": 1,
+        "value": 23.7912,
+        "unit_rate": 23.7912
+      },
+      {
+        "date": "2024-06-26",
+        "nominal": 1,
+        "value": 23.765,
+        "unit_rate": 23.765
+      },
+      {
+        "date": "2024-06-27",
+        "nominal": 1,
+        "value": 23.9092,
+        "unit_rate": 23.9092
+      },
+      {
+        "date": "2024-06-28",
+        "nominal": 1,
+        "value": 23.1352,
+        "unit_rate": 23.1352
+      },
+      {
+        "date": "2024-06-29",
+        "nominal": 1,
+        "value": 23.3487,
+        "unit_rate": 23.3487
+      },
+      {
+        "date": "2024-07-02",
+        "nominal": 1,
+        "value": 23.7705,
+        "unit_rate": 23.7705
+      },
+      {
+        "date": "2024-07-03",
+        "nominal": 1,
+        "value": 23.9597,
+        "unit_rate": 23.9597
+      },
+      {
+        "date": "2024-07-04",
+        "nominal": 1,
+        "value": 23.9484,
+        "unit_rate": 23.9484
+      },
+      {
+        "date": "2024-07-05",
+        "nominal": 1,
+        "value": 23.9947,
+        "unit_rate": 23.9947
+      },
+      {
+        "date": "2024-07-06",
+        "nominal": 1,
+        "value": 23.9986,
+        "unit_rate": 23.9986
+      },
+      {
+        "date": "2024-07-09",
+        "nominal": 1,
+        "value": 24.0078,
+        "unit_rate": 24.0078
+      },
+      {
+        "date": "2024-07-10",
+        "nominal": 1,
+        "value": 23.9627,
+        "unit_rate": 23.9627
+      },
+      {
+        "date": "2024-07-11",
+        "nominal": 1,
+        "value": 23.9224,
+        "unit_rate": 23.9224
+      },
+      {
+        "date": "2024-07-12",
+        "nominal": 1,
+        "value": 23.9586,
+        "unit_rate": 23.9586
+      },
+      {
+        "date": "2024-07-13",
+        "nominal": 1,
+        "value": 23.8918,
+        "unit_rate": 23.8918
+      },
+      {
+        "date": "2024-07-16",
+        "nominal": 1,
+        "value": 23.9095,
+        "unit_rate": 23.9095
+      },
+      {
+        "date": "2024-07-17",
+        "nominal": 1,
+        "value": 24.0388,
+        "unit_rate": 24.0388
+      },
+      {
+        "date": "2024-07-18",
+        "nominal": 1,
+        "value": 23.9856,
+        "unit_rate": 23.9856
+      },
+      {
+        "date": "2024-07-19",
+        "nominal": 1,
+        "value": 23.928,
+        "unit_rate": 23.928
+      },
+      {
+        "date": "2024-07-20",
+        "nominal": 1,
+        "value": 23.9675,
+        "unit_rate": 23.9675
+      },
+      {
+        "date": "2024-07-23",
+        "nominal": 1,
+        "value": 23.9021,
+        "unit_rate": 23.9021
+      },
+      {
+        "date": "2024-07-24",
+        "nominal": 1,
+        "value": 23.771,
+        "unit_rate": 23.771
+      },
+      {
+        "date": "2024-07-25",
+        "nominal": 1,
+        "value": 23.5671,
+        "unit_rate": 23.5671
+      },
+      {
+        "date": "2024-07-26",
+        "nominal": 1,
+        "value": 23.2566,
+        "unit_rate": 23.2566
+      },
+      {
+        "date": "2024-07-27",
+        "nominal": 1,
+        "value": 23.2988,
+        "unit_rate": 23.2988
+      },
+      {
+        "date": "2024-07-30",
+        "nominal": 1,
+        "value": 23.5685,
+        "unit_rate": 23.5685
+      },
+      {
+        "date": "2024-07-31",
+        "nominal": 1,
+        "value": 23.5071,
+        "unit_rate": 23.5071
+      },
+      {
+        "date": "2024-08-01",
+        "nominal": 1,
+        "value": 23.447,
+        "unit_rate": 23.447
+      },
+      {
+        "date": "2024-08-02",
+        "nominal": 1,
+        "value": 23.3583,
+        "unit_rate": 23.3583
+      },
+      {
+        "date": "2024-08-03",
+        "nominal": 1,
+        "value": 23.3363,
+        "unit_rate": 23.3363
+      },
+      {
+        "date": "2024-08-06",
+        "nominal": 1,
+        "value": 23.1306,
+        "unit_rate": 23.1306
+      },
+      {
+        "date": "2024-08-07",
+        "nominal": 1,
+        "value": 23.1898,
+        "unit_rate": 23.1898
+      },
+      {
+        "date": "2024-08-08",
+        "nominal": 1,
+        "value": 23.4048,
+        "unit_rate": 23.4048
+      },
+      {
+        "date": "2024-08-09",
+        "nominal": 1,
+        "value": 23.5703,
+        "unit_rate": 23.5703
+      },
+      {
+        "date": "2024-08-10",
+        "nominal": 1,
+        "value": 23.9597,
+        "unit_rate": 23.9597
+      },
+      {
+        "date": "2024-08-13",
+        "nominal": 1,
+        "value": 24.4922,
+        "unit_rate": 24.4922
+      },
+      {
+        "date": "2024-08-14",
+        "nominal": 1,
+        "value": 25.2306,
+        "unit_rate": 25.2306
+      },
+      {
+        "date": "2024-08-15",
+        "nominal": 1,
+        "value": 24.508,
+        "unit_rate": 24.508
+      },
+      {
+        "date": "2024-08-16",
+        "nominal": 1,
+        "value": 24.1786,
+        "unit_rate": 24.1786
+      },
+      {
+        "date": "2024-08-17",
+        "nominal": 1,
+        "value": 24.2086,
+        "unit_rate": 24.2086
+      },
+      {
+        "date": "2024-08-20",
+        "nominal": 1,
+        "value": 24.382,
+        "unit_rate": 24.382
+      },
+      {
+        "date": "2024-08-21",
+        "nominal": 1,
+        "value": 24.6955,
+        "unit_rate": 24.6955
+      },
+      {
+        "date": "2024-08-22",
+        "nominal": 1,
+        "value": 24.9656,
+        "unit_rate": 24.9656
+      },
+      {
+        "date": "2024-08-23",
+        "nominal": 1,
+        "value": 24.8572,
+        "unit_rate": 24.8572
+      },
+      {
+        "date": "2024-08-24",
+        "nominal": 1,
+        "value": 24.9425,
+        "unit_rate": 24.9425
+      },
+      {
+        "date": "2024-08-27",
+        "nominal": 1,
+        "value": 24.9897,
+        "unit_rate": 24.9897
+      },
+      {
+        "date": "2024-08-28",
+        "nominal": 1,
+        "value": 24.9097,
+        "unit_rate": 24.9097
+      },
+      {
+        "date": "2024-08-29",
+        "nominal": 1,
+        "value": 24.8999,
+        "unit_rate": 24.8999
+      },
+      {
+        "date": "2024-08-30",
+        "nominal": 1,
+        "value": 24.9026,
+        "unit_rate": 24.9026
+      },
+      {
+        "date": "2024-08-31",
+        "nominal": 1,
+        "value": 24.8296,
+        "unit_rate": 24.8296
+      },
+      {
+        "date": "2024-09-03",
+        "nominal": 1,
+        "value": 24.5068,
+        "unit_rate": 24.5068
+      },
+      {
+        "date": "2024-09-04",
+        "nominal": 1,
+        "value": 24.1285,
+        "unit_rate": 24.1285
+      },
+      {
+        "date": "2024-09-05",
+        "nominal": 1,
+        "value": 24.2148,
+        "unit_rate": 24.2148
+      },
+      {
+        "date": "2024-09-06",
+        "nominal": 1,
+        "value": 24.426,
+        "unit_rate": 24.426
+      },
+      {
+        "date": "2024-09-07",
+        "nominal": 1,
+        "value": 24.4581,
+        "unit_rate": 24.4581
+      },
+      {
+        "date": "2024-09-10",
+        "nominal": 1,
+        "value": 24.6114,
+        "unit_rate": 24.6114
+      },
+      {
+        "date": "2024-09-11",
+        "nominal": 1,
+        "value": 24.8094,
+        "unit_rate": 24.8094
+      },
+      {
+        "date": "2024-09-12",
+        "nominal": 1,
+        "value": 24.851,
+        "unit_rate": 24.851
+      },
+      {
+        "date": "2024-09-13",
+        "nominal": 1,
+        "value": 24.8086,
+        "unit_rate": 24.8086
+      },
+      {
+        "date": "2024-09-14",
+        "nominal": 1,
+        "value": 24.7609,
+        "unit_rate": 24.7609
+      },
+      {
+        "date": "2024-09-17",
+        "nominal": 1,
+        "value": 24.8175,
+        "unit_rate": 24.8175
+      },
+      {
+        "date": "2024-09-18",
+        "nominal": 1,
+        "value": 24.8956,
+        "unit_rate": 24.8956
+      },
+      {
+        "date": "2024-09-19",
+        "nominal": 1,
+        "value": 24.9615,
+        "unit_rate": 24.9615
+      },
+      {
+        "date": "2024-09-20",
+        "nominal": 1,
+        "value": 25.2406,
+        "unit_rate": 25.2406
+      },
+      {
+        "date": "2024-09-21",
+        "nominal": 1,
+        "value": 25.2103,
+        "unit_rate": 25.2103
+      },
+      {
+        "date": "2024-09-24",
+        "nominal": 1,
+        "value": 25.3016,
+        "unit_rate": 25.3016
+      },
+      {
+        "date": "2024-09-25",
+        "nominal": 1,
+        "value": 25.2858,
+        "unit_rate": 25.2858
+      },
+      {
+        "date": "2024-09-26",
+        "nominal": 1,
+        "value": 25.1567,
+        "unit_rate": 25.1567
+      },
+      {
+        "date": "2024-09-27",
+        "nominal": 1,
+        "value": 25.162,
+        "unit_rate": 25.162
+      },
+      {
+        "date": "2024-09-28",
+        "nominal": 1,
+        "value": 25.2451,
+        "unit_rate": 25.2451
+      },
+      {
+        "date": "2024-10-01",
+        "nominal": 1,
+        "value": 25.3838,
+        "unit_rate": 25.3838
+      },
+      {
+        "date": "2024-10-02",
+        "nominal": 1,
+        "value": 25.4209,
+        "unit_rate": 25.4209
+      },
+      {
+        "date": "2024-10-03",
+        "nominal": 1,
+        "value": 25.7333,
+        "unit_rate": 25.7333
+      },
+      {
+        "date": "2024-10-04",
+        "nominal": 1,
+        "value": 25.8751,
+        "unit_rate": 25.8751
+      },
+      {
+        "date": "2024-10-05",
+        "nominal": 1,
+        "value": 25.8325,
+        "unit_rate": 25.8325
+      },
+      {
+        "date": "2024-10-08",
+        "nominal": 1,
+        "value": 26.1579,
+        "unit_rate": 26.1579
+      },
+      {
+        "date": "2024-10-09",
+        "nominal": 1,
+        "value": 26.1696,
+        "unit_rate": 26.1696
+      },
+      {
+        "date": "2024-10-10",
+        "nominal": 1,
+        "value": 26.3984,
+        "unit_rate": 26.3984
+      },
+      {
+        "date": "2024-10-11",
+        "nominal": 1,
+        "value": 26.4777,
+        "unit_rate": 26.4777
+      },
+      {
+        "date": "2024-10-12",
+        "nominal": 1,
+        "value": 26.1589,
+        "unit_rate": 26.1589
+      },
+      {
+        "date": "2024-10-15",
+        "nominal": 1,
+        "value": 26.168,
+        "unit_rate": 26.168
+      },
+      {
+        "date": "2024-10-16",
+        "nominal": 1,
+        "value": 26.4158,
+        "unit_rate": 26.4158
+      },
+      {
+        "date": "2024-10-17",
+        "nominal": 1,
+        "value": 26.4825,
+        "unit_rate": 26.4825
+      },
+      {
+        "date": "2024-10-18",
+        "nominal": 1,
+        "value": 26.4531,
+        "unit_rate": 26.4531
+      },
+      {
+        "date": "2024-10-19",
+        "nominal": 1,
+        "value": 26.2538,
+        "unit_rate": 26.2538
+      },
+      {
+        "date": "2024-10-22",
+        "nominal": 1,
+        "value": 26.1654,
+        "unit_rate": 26.1654
+      },
+      {
+        "date": "2024-10-23",
+        "nominal": 1,
+        "value": 26.3014,
+        "unit_rate": 26.3014
+      },
+      {
+        "date": "2024-10-24",
+        "nominal": 1,
+        "value": 26.3139,
+        "unit_rate": 26.3139
+      },
+      {
+        "date": "2024-10-25",
+        "nominal": 1,
+        "value": 26.3418,
+        "unit_rate": 26.3418
+      },
+      {
+        "date": "2024-10-26",
+        "nominal": 1,
+        "value": 26.3215,
+        "unit_rate": 26.3215
+      },
+      {
+        "date": "2024-10-29",
+        "nominal": 1,
+        "value": 26.4752,
+        "unit_rate": 26.4752
+      },
+      {
+        "date": "2024-10-30",
+        "nominal": 1,
+        "value": 26.5013,
+        "unit_rate": 26.5013
+      },
+      {
+        "date": "2024-10-31",
+        "nominal": 1,
+        "value": 26.427,
+        "unit_rate": 26.427
+      },
+      {
+        "date": "2024-11-01",
+        "nominal": 1,
+        "value": 26.4187,
+        "unit_rate": 26.4187
+      },
+      {
+        "date": "2024-11-02",
+        "nominal": 1,
+        "value": 26.5324,
+        "unit_rate": 26.5324
+      },
+      {
+        "date": "2024-11-03",
+        "nominal": 1,
+        "value": 26.5623,
+        "unit_rate": 26.5623
+      },
+      {
+        "date": "2024-11-06",
+        "nominal": 1,
+        "value": 26.7001,
+        "unit_rate": 26.7001
+      },
+      {
+        "date": "2024-11-07",
+        "nominal": 1,
+        "value": 26.7457,
+        "unit_rate": 26.7457
+      },
+      {
+        "date": "2024-11-08",
+        "nominal": 1,
+        "value": 26.7046,
+        "unit_rate": 26.7046
+      },
+      {
+        "date": "2024-11-09",
+        "nominal": 1,
+        "value": 26.6395,
+        "unit_rate": 26.6395
+      },
+      {
+        "date": "2024-11-12",
+        "nominal": 1,
+        "value": 26.6726,
+        "unit_rate": 26.6726
+      },
+      {
+        "date": "2024-11-13",
+        "nominal": 1,
+        "value": 26.6728,
+        "unit_rate": 26.6728
+      },
+      {
+        "date": "2024-11-14",
+        "nominal": 1,
+        "value": 26.7844,
+        "unit_rate": 26.7844
+      },
+      {
+        "date": "2024-11-15",
+        "nominal": 1,
+        "value": 26.962,
+        "unit_rate": 26.962
+      },
+      {
+        "date": "2024-11-16",
+        "nominal": 1,
+        "value": 27.2286,
+        "unit_rate": 27.2286
+      },
+      {
+        "date": "2024-11-19",
+        "nominal": 1,
+        "value": 27.2139,
+        "unit_rate": 27.2139
+      },
+      {
+        "date": "2024-11-20",
+        "nominal": 1,
+        "value": 27.2389,
+        "unit_rate": 27.2389
+      },
+      {
+        "date": "2024-11-21",
+        "nominal": 1,
+        "value": 27.2891,
+        "unit_rate": 27.2891
+      },
+      {
+        "date": "2024-11-22",
+        "nominal": 1,
+        "value": 27.4145,
+        "unit_rate": 27.4145
+      },
+      {
+        "date": "2024-11-23",
+        "nominal": 1,
+        "value": 27.9309,
+        "unit_rate": 27.9309
+      },
+      {
+        "date": "2024-11-26",
+        "nominal": 1,
+        "value": 28.2616,
+        "unit_rate": 28.2616
+      },
+      {
+        "date": "2024-11-27",
+        "nominal": 1,
+        "value": 28.6073,
+        "unit_rate": 28.6073
+      },
+      {
+        "date": "2024-11-28",
+        "nominal": 1,
+        "value": 29.4106,
+        "unit_rate": 29.4106
+      },
+      {
+        "date": "2024-11-29",
+        "nominal": 1,
+        "value": 29.8375,
+        "unit_rate": 29.8375
+      },
+      {
+        "date": "2024-11-30",
+        "nominal": 1,
+        "value": 29.3372,
+        "unit_rate": 29.3372
+      },
+      {
+        "date": "2024-12-03",
+        "nominal": 1,
+        "value": 29.1833,
+        "unit_rate": 29.1833
+      },
+      {
+        "date": "2024-12-04",
+        "nominal": 1,
+        "value": 28.9143,
+        "unit_rate": 28.9143
+      },
+      {
+        "date": "2024-12-05",
+        "nominal": 1,
+        "value": 28.3829,
+        "unit_rate": 28.3829
+      },
+      {
+        "date": "2024-12-06",
+        "nominal": 1,
+        "value": 28.1508,
+        "unit_rate": 28.1508
+      },
+      {
+        "date": "2024-12-07",
+        "nominal": 1,
+        "value": 27.0719,
+        "unit_rate": 27.0719
+      },
+      {
+        "date": "2024-12-10",
+        "nominal": 1,
+        "value": 27.0595,
+        "unit_rate": 27.0595
+      },
+      {
+        "date": "2024-12-11",
+        "nominal": 1,
+        "value": 27.2382,
+        "unit_rate": 27.2382
+      },
+      {
+        "date": "2024-12-12",
+        "nominal": 1,
+        "value": 28.12,
+        "unit_rate": 28.12
+      },
+      {
+        "date": "2024-12-13",
+        "nominal": 1,
+        "value": 28.305,
+        "unit_rate": 28.305
+      },
+      {
+        "date": "2024-12-14",
+        "nominal": 1,
+        "value": 28.1635,
+        "unit_rate": 28.1635
+      },
+      {
+        "date": "2024-12-17",
+        "nominal": 1,
+        "value": 28.0225,
+        "unit_rate": 28.0225
+      },
+      {
+        "date": "2024-12-18",
+        "nominal": 1,
+        "value": 28.0457,
+        "unit_rate": 28.0457
+      },
+      {
+        "date": "2024-12-19",
+        "nominal": 1,
+        "value": 27.9854,
+        "unit_rate": 27.9854
+      },
+      {
+        "date": "2024-12-20",
+        "nominal": 1,
+        "value": 28.1608,
+        "unit_rate": 28.1608
+      },
+      {
+        "date": "2024-12-21",
+        "nominal": 1,
+        "value": 27.8676,
+        "unit_rate": 27.8676
+      },
+      {
+        "date": "2024-12-24",
+        "nominal": 1,
+        "value": 27.669,
+        "unit_rate": 27.669
+      },
+      {
+        "date": "2024-12-25",
+        "nominal": 1,
+        "value": 27.1948,
+        "unit_rate": 27.1948
+      },
+      {
+        "date": "2024-12-26",
+        "nominal": 1,
+        "value": 27.1239,
+        "unit_rate": 27.1239
+      },
+      {
+        "date": "2024-12-27",
+        "nominal": 1,
+        "value": 27.0196,
+        "unit_rate": 27.0196
+      },
+      {
+        "date": "2024-12-28",
+        "nominal": 1,
+        "value": 27.3732,
+        "unit_rate": 27.3732
+      },
+      {
+        "date": "2024-12-29",
+        "nominal": 1,
+        "value": 27.6868,
+        "unit_rate": 27.6868
+      },
+      {
+        "date": "2025-01-10",
+        "nominal": 1,
+        "value": 27.8533,
+        "unit_rate": 27.8533
+      },
+      {
+        "date": "2025-01-11",
+        "nominal": 1,
+        "value": 27.7507,
+        "unit_rate": 27.7507
+      },
+      {
+        "date": "2025-01-14",
+        "nominal": 1,
+        "value": 27.9668,
+        "unit_rate": 27.9668
+      },
+      {
+        "date": "2025-01-15",
+        "nominal": 1,
+        "value": 28.1656,
+        "unit_rate": 28.1656
+      },
+      {
+        "date": "2025-01-16",
+        "nominal": 1,
+        "value": 27.994,
+        "unit_rate": 27.994
+      },
+      {
+        "date": "2025-01-17",
+        "nominal": 1,
+        "value": 27.8764,
+        "unit_rate": 27.8764
+      },
+      {
+        "date": "2025-01-18",
+        "nominal": 1,
+        "value": 27.8866,
+        "unit_rate": 27.8866
+      },
+      {
+        "date": "2025-01-21",
+        "nominal": 1,
+        "value": 27.7625,
+        "unit_rate": 27.7625
+      },
+      {
+        "date": "2025-01-22",
+        "nominal": 1,
+        "value": 27.2099,
+        "unit_rate": 27.2099
+      },
+      {
+        "date": "2025-01-23",
+        "nominal": 1,
+        "value": 26.7612,
+        "unit_rate": 26.7612
+      },
+      {
+        "date": "2025-01-24",
+        "nominal": 1,
+        "value": 26.9837,
+        "unit_rate": 26.9837
+      },
+      {
+        "date": "2025-01-25",
+        "nominal": 1,
+        "value": 26.7566,
+        "unit_rate": 26.7566
+      },
+      {
+        "date": "2025-01-28",
+        "nominal": 1,
+        "value": 26.4485,
+        "unit_rate": 26.4485
+      },
+      {
+        "date": "2025-01-29",
+        "nominal": 1,
+        "value": 26.6755,
+        "unit_rate": 26.6755
+      },
+      {
+        "date": "2025-01-30",
+        "nominal": 1,
+        "value": 26.6883,
+        "unit_rate": 26.6883
+      },
+      {
+        "date": "2025-01-31",
+        "nominal": 1,
+        "value": 26.6865,
+        "unit_rate": 26.6865
+      },
+      {
+        "date": "2025-02-01",
+        "nominal": 1,
+        "value": 26.6333,
+        "unit_rate": 26.6333
+      },
+      {
+        "date": "2025-02-04",
+        "nominal": 1,
+        "value": 27.214,
+        "unit_rate": 27.214
+      },
+      {
+        "date": "2025-02-05",
+        "nominal": 1,
+        "value": 26.8301,
+        "unit_rate": 26.8301
+      },
+      {
+        "date": "2025-02-06",
+        "nominal": 1,
+        "value": 26.7,
+        "unit_rate": 26.7
+      },
+      {
+        "date": "2025-02-07",
+        "nominal": 1,
+        "value": 26.3881,
+        "unit_rate": 26.3881
+      },
+      {
+        "date": "2025-02-08",
+        "nominal": 1,
+        "value": 26.4877,
+        "unit_rate": 26.4877
+      },
+      {
+        "date": "2025-02-11",
+        "nominal": 1,
+        "value": 26.3532,
+        "unit_rate": 26.3532
+      },
+      {
+        "date": "2025-02-12",
+        "nominal": 1,
+        "value": 26.0864,
+        "unit_rate": 26.0864
+      },
+      {
+        "date": "2025-02-13",
+        "nominal": 1,
+        "value": 25.6088,
+        "unit_rate": 25.6088
+      },
+      {
+        "date": "2025-02-14",
+        "nominal": 1,
+        "value": 24.7873,
+        "unit_rate": 24.7873
+      },
+      {
+        "date": "2025-02-15",
+        "nominal": 1,
+        "value": 24.5909,
+        "unit_rate": 24.5909
+      },
+      {
+        "date": "2025-02-18",
+        "nominal": 1,
+        "value": 24.8971,
+        "unit_rate": 24.8971
+      },
+      {
+        "date": "2025-02-19",
+        "nominal": 1,
+        "value": 24.8713,
+        "unit_rate": 24.8713
+      },
+      {
+        "date": "2025-02-20",
+        "nominal": 1,
+        "value": 24.6227,
+        "unit_rate": 24.6227
+      },
+      {
+        "date": "2025-02-21",
+        "nominal": 1,
+        "value": 24.1008,
+        "unit_rate": 24.1008
+      },
+      {
+        "date": "2025-02-22",
+        "nominal": 1,
+        "value": 24.0075,
+        "unit_rate": 24.0075
+      },
+      {
+        "date": "2025-02-25",
+        "nominal": 1,
+        "value": 24.0181,
+        "unit_rate": 24.0181
+      },
+      {
+        "date": "2025-02-26",
+        "nominal": 1,
+        "value": 23.5893,
+        "unit_rate": 23.5893
+      },
+      {
+        "date": "2025-02-27",
+        "nominal": 1,
+        "value": 23.3977,
+        "unit_rate": 23.3977
+      },
+      {
+        "date": "2025-02-28",
+        "nominal": 1,
+        "value": 23.8793,
+        "unit_rate": 23.8793
+      },
+      {
+        "date": "2025-03-01",
+        "nominal": 1,
+        "value": 24.0318,
+        "unit_rate": 24.0318
+      },
+      {
+        "date": "2025-03-04",
+        "nominal": 1,
+        "value": 24.3022,
+        "unit_rate": 24.3022
+      },
+      {
+        "date": "2025-03-05",
+        "nominal": 1,
+        "value": 24.3008,
+        "unit_rate": 24.3008
+      },
+      {
+        "date": "2025-03-06",
+        "nominal": 1,
+        "value": 24.4487,
+        "unit_rate": 24.4487
+      },
+      {
+        "date": "2025-03-07",
+        "nominal": 1,
+        "value": 24.39,
+        "unit_rate": 24.39
+      },
+      {
+        "date": "2025-03-08",
+        "nominal": 1,
+        "value": 24.2713,
+        "unit_rate": 24.2713
+      },
+      {
+        "date": "2025-03-11",
+        "nominal": 1,
+        "value": 24.0673,
+        "unit_rate": 24.0673
+      },
+      {
+        "date": "2025-03-12",
+        "nominal": 1,
+        "value": 23.5717,
+        "unit_rate": 23.5717
+      },
+      {
+        "date": "2025-03-13",
+        "nominal": 1,
+        "value": 23.5862,
+        "unit_rate": 23.5862
+      },
+      {
+        "date": "2025-03-14",
+        "nominal": 1,
+        "value": 23.5858,
+        "unit_rate": 23.5858
+      },
+      {
+        "date": "2025-03-15",
+        "nominal": 1,
+        "value": 23.3,
+        "unit_rate": 23.3
+      },
+      {
+        "date": "2025-03-18",
+        "nominal": 1,
+        "value": 22.956,
+        "unit_rate": 22.956
+      },
+      {
+        "date": "2025-03-19",
+        "nominal": 1,
+        "value": 22.1925,
+        "unit_rate": 22.1925
+      },
+      {
+        "date": "2025-03-20",
+        "nominal": 1,
+        "value": 22.5592,
+        "unit_rate": 22.5592
+      },
+      {
+        "date": "2025-03-21",
+        "nominal": 1,
+        "value": 22.9804,
+        "unit_rate": 22.9804
+      },
+      {
+        "date": "2025-03-22",
+        "nominal": 1,
+        "value": 23.047,
+        "unit_rate": 23.047
+      },
+      {
+        "date": "2025-03-25",
+        "nominal": 1,
+        "value": 22.8383,
+        "unit_rate": 22.8383
+      },
+      {
+        "date": "2025-03-26",
+        "nominal": 1,
+        "value": 22.9253,
+        "unit_rate": 22.9253
+      },
+      {
+        "date": "2025-03-27",
+        "nominal": 1,
+        "value": 22.9289,
+        "unit_rate": 22.9289
+      },
+      {
+        "date": "2025-03-28",
+        "nominal": 1,
+        "value": 22.8277,
+        "unit_rate": 22.8277
+      },
+      {
+        "date": "2025-03-29",
+        "nominal": 1,
+        "value": 22.7859,
+        "unit_rate": 22.7859
+      },
+      {
+        "date": "2025-04-01",
+        "nominal": 1,
+        "value": 23.2801,
+        "unit_rate": 23.2801
+      },
+      {
+        "date": "2025-04-02",
+        "nominal": 1,
+        "value": 23.1098,
+        "unit_rate": 23.1098
+      },
+      {
+        "date": "2025-04-03",
+        "nominal": 1,
+        "value": 23.0231,
+        "unit_rate": 23.0231
+      },
+      {
+        "date": "2025-04-04",
+        "nominal": 1,
+        "value": 22.977,
+        "unit_rate": 22.977
+      },
+      {
+        "date": "2025-04-05",
+        "nominal": 1,
+        "value": 22.9482,
+        "unit_rate": 22.9482
+      },
+      {
+        "date": "2025-04-08",
+        "nominal": 1,
+        "value": 23.4688,
+        "unit_rate": 23.4688
+      },
+      {
+        "date": "2025-04-09",
+        "nominal": 1,
+        "value": 23.2714,
+        "unit_rate": 23.2714
+      },
+      {
+        "date": "2025-04-10",
+        "nominal": 1,
+        "value": 23.4424,
+        "unit_rate": 23.4424
+      },
+      {
+        "date": "2025-04-11",
+        "nominal": 1,
+        "value": 23.1493,
+        "unit_rate": 23.1493
+      },
+      {
+        "date": "2025-04-12",
+        "nominal": 1,
+        "value": 22.8738,
+        "unit_rate": 22.8738
+      },
+      {
+        "date": "2025-04-15",
+        "nominal": 1,
+        "value": 22.537,
+        "unit_rate": 22.537
+      },
+      {
+        "date": "2025-04-16",
+        "nominal": 1,
+        "value": 22.4099,
+        "unit_rate": 22.4099
+      },
+      {
+        "date": "2025-04-17",
+        "nominal": 1,
+        "value": 22.4886,
+        "unit_rate": 22.4886
+      },
+      {
+        "date": "2025-04-18",
+        "nominal": 1,
+        "value": 22.3336,
+        "unit_rate": 22.3336
+      },
+      {
+        "date": "2025-04-19",
+        "nominal": 1,
+        "value": 22.0932,
+        "unit_rate": 22.0932
+      },
+      {
+        "date": "2025-04-22",
+        "nominal": 1,
+        "value": 21.9904,
+        "unit_rate": 21.9904
+      },
+      {
+        "date": "2025-04-23",
+        "nominal": 1,
+        "value": 22.1816,
+        "unit_rate": 22.1816
+      },
+      {
+        "date": "2025-04-24",
+        "nominal": 1,
+        "value": 22.4271,
+        "unit_rate": 22.4271
+      },
+      {
+        "date": "2025-04-25",
+        "nominal": 1,
+        "value": 22.5612,
+        "unit_rate": 22.5612
+      },
+      {
+        "date": "2025-04-26",
+        "nominal": 1,
+        "value": 22.5064,
+        "unit_rate": 22.5064
+      },
+      {
+        "date": "2025-04-29",
+        "nominal": 1,
+        "value": 22.477,
+        "unit_rate": 22.477
+      },
+      {
+        "date": "2025-04-30",
+        "nominal": 1,
+        "value": 22.2087,
+        "unit_rate": 22.2087
+      },
+      {
+        "date": "2025-05-01",
+        "nominal": 1,
+        "value": 22.1901,
+        "unit_rate": 22.1901
+      },
+      {
+        "date": "2025-05-06",
+        "nominal": 1,
+        "value": 22.3046,
+        "unit_rate": 22.3046
+      },
+      {
+        "date": "2025-05-07",
+        "nominal": 1,
+        "value": 22.0461,
+        "unit_rate": 22.0461
+      },
+      {
+        "date": "2025-05-08",
+        "nominal": 1,
+        "value": 22.018,
+        "unit_rate": 22.018
+      },
+      {
+        "date": "2025-05-13",
+        "nominal": 1,
+        "value": 22.0254,
+        "unit_rate": 22.0254
+      },
+      {
+        "date": "2025-05-14",
+        "nominal": 1,
+        "value": 21.9333,
+        "unit_rate": 21.9333
+      },
+      {
+        "date": "2025-05-15",
+        "nominal": 1,
+        "value": 21.8444,
+        "unit_rate": 21.8444
+      },
+      {
+        "date": "2025-05-16",
+        "nominal": 1,
+        "value": 21.8689,
+        "unit_rate": 21.8689
+      },
+      {
+        "date": "2025-05-17",
+        "nominal": 1,
+        "value": 21.9929,
+        "unit_rate": 21.9929
+      },
+      {
+        "date": "2025-05-20",
+        "nominal": 1,
+        "value": 21.8962,
+        "unit_rate": 21.8962
+      },
+      {
+        "date": "2025-05-21",
+        "nominal": 1,
+        "value": 21.8673,
+        "unit_rate": 21.8673
+      },
+      {
+        "date": "2025-05-22",
+        "nominal": 1,
+        "value": 21.7163,
+        "unit_rate": 21.7163
+      },
+      {
+        "date": "2025-05-23",
+        "nominal": 1,
+        "value": 21.7116,
+        "unit_rate": 21.7116
+      },
+      {
+        "date": "2025-05-24",
+        "nominal": 1,
+        "value": 21.7048,
+        "unit_rate": 21.7048
+      },
+      {
+        "date": "2025-05-27",
+        "nominal": 1,
+        "value": 21.6906,
+        "unit_rate": 21.6906
+      },
+      {
+        "date": "2025-05-28",
+        "nominal": 1,
+        "value": 21.6794,
+        "unit_rate": 21.6794
+      },
+      {
+        "date": "2025-05-29",
+        "nominal": 1,
+        "value": 21.6756,
+        "unit_rate": 21.6756
+      },
+      {
+        "date": "2025-05-30",
+        "nominal": 1,
+        "value": 21.3743,
+        "unit_rate": 21.3743
+      },
+      {
+        "date": "2025-05-31",
+        "nominal": 1,
+        "value": 21.407,
+        "unit_rate": 21.407
+      },
+      {
+        "date": "2025-06-03",
+        "nominal": 1,
+        "value": 21.5462,
+        "unit_rate": 21.5462
+      },
+      {
+        "date": "2025-06-04",
+        "nominal": 1,
+        "value": 21.4717,
+        "unit_rate": 21.4717
+      },
+      {
+        "date": "2025-06-05",
+        "nominal": 1,
+        "value": 21.3758,
+        "unit_rate": 21.3758
+      },
+      {
+        "date": "2025-06-06",
+        "nominal": 1,
+        "value": 21.5459,
+        "unit_rate": 21.5459
+      },
+      {
+        "date": "2025-06-07",
+        "nominal": 1,
+        "value": 21.5576,
+        "unit_rate": 21.5576
+      },
+      {
+        "date": "2025-06-10",
+        "nominal": 1,
+        "value": 21.5532,
+        "unit_rate": 21.5532
+      },
+      {
+        "date": "2025-06-11",
+        "nominal": 1,
+        "value": 21.4024,
+        "unit_rate": 21.4024
+      },
+      {
+        "date": "2025-06-12",
+        "nominal": 1,
+        "value": 21.512,
+        "unit_rate": 21.512
+      },
+      {
+        "date": "2025-06-17",
+        "nominal": 1,
+        "value": 21.3769,
+        "unit_rate": 21.3769
+      },
+      {
+        "date": "2025-06-18",
+        "nominal": 1,
+        "value": 21.4332,
+        "unit_rate": 21.4332
+      },
+      {
+        "date": "2025-06-19",
+        "nominal": 1,
+        "value": 21.4343,
+        "unit_rate": 21.4343
+      },
+      {
+        "date": "2025-06-20",
+        "nominal": 1,
+        "value": 21.3707,
+        "unit_rate": 21.3707
+      },
+      {
+        "date": "2025-06-21",
+        "nominal": 1,
+        "value": 21.3755,
+        "unit_rate": 21.3755
+      },
+      {
+        "date": "2025-06-24",
+        "nominal": 1,
+        "value": 21.3185,
+        "unit_rate": 21.3185
+      },
+      {
+        "date": "2025-06-25",
+        "nominal": 1,
+        "value": 21.3449,
+        "unit_rate": 21.3449
+      },
+      {
+        "date": "2025-06-26",
+        "nominal": 1,
+        "value": 21.2923,
+        "unit_rate": 21.2923
+      },
+      {
+        "date": "2025-06-27",
+        "nominal": 1,
+        "value": 21.2966,
+        "unit_rate": 21.2966
+      },
+      {
+        "date": "2025-06-28",
+        "nominal": 1,
+        "value": 21.3665,
+        "unit_rate": 21.3665
+      },
+      {
+        "date": "2025-07-01",
+        "nominal": 1,
+        "value": 21.3828,
+        "unit_rate": 21.3828
+      },
+      {
+        "date": "2025-07-02",
+        "nominal": 1,
+        "value": 21.3528,
+        "unit_rate": 21.3528
+      },
+      {
+        "date": "2025-07-03",
+        "nominal": 1,
+        "value": 21.417,
+        "unit_rate": 21.417
+      },
+      {
+        "date": "2025-07-04",
+        "nominal": 1,
+        "value": 21.4522,
+        "unit_rate": 21.4522
+      },
+      {
+        "date": "2025-07-05",
+        "nominal": 1,
+        "value": 21.4664,
+        "unit_rate": 21.4664
+      },
+      {
+        "date": "2025-07-08",
+        "nominal": 1,
+        "value": 21.4346,
+        "unit_rate": 21.4346
+      },
+      {
+        "date": "2025-07-09",
+        "nominal": 1,
+        "value": 21.2847,
+        "unit_rate": 21.2847
+      },
+      {
+        "date": "2025-07-10",
+        "nominal": 1,
+        "value": 21.286,
+        "unit_rate": 21.286
+      },
+      {
+        "date": "2025-07-11",
+        "nominal": 1,
+        "value": 21.2125,
+        "unit_rate": 21.2125
+      },
+      {
+        "date": "2025-07-12",
+        "nominal": 1,
+        "value": 21.2078,
+        "unit_rate": 21.2078
+      },
+      {
+        "date": "2025-07-15",
+        "nominal": 1,
+        "value": 21.3403,
+        "unit_rate": 21.3403
+      },
+      {
+        "date": "2025-07-16",
+        "nominal": 1,
+        "value": 21.2276,
+        "unit_rate": 21.2276
+      },
+      {
+        "date": "2025-07-17",
+        "nominal": 1,
+        "value": 21.2276,
+        "unit_rate": 21.2276
+      },
+      {
+        "date": "2025-07-18",
+        "nominal": 1,
+        "value": 21.2895,
+        "unit_rate": 21.2895
+      },
+      {
+        "date": "2025-07-19",
+        "nominal": 1,
+        "value": 21.3241,
+        "unit_rate": 21.3241
+      },
+      {
+        "date": "2025-07-22",
+        "nominal": 1,
+        "value": 21.3281,
+        "unit_rate": 21.3281
+      },
+      {
+        "date": "2025-07-23",
+        "nominal": 1,
+        "value": 21.263,
+        "unit_rate": 21.263
+      },
+      {
+        "date": "2025-07-24",
+        "nominal": 1,
+        "value": 21.3608,
+        "unit_rate": 21.3608
+      },
+      {
+        "date": "2025-07-25",
+        "nominal": 1,
+        "value": 21.4737,
+        "unit_rate": 21.4737
+      },
+      {
+        "date": "2025-07-26",
+        "nominal": 1,
+        "value": 21.6617,
+        "unit_rate": 21.6617
+      },
+      {
+        "date": "2025-07-29",
+        "nominal": 1,
+        "value": 21.6687,
+        "unit_rate": 21.6687
+      },
+      {
+        "date": "2025-07-30",
+        "nominal": 1,
+        "value": 22.3879,
+        "unit_rate": 22.3879
+      },
+      {
+        "date": "2025-07-31",
+        "nominal": 1,
+        "value": 22.2831,
+        "unit_rate": 22.2831
+      },
+      {
+        "date": "2025-08-01",
+        "nominal": 1,
+        "value": 21.8697,
+        "unit_rate": 21.8697
+      },
+      {
+        "date": "2025-08-02",
+        "nominal": 1,
+        "value": 21.8731,
+        "unit_rate": 21.8731
+      },
+      {
+        "date": "2025-08-05",
+        "nominal": 1,
+        "value": 21.6946,
+        "unit_rate": 21.6946
+      },
+      {
+        "date": "2025-08-06",
+        "nominal": 1,
+        "value": 21.7969,
+        "unit_rate": 21.7969
+      },
+      {
+        "date": "2025-08-07",
+        "nominal": 1,
+        "value": 21.8356,
+        "unit_rate": 21.8356
+      },
+      {
+        "date": "2025-08-08",
+        "nominal": 1,
+        "value": 21.616,
+        "unit_rate": 21.616
+      },
+      {
+        "date": "2025-08-09",
+        "nominal": 1,
+        "value": 21.7235,
+        "unit_rate": 21.7235
+      },
+      {
+        "date": "2025-08-12",
+        "nominal": 1,
+        "value": 21.693,
+        "unit_rate": 21.693
+      },
+      {
+        "date": "2025-08-13",
+        "nominal": 1,
+        "value": 21.7485,
+        "unit_rate": 21.7485
+      },
+      {
+        "date": "2025-08-14",
+        "nominal": 1,
+        "value": 21.6755,
+        "unit_rate": 21.6755
+      },
+      {
+        "date": "2025-08-15",
+        "nominal": 1,
+        "value": 21.7196,
+        "unit_rate": 21.7196
+      },
+      {
+        "date": "2025-08-16",
+        "nominal": 1,
+        "value": 21.7896,
+        "unit_rate": 21.7896
+      },
+      {
+        "date": "2025-08-19",
+        "nominal": 1,
+        "value": 21.8994,
+        "unit_rate": 21.8994
+      },
+      {
+        "date": "2025-08-20",
+        "nominal": 1,
+        "value": 21.8779,
+        "unit_rate": 21.8779
+      },
+      {
+        "date": "2025-08-21",
+        "nominal": 1,
+        "value": 21.812,
+        "unit_rate": 21.812
+      },
+      {
+        "date": "2025-08-22",
+        "nominal": 1,
+        "value": 21.8529,
+        "unit_rate": 21.8529
+      },
+      {
+        "date": "2025-08-23",
+        "nominal": 1,
+        "value": 21.9877,
+        "unit_rate": 21.9877
+      },
+      {
+        "date": "2025-08-26",
+        "nominal": 1,
+        "value": 21.9698,
+        "unit_rate": 21.9698
+      },
+      {
+        "date": "2025-08-27",
+        "nominal": 1,
+        "value": 21.927,
+        "unit_rate": 21.927
+      },
+      {
+        "date": "2025-08-28",
+        "nominal": 1,
+        "value": 21.9039,
+        "unit_rate": 21.9039
+      },
+      {
+        "date": "2025-08-29",
+        "nominal": 1,
+        "value": 21.863,
+        "unit_rate": 21.863
+      },
+      {
+        "date": "2025-08-30",
+        "nominal": 1,
+        "value": 21.8738,
+        "unit_rate": 21.8738
+      },
+      {
+        "date": "2025-09-02",
+        "nominal": 1,
+        "value": 21.8996,
+        "unit_rate": 21.8996
+      },
+      {
+        "date": "2025-09-03",
+        "nominal": 1,
+        "value": 21.9455,
+        "unit_rate": 21.9455
+      },
+      {
+        "date": "2025-09-04",
+        "nominal": 1,
+        "value": 22.0146,
+        "unit_rate": 22.0146
+      },
+      {
+        "date": "2025-09-05",
+        "nominal": 1,
+        "value": 22.1369,
+        "unit_rate": 22.1369
+      },
+      {
+        "date": "2025-09-06",
+        "nominal": 1,
+        "value": 22.2071,
+        "unit_rate": 22.2071
+      },
+      {
+        "date": "2025-09-09",
+        "nominal": 1,
+        "value": 22.4206,
+        "unit_rate": 22.4206
+      },
+      {
+        "date": "2025-09-10",
+        "nominal": 1,
+        "value": 22.6664,
+        "unit_rate": 22.6664
+      },
+      {
+        "date": "2025-09-11",
+        "nominal": 1,
+        "value": 23.1235,
+        "unit_rate": 23.1235
+      },
+      {
+        "date": "2025-09-12",
+        "nominal": 1,
+        "value": 23.326,
+        "unit_rate": 23.326
+      },
+      {
+        "date": "2025-09-13",
+        "nominal": 1,
+        "value": 22.9761,
+        "unit_rate": 22.9761
+      },
+      {
+        "date": "2025-09-16",
+        "nominal": 1,
+        "value": 22.62,
+        "unit_rate": 22.62
+      },
+      {
+        "date": "2025-09-17",
+        "nominal": 1,
+        "value": 22.5557,
+        "unit_rate": 22.5557
+      },
+      {
+        "date": "2025-09-18",
+        "nominal": 1,
+        "value": 22.6001,
+        "unit_rate": 22.6001
+      },
+      {
+        "date": "2025-09-19",
+        "nominal": 1,
+        "value": 22.6474,
+        "unit_rate": 22.6474
+      },
+      {
+        "date": "2025-09-20",
+        "nominal": 1,
+        "value": 22.7612,
+        "unit_rate": 22.7612
+      },
+      {
+        "date": "2025-09-23",
+        "nominal": 1,
+        "value": 22.8778,
+        "unit_rate": 22.8778
+      },
+      {
+        "date": "2025-09-24",
+        "nominal": 1,
+        "value": 22.6959,
+        "unit_rate": 22.6959
+      },
+      {
+        "date": "2025-09-25",
+        "nominal": 1,
+        "value": 22.8704,
+        "unit_rate": 22.8704
+      },
+      {
+        "date": "2025-09-26",
+        "nominal": 1,
+        "value": 22.7657,
+        "unit_rate": 22.7657
+      },
+      {
+        "date": "2025-09-27",
+        "nominal": 1,
+        "value": 22.767,
+        "unit_rate": 22.767
+      },
+      {
+        "date": "2025-09-30",
+        "nominal": 1,
+        "value": 22.5644,
+        "unit_rate": 22.5644
+      },
+      {
+        "date": "2025-10-01",
+        "nominal": 1,
+        "value": 22.4938,
+        "unit_rate": 22.4938
+      },
+      {
+        "date": "2025-10-02",
+        "nominal": 1,
+        "value": 22.1911,
+        "unit_rate": 22.1911
+      },
+      {
+        "date": "2025-10-03",
+        "nominal": 1,
+        "value": 22.0581,
+        "unit_rate": 22.0581
+      },
+      {
+        "date": "2025-10-04",
+        "nominal": 1,
+        "value": 22.3,
+        "unit_rate": 22.3
+      },
+      {
+        "date": "2025-10-07",
+        "nominal": 1,
+        "value": 22.6004,
+        "unit_rate": 22.6004
+      },
+      {
+        "date": "2025-10-08",
+        "nominal": 1,
+        "value": 22.3104,
+        "unit_rate": 22.3104
+      },
+      {
+        "date": "2025-10-09",
+        "nominal": 1,
+        "value": 22.205,
+        "unit_rate": 22.205
+      },
+      {
+        "date": "2025-10-10",
+        "nominal": 1,
+        "value": 22.1675,
+        "unit_rate": 22.1675
+      },
+      {
+        "date": "2025-10-11",
+        "nominal": 1,
+        "value": 22.1075,
+        "unit_rate": 22.1075
+      },
+      {
+        "date": "2025-10-14",
+        "nominal": 1,
+        "value": 22.0163,
+        "unit_rate": 22.0163
+      },
+      {
+        "date": "2025-10-15",
+        "nominal": 1,
+        "value": 21.7723,
+        "unit_rate": 21.7723
+      },
+      {
+        "date": "2025-10-16",
+        "nominal": 1,
+        "value": 21.4674,
+        "unit_rate": 21.4674
+      },
+      {
+        "date": "2025-10-17",
+        "nominal": 1,
+        "value": 21.5341,
+        "unit_rate": 21.5341
+      },
+      {
+        "date": "2025-10-18",
+        "nominal": 1,
+        "value": 22.0513,
+        "unit_rate": 22.0513
+      },
+      {
+        "date": "2025-10-21",
+        "nominal": 1,
+        "value": 22.1534,
+        "unit_rate": 22.1534
+      },
+      {
+        "date": "2025-10-22",
+        "nominal": 1,
+        "value": 22.1504,
+        "unit_rate": 22.1504
+      },
+      {
+        "date": "2025-10-23",
+        "nominal": 1,
+        "value": 22.2341,
+        "unit_rate": 22.2341
+      },
+      {
+        "date": "2025-10-24",
+        "nominal": 1,
+        "value": 22.1291,
+        "unit_rate": 22.1291
+      },
+      {
+        "date": "2025-10-25",
+        "nominal": 1,
+        "value": 22.048,
+        "unit_rate": 22.048
+      },
+      {
+        "date": "2025-10-28",
+        "nominal": 1,
+        "value": 21.5071,
+        "unit_rate": 21.5071
+      },
+      {
+        "date": "2025-10-29",
+        "nominal": 1,
+        "value": 21.7338,
+        "unit_rate": 21.7338
+      },
+      {
+        "date": "2025-10-30",
+        "nominal": 1,
+        "value": 21.6396,
+        "unit_rate": 21.6396
+      },
+      {
+        "date": "2025-10-31",
+        "nominal": 1,
+        "value": 21.9207,
+        "unit_rate": 21.9207
+      },
+      {
+        "date": "2025-11-01",
+        "nominal": 1,
+        "value": 22.0492,
+        "unit_rate": 22.0492
+      },
+      {
+        "date": "2025-11-02",
+        "nominal": 1,
+        "value": 22.0248,
+        "unit_rate": 22.0248
+      },
+      {
+        "date": "2025-11-06",
+        "nominal": 1,
+        "value": 22.1071,
+        "unit_rate": 22.1071
+      },
+      {
+        "date": "2025-11-07",
+        "nominal": 1,
+        "value": 22.1583,
+        "unit_rate": 22.1583
+      },
+      {
+        "date": "2025-11-08",
+        "nominal": 1,
+        "value": 22.1173,
+        "unit_rate": 22.1173
+      },
+      {
+        "date": "2025-11-11",
+        "nominal": 1,
+        "value": 22.0594,
+        "unit_rate": 22.0594
+      },
+      {
+        "date": "2025-11-12",
+        "nominal": 1,
+        "value": 22.1528,
+        "unit_rate": 22.1528
+      },
+      {
+        "date": "2025-11-13",
+        "nominal": 1,
+        "value": 22.1335,
+        "unit_rate": 22.1335
+      },
+      {
+        "date": "2025-11-14",
+        "nominal": 1,
+        "value": 21.9472,
+        "unit_rate": 21.9472
+      },
+      {
+        "date": "2025-11-15",
+        "nominal": 1,
+        "value": 22.0906,
+        "unit_rate": 22.0906
+      },
+      {
+        "date": "2025-11-18",
+        "nominal": 1,
+        "value": 22.0913,
+        "unit_rate": 22.0913
+      },
+      {
+        "date": "2025-11-19",
+        "nominal": 1,
+        "value": 22.0707,
+        "unit_rate": 22.0707
+      },
+      {
+        "date": "2025-11-20",
+        "nominal": 1,
+        "value": 22.0408,
+        "unit_rate": 22.0408
+      },
+      {
+        "date": "2025-11-21",
+        "nominal": 1,
+        "value": 21.9829,
+        "unit_rate": 21.9829
+      },
+      {
+        "date": "2025-11-22",
+        "nominal": 1,
+        "value": 21.5179,
+        "unit_rate": 21.5179
+      },
+      {
+        "date": "2025-11-25",
+        "nominal": 1,
+        "value": 21.4895,
+        "unit_rate": 21.4895
+      },
+      {
+        "date": "2025-11-26",
+        "nominal": 1,
+        "value": 21.5007,
+        "unit_rate": 21.5007
+      },
+      {
+        "date": "2025-11-27",
+        "nominal": 1,
+        "value": 21.4007,
+        "unit_rate": 21.4007
+      },
+      {
+        "date": "2025-11-28",
+        "nominal": 1,
+        "value": 21.3071,
+        "unit_rate": 21.3071
+      },
+      {
+        "date": "2025-11-29",
+        "nominal": 1,
+        "value": 21.3011,
+        "unit_rate": 21.3011
+      },
+      {
+        "date": "2025-12-02",
+        "nominal": 1,
+        "value": 21.158,
+        "unit_rate": 21.158
+      },
+      {
+        "date": "2025-12-03",
+        "nominal": 1,
+        "value": 21.0927,
+        "unit_rate": 21.0927
+      },
+      {
+        "date": "2025-12-04",
+        "nominal": 1,
+        "value": 21.2268,
+        "unit_rate": 21.2268
+      },
+      {
+        "date": "2025-12-05",
+        "nominal": 1,
+        "value": 20.9587,
+        "unit_rate": 20.9587
+      },
+      {
+        "date": "2025-12-06",
+        "nominal": 1,
+        "value": 20.7199,
+        "unit_rate": 20.7199
+      },
+      {
+        "date": "2025-12-09",
+        "nominal": 1,
+        "value": 21.0411,
+        "unit_rate": 21.0411
+      },
+      {
+        "date": "2025-12-10",
+        "nominal": 1,
+        "value": 20.9145,
+        "unit_rate": 20.9145
+      },
+      {
+        "date": "2025-12-11",
+        "nominal": 1,
+        "value": 21.2117,
+        "unit_rate": 21.2117
+      },
+      {
+        "date": "2025-12-12",
+        "nominal": 1,
+        "value": 21.6038,
+        "unit_rate": 21.6038
+      },
+      {
+        "date": "2025-12-13",
+        "nominal": 1,
+        "value": 21.7099,
+        "unit_rate": 21.7099
+      },
+      {
+        "date": "2025-12-16",
+        "nominal": 1,
+        "value": 21.6336,
+        "unit_rate": 21.6336
+      },
+      {
+        "date": "2025-12-17",
+        "nominal": 1,
+        "value": 21.6284,
+        "unit_rate": 21.6284
+      },
+      {
+        "date": "2025-12-18",
+        "nominal": 1,
+        "value": 21.8872,
+        "unit_rate": 21.8872
+      },
+      {
+        "date": "2025-12-19",
+        "nominal": 1,
+        "value": 21.7917,
+        "unit_rate": 21.7917
+      },
+      {
+        "date": "2025-12-20",
+        "nominal": 1,
+        "value": 21.9801,
+        "unit_rate": 21.9801
+      },
+      {
+        "date": "2025-12-23",
+        "nominal": 1,
+        "value": 21.5969,
+        "unit_rate": 21.5969
+      },
+      {
+        "date": "2025-12-24",
+        "nominal": 1,
+        "value": 21.3982,
+        "unit_rate": 21.3982
+      },
+      {
+        "date": "2025-12-25",
+        "nominal": 1,
+        "value": 21.3579,
+        "unit_rate": 21.3579
+      },
+      {
+        "date": "2025-12-26",
+        "nominal": 1,
+        "value": 21.2075,
+        "unit_rate": 21.2075
+      },
+      {
+        "date": "2025-12-27",
+        "nominal": 1,
+        "value": 21.1552,
+        "unit_rate": 21.1552
+      },
+      {
+        "date": "2025-12-30",
+        "nominal": 1,
+        "value": 21.0883,
+        "unit_rate": 21.0883
+      },
+      {
+        "date": "2025-12-31",
+        "nominal": 1,
+        "value": 21.3007,
+        "unit_rate": 21.3007
+      },
+      {
+        "date": "2026-01-13",
+        "nominal": 1,
+        "value": 21.4544,
+        "unit_rate": 21.4544
+      },
+      {
+        "date": "2026-01-14",
+        "nominal": 1,
+        "value": 21.4711,
+        "unit_rate": 21.4711
+      },
+      {
+        "date": "2026-01-15",
+        "nominal": 1,
+        "value": 21.3944,
+        "unit_rate": 21.3944
+      },
+      {
+        "date": "2026-01-16",
+        "nominal": 1,
+        "value": 21.3827,
+        "unit_rate": 21.3827
+      },
+      {
+        "date": "2026-01-17",
+        "nominal": 1,
+        "value": 21.1935,
+        "unit_rate": 21.1935
+      },
+      {
+        "date": "2026-01-20",
+        "nominal": 1,
+        "value": 21.1732,
+        "unit_rate": 21.1732
+      },
+      {
+        "date": "2026-01-21",
+        "nominal": 1,
+        "value": 21.1912,
+        "unit_rate": 21.1912
+      },
+      {
+        "date": "2026-01-22",
+        "nominal": 1,
+        "value": 21.1071,
+        "unit_rate": 21.1071
+      },
+      {
+        "date": "2026-01-23",
+        "nominal": 1,
+        "value": 20.7048,
+        "unit_rate": 20.7048
+      },
+      {
+        "date": "2026-01-24",
+        "nominal": 1,
+        "value": 20.6738,
+        "unit_rate": 20.6738
+      },
+      {
+        "date": "2026-01-27",
+        "nominal": 1,
+        "value": 20.6971,
+        "unit_rate": 20.6971
+      },
+      {
+        "date": "2026-01-28",
+        "nominal": 1,
+        "value": 20.8446,
+        "unit_rate": 20.8446
+      },
+      {
+        "date": "2026-01-29",
+        "nominal": 1,
+        "value": 20.7668,
+        "unit_rate": 20.7668
+      },
+      {
+        "date": "2026-01-30",
+        "nominal": 1,
+        "value": 20.7012,
+        "unit_rate": 20.7012
+      },
+      {
+        "date": "2026-01-31",
+        "nominal": 1,
+        "value": 20.6216,
+        "unit_rate": 20.6216
+      },
+      {
+        "date": "2026-02-03",
+        "nominal": 1,
+        "value": 20.9727,
+        "unit_rate": 20.9727
+      },
+      {
+        "date": "2026-02-04",
+        "nominal": 1,
+        "value": 20.9617,
+        "unit_rate": 20.9617
+      },
+      {
+        "date": "2026-02-05",
+        "nominal": 1,
+        "value": 20.9422,
+        "unit_rate": 20.9422
+      },
+      {
+        "date": "2026-02-06",
+        "nominal": 1,
+        "value": 20.8447,
+        "unit_rate": 20.8447
+      },
+      {
+        "date": "2026-02-07",
+        "nominal": 1,
+        "value": 20.9813,
+        "unit_rate": 20.9813
+      },
+      {
+        "date": "2026-02-10",
+        "nominal": 1,
+        "value": 21.1437,
+        "unit_rate": 21.1437
+      },
+      {
+        "date": "2026-02-11",
+        "nominal": 1,
+        "value": 21.0236,
+        "unit_rate": 21.0236
+      },
+      {
+        "date": "2026-02-12",
+        "nominal": 1,
+        "value": 21.0932,
+        "unit_rate": 21.0932
+      },
+      {
+        "date": "2026-02-13",
+        "nominal": 1,
+        "value": 21.0178,
+        "unit_rate": 21.0178
+      },
+      {
+        "date": "2026-02-14",
+        "nominal": 1,
+        "value": 21.0196,
+        "unit_rate": 21.0196
+      },
+      {
+        "date": "2026-02-17",
+        "nominal": 1,
+        "value": 20.8632,
+        "unit_rate": 20.8632
+      },
+      {
+        "date": "2026-02-18",
+        "nominal": 1,
+        "value": 20.8955,
+        "unit_rate": 20.8955
+      },
+      {
+        "date": "2026-02-19",
+        "nominal": 1,
+        "value": 20.7358,
+        "unit_rate": 20.7358
+      },
+      {
+        "date": "2026-02-20",
+        "nominal": 1,
+        "value": 20.8688,
+        "unit_rate": 20.8688
+      },
+      {
+        "date": "2026-02-21",
+        "nominal": 1,
+        "value": 20.8991,
+        "unit_rate": 20.8991
+      },
+      {
+        "date": "2026-02-25",
+        "nominal": 1,
+        "value": 20.867,
+        "unit_rate": 20.867
+      },
+      {
+        "date": "2026-02-26",
+        "nominal": 1,
+        "value": 20.8217,
+        "unit_rate": 20.8217
+      },
+      {
+        "date": "2026-02-27",
+        "nominal": 1,
+        "value": 20.9998,
+        "unit_rate": 20.9998
+      },
+      {
+        "date": "2026-02-28",
+        "nominal": 1,
+        "value": 21.0411,
+        "unit_rate": 21.0411
+      },
+      {
+        "date": "2026-03-03",
+        "nominal": 1,
+        "value": 21.0139,
+        "unit_rate": 21.0139
+      },
+      {
+        "date": "2026-03-04",
+        "nominal": 1,
+        "value": 21.1326,
+        "unit_rate": 21.1326
+      },
+      {
+        "date": "2026-03-05",
+        "nominal": 1,
+        "value": 21.1847,
+        "unit_rate": 21.1847
+      },
+      {
+        "date": "2026-03-06",
+        "nominal": 1,
+        "value": 21.2907,
+        "unit_rate": 21.2907
+      },
+      {
+        "date": "2026-03-07",
+        "nominal": 1,
+        "value": 21.5521,
+        "unit_rate": 21.5521
+      },
+      {
+        "date": "2026-03-11",
+        "nominal": 1,
+        "value": 21.4403,
+        "unit_rate": 21.4403
+      },
+      {
+        "date": "2026-03-12",
+        "nominal": 1,
+        "value": 21.5297,
+        "unit_rate": 21.5297
+      },
+      {
+        "date": "2026-03-13",
+        "nominal": 1,
+        "value": 21.5295,
+        "unit_rate": 21.5295
+      },
+      {
+        "date": "2026-03-14",
+        "nominal": 1,
+        "value": 21.8449,
+        "unit_rate": 21.8449
+      },
+      {
+        "date": "2026-03-17",
+        "nominal": 1,
+        "value": 22.0699,
+        "unit_rate": 22.0699
+      },
+      {
+        "date": "2026-03-18",
+        "nominal": 1,
+        "value": 22.3037,
+        "unit_rate": 22.3037
+      },
+      {
+        "date": "2026-03-19",
+        "nominal": 1,
+        "value": 22.6347,
+        "unit_rate": 22.6347
+      },
+      {
+        "date": "2026-03-20",
+        "nominal": 1,
+        "value": 23.1009,
+        "unit_rate": 23.1009
+      },
+      {
+        "date": "2026-03-21",
+        "nominal": 1,
+        "value": 22.8722,
+        "unit_rate": 22.8722
+      },
+      {
+        "date": "2026-03-24",
+        "nominal": 1,
+        "value": 22.2944,
+        "unit_rate": 22.2944
+      },
+      {
+        "date": "2026-03-25",
+        "nominal": 1,
+        "value": 22.045,
+        "unit_rate": 22.045
+      },
+      {
+        "date": "2026-03-26",
+        "nominal": 1,
+        "value": 21.9794,
+        "unit_rate": 21.9794
+      },
+      {
+        "date": "2026-03-27",
+        "nominal": 1,
+        "value": 22.3639,
+        "unit_rate": 22.3639
+      },
+      {
+        "date": "2026-03-28",
+        "nominal": 1,
+        "value": 22.0951,
+        "unit_rate": 22.0951
+      },
+      {
+        "date": "2026-03-31",
+        "nominal": 1,
+        "value": 22.1363,
+        "unit_rate": 22.1363
+      },
+      {
+        "date": "2026-04-01",
+        "nominal": 1,
+        "value": 22.124,
+        "unit_rate": 22.124
+      },
+      {
+        "date": "2026-04-02",
+        "nominal": 1,
+        "value": 21.9533,
+        "unit_rate": 21.9533
+      },
+      {
+        "date": "2026-04-03",
+        "nominal": 1,
+        "value": 21.8743,
+        "unit_rate": 21.8743
+      },
+      {
+        "date": "2026-04-04",
+        "nominal": 1,
+        "value": 21.7098,
+        "unit_rate": 21.7098
+      },
+      {
+        "date": "2026-04-07",
+        "nominal": 1,
+        "value": 21.4371,
+        "unit_rate": 21.4371
+      },
+      {
+        "date": "2026-04-08",
+        "nominal": 1,
+        "value": 21.443,
+        "unit_rate": 21.443
+      },
+      {
+        "date": "2026-04-09",
+        "nominal": 1,
+        "value": 21.3218,
+        "unit_rate": 21.3218
+      },
+      {
+        "date": "2026-04-10",
+        "nominal": 1,
+        "value": 21.1944,
+        "unit_rate": 21.1944
+      },
+      {
+        "date": "2026-04-11",
+        "nominal": 1,
+        "value": 20.9591,
+        "unit_rate": 20.9591
+      },
+      {
+        "date": "2026-04-14",
+        "nominal": 1,
+        "value": 20.7621,
+        "unit_rate": 20.7621
+      },
+      {
+        "date": "2026-04-15",
+        "nominal": 1,
+        "value": 20.6544,
+        "unit_rate": 20.6544
+      },
+      {
+        "date": "2026-04-16",
+        "nominal": 1,
+        "value": 20.4859,
+        "unit_rate": 20.4859
+      },
+      {
+        "date": "2026-04-17",
+        "nominal": 1,
+        "value": 20.7178,
+        "unit_rate": 20.7178
+      },
+      {
+        "date": "2026-04-18",
+        "nominal": 1,
+        "value": 20.7089,
+        "unit_rate": 20.7089
+      },
+      {
+        "date": "2026-04-21",
+        "nominal": 1,
+        "value": 20.4866,
+        "unit_rate": 20.4866
+      },
+      {
+        "date": "2026-04-22",
+        "nominal": 1,
+        "value": 20.3103,
+        "unit_rate": 20.3103
+      },
+      {
+        "date": "2026-04-23",
+        "nominal": 1,
+        "value": 20.4219,
+        "unit_rate": 20.4219
+      },
+      {
+        "date": "2026-04-24",
+        "nominal": 1,
+        "value": 20.3771,
+        "unit_rate": 20.3771
+      },
+      {
+        "date": "2026-04-25",
+        "nominal": 1,
+        "value": 20.5656,
+        "unit_rate": 20.5656
+      },
+      {
+        "date": "2026-04-28",
+        "nominal": 1,
+        "value": 20.3698,
+        "unit_rate": 20.3698
+      },
+      {
+        "date": "2026-04-29",
+        "nominal": 1,
+        "value": 20.3389,
+        "unit_rate": 20.3389
+      },
+      {
+        "date": "2026-04-30",
+        "nominal": 1,
+        "value": 20.3895,
+        "unit_rate": 20.3895
+      },
+      {
+        "date": "2026-05-01",
+        "nominal": 1,
+        "value": 20.368,
+        "unit_rate": 20.368
+      },
+      {
+        "date": "2026-05-05",
+        "nominal": 1,
+        "value": 20.5415,
+        "unit_rate": 20.5415
+      },
+      {
+        "date": "2026-05-06",
+        "nominal": 1,
+        "value": 20.5159,
+        "unit_rate": 20.5159
+      },
+      {
+        "date": "2026-05-07",
+        "nominal": 1,
+        "value": 20.4832,
+        "unit_rate": 20.4832
+      },
+      {
+        "date": "2026-05-08",
+        "nominal": 1,
+        "value": 20.3188,
+        "unit_rate": 20.3188
+      },
+      {
+        "date": "2026-05-09",
+        "nominal": 1,
+        "value": 20.2304,
+        "unit_rate": 20.2304
+      },
+      {
+        "date": "2026-05-13",
+        "nominal": 1,
+        "value": 20.092,
+        "unit_rate": 20.092
+      },
+      {
+        "date": "2026-05-14",
+        "nominal": 1,
+        "value": 19.9706,
+        "unit_rate": 19.9706
+      },
+      {
+        "date": "2026-05-15",
+        "nominal": 1,
+        "value": 19.9152,
+        "unit_rate": 19.9152
+      },
+      {
+        "date": "2026-05-16",
+        "nominal": 1,
+        "value": 19.9122,
+        "unit_rate": 19.9122
+      },
+      {
+        "date": "2026-05-19",
+        "nominal": 1,
+        "value": 19.7004,
+        "unit_rate": 19.7004
+      },
+      {
+        "date": "2026-05-20",
+        "nominal": 1,
+        "value": 19.4126,
+        "unit_rate": 19.4126
+      },
+      {
+        "date": "2026-05-21",
+        "nominal": 1,
+        "value": 19.3195,
+        "unit_rate": 19.3195
+      },
+      {
+        "date": "2026-05-22",
+        "nominal": 1,
+        "value": 19.2758,
+        "unit_rate": 19.2758
+      },
+      {
+        "date": "2026-05-23",
+        "nominal": 1,
+        "value": 19.3898,
+        "unit_rate": 19.3898
+      },
+      {
+        "date": "2026-05-26",
+        "nominal": 1,
+        "value": 19.4816,
+        "unit_rate": 19.4816
+      },
+      {
+        "date": "2026-05-27",
+        "nominal": 1,
+        "value": 19.5148,
+        "unit_rate": 19.5148
+      },
+      {
+        "date": "2026-05-28",
+        "nominal": 1,
+        "value": 19.306,
+        "unit_rate": 19.306
+      },
+      {
+        "date": "2026-05-29",
+        "nominal": 1,
+        "value": 19.434,
+        "unit_rate": 19.434
+      },
+      {
+        "date": "2026-05-30",
+        "nominal": 1,
+        "value": 19.339,
+        "unit_rate": 19.339
+      },
+      {
+        "date": "2026-06-02",
+        "nominal": 1,
+        "value": 19.4835,
+        "unit_rate": 19.4835
+      },
+      {
+        "date": "2026-06-03",
+        "nominal": 1,
+        "value": 19.7576,
+        "unit_rate": 19.7576
+      },
+      {
+        "date": "2026-06-04",
+        "nominal": 1,
+        "value": 19.971,
+        "unit_rate": 19.971
+      },
+      {
+        "date": "2026-06-05",
+        "nominal": 1,
+        "value": 20.2303,
+        "unit_rate": 20.2303
+      },
+      {
+        "date": "2026-06-06",
+        "nominal": 1,
+        "value": 20.0051,
+        "unit_rate": 20.0051
+      },
+      {
+        "date": "2026-06-09",
+        "nominal": 1,
+        "value": 19.9495,
+        "unit_rate": 19.9495
+      },
+      {
+        "date": "2026-06-10",
+        "nominal": 1,
+        "value": 19.5321,
+        "unit_rate": 19.5321
+      },
+      {
+        "date": "2026-06-11",
+        "nominal": 1,
+        "value": 19.5478,
+        "unit_rate": 19.5478
+      },
+      {
+        "date": "2026-06-12",
+        "nominal": 1,
+        "value": 19.58,
+        "unit_rate": 19.58
+      },
+      {
+        "date": "2026-06-16",
+        "nominal": 1,
+        "value": 19.7281,
+        "unit_rate": 19.7281
+      },
+      {
+        "date": "2026-06-17",
+        "nominal": 1,
+        "value": 19.643,
+        "unit_rate": 19.643
+      },
+      {
+        "date": "2026-06-18",
+        "nominal": 1,
+        "value": 19.8088,
+        "unit_rate": 19.8088
+      },
+      {
+        "date": "2026-06-19",
+        "nominal": 1,
+        "value": 19.9752,
+        "unit_rate": 19.9752
+      },
+      {
+        "date": "2026-06-20",
+        "nominal": 1,
+        "value": 19.997,
+        "unit_rate": 19.997
+      },
+      {
+        "date": "2026-06-23",
+        "nominal": 1,
+        "value": 20.0858,
+        "unit_rate": 20.0858
+      },
+      {
+        "date": "2026-06-24",
+        "nominal": 1,
+        "value": 20.3186,
+        "unit_rate": 20.3186
+      },
+      {
+        "date": "2026-06-25",
+        "nominal": 1,
+        "value": 20.3605,
+        "unit_rate": 20.3605
+      },
+      {
+        "date": "2026-06-26",
+        "nominal": 1,
+        "value": 20.5949,
+        "unit_rate": 20.5949
+      },
+      {
+        "date": "2026-06-27",
+        "nominal": 1,
+        "value": 20.9833,
+        "unit_rate": 20.9833
+      },
+      {
+        "date": "2026-06-30",
+        "nominal": 1,
+        "value": 21.1719,
+        "unit_rate": 21.1719
+      },
+      {
+        "date": "2026-07-01",
+        "nominal": 1,
+        "value": 21.3123,
+        "unit_rate": 21.3123
+      },
+      {
+        "date": "2026-07-02",
+        "nominal": 1,
+        "value": 21.3112,
+        "unit_rate": 21.3112
+      },
+      {
+        "date": "2026-07-03",
+        "nominal": 1,
+        "value": 21.2197,
+        "unit_rate": 21.2197
+      },
+      {
+        "date": "2026-07-04",
+        "nominal": 1,
+        "value": 21.0283,
+        "unit_rate": 21.0283
+      },
+      {
+        "date": "2026-07-07",
+        "nominal": 1,
+        "value": 21.2306,
+        "unit_rate": 21.2306
+      },
+      {
+        "date": "2026-07-08",
+        "nominal": 1,
+        "value": 20.7286,
+        "unit_rate": 20.7286
+      },
+      {
+        "date": "2026-07-09",
+        "nominal": 1,
+        "value": 20.804,
+        "unit_rate": 20.804
+      },
+      {
+        "date": "2026-07-10",
+        "nominal": 1,
+        "value": 20.6753,
+        "unit_rate": 20.6753
+      },
+      {
+        "date": "2026-07-11",
+        "nominal": 1,
+        "value": 20.8753,
+        "unit_rate": 20.8753
+      },
+      {
+        "date": "2026-07-14",
+        "nominal": 1,
+        "value": 20.8635,
+        "unit_rate": 20.8635
+      },
+      {
+        "date": "2026-07-15",
+        "nominal": 1,
+        "value": 21.1004,
+        "unit_rate": 21.1004
+      },
+      {
+        "date": "2026-07-16",
+        "nominal": 1,
+        "value": 21.2272,
+        "unit_rate": 21.2272
+      },
+      {
+        "date": "2026-07-17",
+        "nominal": 1,
+        "value": 21.3256,
+        "unit_rate": 21.3256
+      },
+      {
+        "date": "2026-07-18",
+        "nominal": 1,
+        "value": 21.3475,
+        "unit_rate": 21.3475
+      },
+      {
+        "date": "2026-07-21",
+        "nominal": 1,
+        "value": 21.325,
+        "unit_rate": 21.325
+      },
+      {
+        "date": "2026-07-22",
+        "nominal": 1,
+        "value": 21.3898,
+        "unit_rate": 21.3898
+      },
+      {
+        "date": "2026-07-23",
+        "nominal": 1,
+        "value": 21.3684,
+        "unit_rate": 21.3684
+      },
+      {
+        "date": "2026-07-24",
+        "nominal": 1,
+        "value": 21.3492,
+        "unit_rate": 21.3492
+      },
+      {
+        "date": "2026-07-25",
+        "nominal": 1,
+        "value": 21.2473,
+        "unit_rate": 21.2473
+      },
+      {
+        "date": "2026-07-28",
+        "nominal": 1,
+        "value": 21.2436,
+        "unit_rate": 21.2436
+      },
+      {
+        "date": "2026-07-29",
+        "nominal": 1,
+        "value": 21.429,
+        "unit_rate": 21.429
+      },
+      {
+        "date": "2026-07-30",
+        "nominal": 1,
+        "value": 21.6084,
+        "unit_rate": 21.6084
+      },
+      {
+        "date": "2026-07-31",
+        "nominal": 1,
+        "value": 21.7447,
+        "unit_rate": 21.7447
+      },
+      {
+        "date": "2026-08-01",
+        "nominal": 1,
+        "value": 21.6375,
+        "unit_rate": 21.6375
+      },
+      {
+        "date": "2026-08-04",
+        "nominal": 1,
+        "value": 21.8022,
+        "unit_rate": 21.8022
+      },
+      {
+        "date": "2026-08-05",
+        "nominal": 1,
+        "value": 22.091,
+        "unit_rate": 22.091
+      },
+      {
+        "date": "2026-08-06",
+        "nominal": 1,
+        "value": 22.0366,
+        "unit_rate": 22.0366
+      },
+      {
+        "date": "2026-08-07",
+        "nominal": 1,
+        "value": 22.1668,
+        "unit_rate": 22.1668
+      },
+      {
+        "date": "2026-08-08",
+        "nominal": 1,
+        "value": 22.3735,
+        "unit_rate": 22.3735
+      },
+      {
+        "date": "2026-08-11",
+        "nominal": 1,
+        "value": 22.4931,
+        "unit_rate": 22.4931
+      },
+      {
+        "date": "2026-08-12",
+        "nominal": 1,
+        "value": 22.43,
+        "unit_rate": 22.43
+      },
+      {
+        "date": "2026-08-13",
+        "nominal": 1,
+        "value": 22.5998,
+        "unit_rate": 22.5998
+      },
+      {
+        "date": "2026-08-14",
+        "nominal": 1,
+        "value": 22.8198,
+        "unit_rate": 22.8198
+      },
+      {
+        "date": "2026-08-15",
+        "nominal": 1,
+        "value": 23.0211,
+        "unit_rate": 23.0211
+      },
+      {
+        "date": "2026-08-18",
+        "nominal": 1,
+        "value": 23.1487,
+        "unit_rate": 23.1487
+      },
+      {
+        "date": "2026-08-19",
+        "nominal": 1,
+        "value": 23.1898,
+        "unit_rate": 23.1898
+      },
+      {
+        "date": "2026-08-20",
+        "nominal": 1,
+        "value": 23.1802,
+        "unit_rate": 23.1802
+      },
+      {
+        "date": "2026-08-21",
+        "nominal": 1,
+        "value": 22.6971,
+        "unit_rate": 22.6971
+      },
+      {
+        "date": "2026-08-22",
+        "nominal": 1,
+        "value": 22.5789,
+        "unit_rate": 22.5789
+      },
+      {
+        "date": "2026-08-25",
+        "nominal": 1,
+        "value": 22.6788,
+        "unit_rate": 22.6788
+      },
+      {
+        "date": "2026-08-26",
+        "nominal": 1,
+        "value": 22.9989,
+        "unit_rate": 22.9989
+      },
+      {
+        "date": "2026-08-27",
+        "nominal": 1,
+        "value": 22.9495,
+        "unit_rate": 22.9495
+      },
+      {
+        "date": "2026-08-28",
+        "nominal": 1,
+        "value": 23.4048,
+        "unit_rate": 23.4048
+      },
+      {
+        "date": "2026-08-29",
+        "nominal": 1,
+        "value": 23.3086,
+        "unit_rate": 23.3086
+      },
+      {
+        "date": "2026-09-01",
+        "nominal": 1,
+        "value": 23.5206,
+        "unit_rate": 23.5206
+      },
+      {
+        "date": "2026-09-02",
+        "nominal": 1,
+        "value": 23.6223,
+        "unit_rate": 23.6223
+      },
+      {
+        "date": "2026-09-03",
+        "nominal": 1,
+        "value": 23.6886,
+        "unit_rate": 23.6886
+      },
+      {
+        "date": "2026-09-04",
+        "nominal": 1,
+        "value": 23.6589,
+        "unit_rate": 23.6589
+      },
+      {
+        "date": "2026-09-05",
+        "nominal": 1,
+        "value": 23.5768,
+        "unit_rate": 23.5768
+      },
+      {
+        "date": "2026-09-08",
+        "nominal": 1,
+        "value": 23.4693,
+        "unit_rate": 23.4693
+      },
+      {
+        "date": "2026-09-09",
+        "nominal": 1,
+        "value": 23.5461,
+        "unit_rate": 23.5461
+      },
+      {
+        "date": "2026-09-10",
+        "nominal": 1,
+        "value": 23.2701,
+        "unit_rate": 23.2701
+      },
+      {
+        "date": "2026-09-11",
+        "nominal": 1,
+        "value": 22.9682,
+        "unit_rate": 22.9682
+      },
+      {
+        "date": "2026-09-12",
+        "nominal": 1,
+        "value": 22.9427,
+        "unit_rate": 22.9427
+      },
+      {
+        "date": "2026-09-15",
+        "nominal": 1,
+        "value": 22.9643,
+        "unit_rate": 22.9643
+      },
+      {
+        "date": "2026-09-16",
+        "nominal": 1,
+        "value": 22.937,
+        "unit_rate": 22.937
+      },
+      {
+        "date": "2026-09-17",
+        "nominal": 1,
+        "value": 22.9199,
+        "unit_rate": 22.9199
+      },
+      {
+        "date": "2026-09-18",
+        "nominal": 1,
+        "value": 23.0114,
+        "unit_rate": 23.0114
+      },
+      {
+        "date": "2026-09-19",
+        "nominal": 1,
+        "value": 22.9265,
+        "unit_rate": 22.9265
+      },
+      {
+        "date": "2026-09-22",
+        "nominal": 1,
+        "value": 22.8987,
+        "unit_rate": 22.8987
+      },
+      {
+        "date": "2026-09-23",
+        "nominal": 1,
+        "value": 22.8906,
+        "unit_rate": 22.8906
+      },
+      {
+        "date": "2026-09-24",
+        "nominal": 1,
+        "value": 22.9808,
+        "unit_rate": 22.9808
+      },
+      {
+        "date": "2026-09-25",
+        "nominal": 1,
+        "value": 23.1193,
+        "unit_rate": 23.1193
+      },
+      {
+        "date": "2026-09-26",
+        "nominal": 1,
+        "value": 22.9657,
+        "unit_rate": 22.9657
+      },
+      {
+        "date": "2026-09-29",
+        "nominal": 1,
+        "value": 22.9837,
+        "unit_rate": 22.9837
+      },
+      {
+        "date": "2026-09-30",
+        "nominal": 1,
+        "value": 22.9893,
+        "unit_rate": 22.9893
+      },
+      {
+        "date": "2026-10-01",
+        "nominal": 1,
+        "value": 22.7526,
+        "unit_rate": 22.7526
+      },
+      {
+        "date": "2026-10-02",
+        "nominal": 1,
+        "value": 22.6672,
+        "unit_rate": 22.6672
+      },
+      {
+        "date": "2026-10-03",
+        "nominal": 1,
+        "value": 22.7322,
+        "unit_rate": 22.7322
+      },
+      {
+        "date": "2026-10-06",
+        "nominal": 1,
+        "value": 23.1262,
+        "unit_rate": 23.1262
+      },
+      {
+        "date": "2026-10-07",
+        "nominal": 1,
+        "value": 23.3388,
+        "unit_rate": 23.3388
+      },
+      {
+        "date": "2026-10-08",
+        "nominal": 1,
+        "value": 23.276,
+        "unit_rate": 23.276
+      },
+      {
+        "date": "2026-10-09",
+        "nominal": 1,
+        "value": 23.2586,
+        "unit_rate": 23.2586
+      },
+      {
+        "date": "2026-10-10",
+        "nominal": 1,
+        "value": 23.1191,
+        "unit_rate": 23.1191
+      },
+      {
+        "date": "2026-10-13",
+        "nominal": 1,
+        "value": 22.8496,
+        "unit_rate": 22.8496
+      },
+      {
+        "date": "2026-10-14",
+        "nominal": 1,
+        "value": 22.8366,
+        "unit_rate": 22.8366
+      },
+      {
+        "date": "2026-10-15",
+        "nominal": 1,
+        "value": 22.859,
+        "unit_rate": 22.859
+      },
+      {
+        "date": "2026-10-16",
+        "nominal": 1,
+        "value": 22.8074,
+        "unit_rate": 22.8074
+      },
+      {
+        "date": "2026-10-17",
+        "nominal": 1,
+        "value": 22.7686,
+        "unit_rate": 22.7686
+      },
+      {
+        "date": "2026-10-20",
+        "nominal": 1,
+        "value": 22.5597,
+        "unit_rate": 22.5597
+      },
+      {
+        "date": "2026-10-21",
+        "nominal": 1,
+        "value": 22.5699,
+        "unit_rate": 22.5699
+      },
+      {
+        "date": "2026-10-22",
+        "nominal": 1,
+        "value": 22.321,
+        "unit_rate": 22.321
+      },
+      {
+        "date": "2026-10-23",
+        "nominal": 1,
+        "value": 22.09,
+        "unit_rate": 22.09
+      },
+      {
+        "date": "2026-10-24",
+        "nominal": 1,
+        "value": 21.93,
+        "unit_rate": 21.93
+      },
+      {
+        "date": "2026-10-27",
+        "nominal": 1,
+        "value": 21.9172,
+        "unit_rate": 21.9172
+      },
+      {
+        "date": "2026-10-28",
+        "nominal": 1,
+        "value": 21.928,
+        "unit_rate": 21.928
+      },
+      {
+        "date": "2026-10-29",
+        "nominal": 1,
+        "value": 22.0194,
+        "unit_rate": 22.0194
+      },
+      {
+        "date": "2026-10-30",
+        "nominal": 1,
+        "value": 21.9676,
+        "unit_rate": 21.9676
+      },
+      {
+        "date": "2026-10-31",
+        "nominal": 1,
+        "value": 21.9353,
+        "unit_rate": 21.9353
+      },
+      {
+        "date": "2026-11-03",
+        "nominal": 1,
+        "value": 22.0486,
+        "unit_rate": 22.0486
+      },
+      {
+        "date": "2026-11-04",
+        "nominal": 1,
+        "value": 22.2382,
+        "unit_rate": 22.2382
+      },
+      {
+        "date": "2026-11-06",
+        "nominal": 1,
+        "value": 22.2722,
+        "unit_rate": 22.2722
+      },
+      {
+        "date": "2026-11-07",
+        "nominal": 1,
+        "value": 22.3659,
+        "unit_rate": 22.3659
+      },
+      {
+        "date": "2026-11-10",
+        "nominal": 1,
+        "value": 22.5333,
+        "unit_rate": 22.5333
+      },
+      {
+        "date": "2026-11-11",
+        "nominal": 1,
+        "value": 22.4775,
+        "unit_rate": 22.4775
+      },
+      {
+        "date": "2026-11-12",
+        "nominal": 1,
+        "value": 22.5083,
+        "unit_rate": 22.5083
+      },
+      {
+        "date": "2026-11-13",
+        "nominal": 1,
+        "value": 22.595,
+        "unit_rate": 22.595
+      },
+      {
+        "date": "2026-11-14",
+        "nominal": 1,
+        "value": 22.3694,
+        "unit_rate": 22.3694
+      },
+      {
+        "date": "2026-11-17",
+        "nominal": 1,
+        "value": 22.4682,
+        "unit_rate": 22.4682
+      },
+      {
+        "date": "2026-11-18",
+        "nominal": 1,
+        "value": 22.4514,
+        "unit_rate": 22.4514
+      },
+      {
+        "date": "2026-11-19",
+        "nominal": 1,
+        "value": 22.3902,
+        "unit_rate": 22.3902
+      },
+      {
+        "date": "2026-11-20",
+        "nominal": 1,
+        "value": 22.3088,
+        "unit_rate": 22.3088
+      },
+      {
+        "date": "2026-11-21",
+        "nominal": 1,
+        "value": 22.3801,
+        "unit_rate": 22.3801
+      },
+      {
+        "date": "2026-11-24",
+        "nominal": 1,
+        "value": 22.3686,
+        "unit_rate": 22.3686
+      },
+      {
+        "date": "2026-11-25",
+        "nominal": 1,
+        "value": 22.3734,
+        "unit_rate": 22.3734
+      },
+      {
+        "date": "2026-11-26",
+        "nominal": 1,
+        "value": 22.4133,
+        "unit_rate": 22.4133
+      },
+      {
+        "date": "2026-11-27",
+        "nominal": 1,
+        "value": 22.3626,
+        "unit_rate": 22.3626
+      },
+      {
+        "date": "2026-11-28",
+        "nominal": 1,
+        "value": 22.4025,
+        "unit_rate": 22.4025
+      },
+      {
+        "date": "2026-12-01",
+        "nominal": 1,
+        "value": 22.4286,
+        "unit_rate": 22.4286
+      },
+      {
+        "date": "2026-12-02",
+        "nominal": 1,
+        "value": 22.6117,
+        "unit_rate": 22.6117
+      },
+      {
+        "date": "2026-12-03",
+        "nominal": 1,
+        "value": 22.612,
+        "unit_rate": 22.612
+      },
+      {
+        "date": "2026-12-04",
+        "nominal": 1,
+        "value": 22.5563,
+        "unit_rate": 22.5563
+      },
+      {
+        "date": "2026-12-05",
+        "nominal": 1,
+        "value": 22.7034,
+        "unit_rate": 22.7034
+      },
+      {
+        "date": "2026-12-08",
+        "nominal": 1,
+        "value": 22.6685,
+        "unit_rate": 22.6685
+      },
+      {
+        "date": "2026-12-09",
+        "nominal": 1,
+        "value": 22.8181,
+        "unit_rate": 22.8181
+      },
+      {
+        "date": "2026-12-10",
+        "nominal": 1,
+        "value": 22.5449,
+        "unit_rate": 22.5449
+      },
+      {
+        "date": "2026-12-11",
+        "nominal": 1,
+        "value": 22.5382,
+        "unit_rate": 22.5382
+      },
+      {
+        "date": "2026-12-12",
+        "nominal": 1,
+        "value": 22.5442,
+        "unit_rate": 22.5442
+      },
+      {
+        "date": "2026-12-15",
+        "nominal": 1,
+        "value": 22.7316,
+        "unit_rate": 22.7316
+      },
+      {
+        "date": "2026-12-16",
+        "nominal": 1,
+        "value": 22.6985,
+        "unit_rate": 22.6985
+      },
+      {
+        "date": "2026-12-17",
+        "nominal": 1,
+        "value": 22.7974,
+        "unit_rate": 22.7974
+      }
+    ]
+  }
+}

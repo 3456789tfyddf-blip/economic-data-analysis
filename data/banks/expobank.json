@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:10:12+05:00",
+  "data": {
+    "name": "Экспобанк",
+    "registration_number": "2998",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 257489874000,
+        "capital": 35448000000,
+        "profit": 4873851000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 191273430000,
+        "capital": 41115565000,
+        "profit": 4553063000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 203103442000,
+        "capital": 39454485000,
+        "profit": 1564784000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 222922530000,
+        "capital": 35324430000,
+        "profit": -1084381000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 250002470000,
+        "capital": 37197990000,
+        "profit": 1735758000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 271216264000,
+        "capital": 56625523000,
+        "profit": -8986000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 297824932000,
+        "capital": 58145667000,
+        "profit": 1969424000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 329726096000,
+        "capital": 58453350000,
+        "profit": 2373154000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 351417518000,
+        "capital": 61619830000,
+        "profit": 3220105000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 343334797000,
+        "capital": 63329667000,
+        "profit": 2647994000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 358812237000,
+        "capital": 64011412000,
+        "profit": 2578465000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 345222171000,
+        "capital": 65315598000,
+        "profit": 2310164000
+      }
+    ]
+  }
+}

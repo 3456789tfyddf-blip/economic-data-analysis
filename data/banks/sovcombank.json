@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:06:20+05:00",
+  "data": {
+    "name": "Совкомбанк",
+    "registration_number": "963",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 2815518178000,
+        "capital": 307181831000,
+        "profit": 25453181000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 3175585077000,
+        "capital": 332227438000,
+        "profit": 13901409000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 3378313583000,
+        "capital": 333039747000,
+        "profit": 11442494000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 3550451724000,
+        "capital": 370011719000,
+        "profit": 16396855000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 3590720162000,
+        "capital": 366235082000,
+        "profit": 7728953000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 3826795806000,
+        "capital": 369217983000,
+        "profit": 7255869000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 3683555116000,
+        "capital": 347969347000,
+        "profit": -16347202000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 3867802280000,
+        "capital": 429705590000,
+        "profit": 20291146000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 4223623639000,
+        "capital": 435582933000,
+        "profit": 19046183000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 4393277758000,
+        "capital": 464437191000,
+        "profit": 21099140000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 3963628462000,
+        "capital": 463241664000,
+        "profit": 15897710000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 4262793019000,
+        "capital": 479516488000,
+        "profit": 48322526000
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:10:02+05:00",
+  "data": {
+    "name": "Металлинвестбанк",
+    "registration_number": "2440",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 206018151000,
+        "capital": 34978092000,
+        "profit": 1839233000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 221134274000,
+        "capital": 35441665000,
+        "profit": 2159582000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 221708425000,
+        "capital": 37029379000,
+        "profit": 2115008000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 214799009000,
+        "capital": 36798434000,
+        "profit": 801281000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 215500466000,
+        "capital": 38948737000,
+        "profit": 1083983000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 245256154000,
+        "capital": 40757626000,
+        "profit": 1102302000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 257753312000,
+        "capital": 40415848000,
+        "profit": 889149000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 254478763000,
+        "capital": 40839887000,
+        "profit": -217893000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 261465646000,
+        "capital": 41048042000,
+        "profit": 902498000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 255316943000,
+        "capital": 40013346000,
+        "profit": -133542000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 241064308000,
+        "capital": 38629742000,
+        "profit": 422157000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 251812352000,
+        "capital": 37407348000,
+        "profit": 254374000
+      }
+    ]
+  }
+}

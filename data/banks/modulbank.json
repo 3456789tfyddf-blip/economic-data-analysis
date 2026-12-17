@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:07:05+05:00",
+  "data": {
+    "name": "Модульбанк",
+    "registration_number": "1927",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 60826752000,
+        "capital": 4674023000,
+        "profit": 1449116000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 71964892000,
+        "capital": 4305199000,
+        "profit": 911746000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 68960668000,
+        "capital": 6340511000,
+        "profit": 2579257000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 56509475000,
+        "capital": 6902613000,
+        "profit": 637481000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 55275502000,
+        "capital": 8168582000,
+        "profit": 1983826000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 57361349000,
+        "capital": 8175971000,
+        "profit": 1185415000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 51110533000,
+        "capital": 10281518000,
+        "profit": 2306376000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 42620854000,
+        "capital": 4448993000,
+        "profit": 808396000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 44919154000,
+        "capital": 5136467000,
+        "profit": 2001332000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 43670867000,
+        "capital": 4381686000,
+        "profit": 495449000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 39907801000,
+        "capital": 5391156000,
+        "profit": 1513781000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 40219930000,
+        "capital": 4396052000,
+        "profit": 591638000
+      }
+    ]
+  }
+}

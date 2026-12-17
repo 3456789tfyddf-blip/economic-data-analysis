@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:06:18+05:00",
+  "data": {
+    "name": "Т-Банк",
+    "registration_number": "2673",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 1821743791000,
+        "capital": 242232659000,
+        "profit": 14499025000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 2175218326000,
+        "capital": 244633980000,
+        "profit": 12638750000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 2328492824000,
+        "capital": 251165747000,
+        "profit": 17340430000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 2763455852000,
+        "capital": 252469276000,
+        "profit": 11530021000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 3021513303000,
+        "capital": 275523280000,
+        "profit": 13756911000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 3758666796000,
+        "capital": 310426918000,
+        "profit": 18091474000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 4604909097000,
+        "capital": 505639820000,
+        "profit": 6426987000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 4865914851000,
+        "capital": 524174677000,
+        "profit": 6343124000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 5184451301000,
+        "capital": 557329545000,
+        "profit": 35348758000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 5461882733000,
+        "capital": 619157744000,
+        "profit": 64027403000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 5353678160000,
+        "capital": 649413802000,
+        "profit": 50394446000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 5633253914000,
+        "capital": 668153101000,
+        "profit": 37854544000
+      }
+    ]
+  }
+}

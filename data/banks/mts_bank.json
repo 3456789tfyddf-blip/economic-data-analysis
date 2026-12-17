@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-17T16:08:10+05:00",
+  "data": {
+    "name": "МТС Банк",
+    "registration_number": "2268",
+    "history": [
+      {
+        "year": 2023,
+        "quarter": 3,
+        "assets": 396252626000,
+        "capital": 69739122000,
+        "profit": 6379152000
+      },
+      {
+        "year": 2023,
+        "quarter": 4,
+        "assets": 476626079000,
+        "capital": 69588018000,
+        "profit": 1425556000
+      },
+      {
+        "year": 2024,
+        "quarter": 1,
+        "assets": 482739640000,
+        "capital": 71488243000,
+        "profit": 3674262000
+      },
+      {
+        "year": 2024,
+        "quarter": 2,
+        "assets": 482050232000,
+        "capital": 84372611000,
+        "profit": 3828616000
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "assets": 555443825000,
+        "capital": 84634240000,
+        "profit": 3672959000
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "assets": 600921335000,
+        "capital": 101853448000,
+        "profit": -137740000
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "assets": 629553998000,
+        "capital": 97989324000,
+        "profit": 2724930000
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "assets": 747703177000,
+        "capital": 99881074000,
+        "profit": 3035826000
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "assets": 789039683000,
+        "capital": 103160527000,
+        "profit": 5624405000
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "assets": 755640439000,
+        "capital": 104797938000,
+        "profit": 5207654000
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "assets": 763459969000,
+        "capital": 104965269000,
+        "profit": 3248655000
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "assets": 689748707000,
+        "capital": 101652711000,
+        "profit": 4196468000
+      }
+    ]
+  }
+}
