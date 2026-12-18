@@ -88,9 +88,7 @@ function Results({ ids, dates }: Sample) {
   const [a, b] = pair,
     x = v[a],
     y = v[b],
-    r = corr(x, y, rank),
-    slope = (corr(x, y) * sd(y)) / sd(x)
-  const estimate = (n: number) => mean(y) + slope * (n - mean(x))
+    r = corr(x, y, rank)
   const pairs = ids
     .flatMap((id, i) =>
       ids.slice(i + 1).map((other, j) => ({ id, other, r: corr(v[i], v[i + j + 1], rank) })),
@@ -157,15 +155,7 @@ function Results({ ids, dates }: Sample) {
             index(row).at(-1)!,
           ])}
         />
-        <p>
-          Индекс = 100 × значение / первое значение. Наибольший итоговый индекс у ряда «
-          {
-            names[
-              raw.map((row) => index(row).at(-1)!).indexOf(Math.max(...raw.map((row) => index(row).at(-1)!)))
-            ]
-          }
-          ».
-        </p>
+        <p>Индекс = 100 × значение / первое значение.</p>
       </Section>
       <Section title="Корреляции">
         <div className="fields">
@@ -240,17 +230,7 @@ function Results({ ids, dates }: Sample) {
           <Chart
             title={name(ids[a]) + ' и ' + name(ids[b])}
             axisNames={{ x: correlationAxis(ids[a]), y: correlationAxis(ids[b]) }}
-            series={[
-              { type: 'scatter', name: 'Наблюдения', data: x.map((n, i) => [n, y[i]]) },
-              ...(isFinite(slope)
-                ? [
-                    {
-                      name: 'Линейная регрессия',
-                      data: [Math.min(...x), Math.max(...x)].map((n) => [n, estimate(n)]),
-                    },
-                  ]
-                : []),
-            ]}
+            series={[{ type: 'scatter', name: 'Наблюдения', data: x.map((n, i) => [n, y[i]]) }]}
           />
         </div>
         <p>
