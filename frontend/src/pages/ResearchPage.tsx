@@ -2,12 +2,10 @@ import { useState } from 'react'
 import { between, range, meta, values, fmt, date, mock, type Period } from '../api/client'
 import { corr, delta, mean, sd, diff } from '../utils/math'
 import { Section, Picker, Select, Table, Dates, Num, Alert, Busy, useJob } from '../components/ui'
-import { Chart, line } from '../components/Chart'
+import { Chart, line, type Series } from '../components/Chart'
 import { Distribution } from '../components/Distribution'
-type Sample = { ids: string[]; dates: string[]; daily: boolean }
-const dailyName = 'Дни',
-  monthName = 'Месяцы',
-  levels = 'Уровни',
+type Sample = { ids: string[]; dates: string[] }
+const levels = 'Уровни',
   changes = 'Изменения',
   pearson = 'Пирсон',
   spearman = 'Спирмен'
@@ -19,46 +17,31 @@ function index(v: number[], percent = false) {
 }
 export default function Research() {
   const [ids, set] = useState(['RATE', 'LOAN', 'DEP']),
-    [period, setPeriod] = useState<Period>(range(60)),
-    [freq, setFreq] = useState(monthName)
+    [period, setPeriod] = useState<Period>(range(60))
   const { result, error, busy, run } = useJob<Sample>()
-  const daily = ids.every((id) => meta(id).daily) && freq === dailyName
   function build() {
     run(
       () =>
         mock(() => {
-          const dates = between(period, daily)
+          const dates = between(period)
           if (ids.length < 2) throw Error('Выберите от двух до пяти показателей.')
           if (!period[0] || !period[1] || dates.length < 5)
             throw Error('Выберите период минимум с пятью совместными наблюдениями.')
-          return { ids, dates, daily }
+          return { ids, dates }
         }),
       'Исследование построено',
     )
   }
-  const sample = result ?? { ids: ['RATE', 'LOAN', 'DEP'], dates: between(range(60)), daily: false }
+  const sample = result ?? { ids: ['RATE', 'LOAN', 'DEP'], dates: between(range(60)) }
   const modified =
     ids.join() !== sample.ids.join() ||
-    daily !== sample.daily ||
-    between(period, daily).join() !== sample.dates.join()
+    between(period).join() !== sample.dates.join()
   return (
     <>
       <Section title="Параметры исследования">
         <div className="panel stack">
           <div className="fields">
-            <Picker
-              ids={ids}
-              set={(v) => {
-                set(v)
-                if (v.some((id) => !meta(id).daily)) setFreq(monthName)
-              }}
-            />
-            <Select
-              label="Периодичность"
-              options={ids.every((id) => meta(id).daily) ? [monthName, dailyName] : [monthName]}
-              value={daily ? dailyName : monthName}
-              set={setFreq}
-            />
+            <Picker ids={ids} set={set} />
           </div>
           <div className="bar">
             <Dates value={period} set={setPeriod} />
@@ -67,7 +50,7 @@ export default function Research() {
             </button>
           </div>
           <small>
-            Выберите от 2 до 5 показателей. Дневной шаг доступен только для рядов с ежедневными наблюдениями.
+            Выберите от 2 до 5 показателей. Для сравнения нужно хотя бы пять общих месяцев.
             Курсы указаны за единицу валюты.
           </small>
         </div>
@@ -89,13 +72,11 @@ export default function Research() {
     </>
   )
 }
-function Results({ ids, dates, daily }: Sample) {
+function Results({ ids, dates }: Sample) {
   const [mode, setMode] = useState('Индекс 100'),
     [transform, setT] = useState(levels),
     [method, setMethod] = useState(pearson),
     [pair, pick] = useState([0, 1]),
-    [limit, setLimit] = useState(12),
-    [lag, setLag] = useState(0),
     [chosen, choose] = useState(ids[0]),
     [threshold, setZ] = useState(3),
     [zmode, setZMode] = useState(changes),
@@ -115,21 +96,6 @@ function Results({ ids, dates, daily }: Sample) {
       ids.slice(i + 1).map((other, j) => ({ id, other, r: corr(v[i], v[i + j + 1], rank) })),
     )
     .sort((a, b) => (Math.abs(b.r) || 0) - (Math.abs(a.r) || 0))
-  const width = Math.min(limit, x.length - 3)
-  const align = (k: number) => {
-    const n = x.length - Math.abs(k),
-      i = Math.max(0, -k),
-      j = Math.max(0, k)
-    return [x.slice(i, i + n), y.slice(j, j + n)]
-  }
-  const lags = Array.from({ length: width * 2 + 1 }, (_, i) => {
-    const k = i - width,
-      [u, w] = align(k)
-    return { k, r: corr(u, w, rank), n: u.length }
-  })
-  const best = lags.filter((l) => isFinite(l.r)).sort((a, b) => Math.abs(b.r) - Math.abs(a.r))[0],
-    active = Math.min(width, Math.max(-width, lag)),
-    [u, w] = align(active)
   const zd = zmode === levels ? dates : dates.slice(1),
     zraw = raw[ids.indexOf(chosen)],
     obs = zmode === levels ? zraw : diff(zraw),
@@ -139,10 +105,20 @@ function Results({ ids, dates, daily }: Sample) {
   const out = scores.map((n, i) => (Math.abs(n) >= threshold ? i : -1)).filter((i) => i >= 0)
   const scoreUnit = zmode === changes && chosen === 'RATE' ? 'п. п.' : unitLabel(chosen)
   const maxScore = Math.max(...scores.map(Math.abs))
-  const norm = (a: number[]) => {
-    const m = mean(a),
-      s = sd(a)
-    return a.map((n) => (s ? (n - m) / s : 0))
+  const anomalyDetails: Series['details'] = (i) => {
+    const j = i + zraw.length - obs.length
+    const z = scores[i]
+    const direction = z > 0 ? 'выше среднего' : z < 0 ? 'ниже среднего' : 'на уровне среднего'
+    const changeUnit = chosen === 'RATE' ? 'п. п.' : unitLabel(chosen)
+    return {
+      rows: [
+        [name(chosen), fmt(zraw[j], 8) + ' ' + unitLabel(chosen)],
+        ['Изменение', j ? fmt(zraw[j] - zraw[j - 1], 8) + ' ' + changeUnit : '—'],
+        ['Z-оценка', (z > 0 ? '+' : '') + fmt(z, 4) + ' σ'],
+        ['Порог', fmt(threshold) + ' σ'],
+      ],
+      status: (Math.abs(z) >= threshold ? 'Аномалия' : 'В пределах порога') + ' · ' + direction,
+    }
   }
   const names = ids.map(name)
   const correlationAxis = (id: string) =>
@@ -150,7 +126,7 @@ function Results({ ids, dates, daily }: Sample) {
   return (
     <>
       <div className="summary">
-        {date(dates[0])} — {date(dates.at(-1)!)} · {daily ? 'Дни' : 'Месяцы'} · {dates.length} совместных
+        {date(dates[0])} — {date(dates.at(-1)!)} · Месяцы · {dates.length} совместных
         наблюдений · Исключено 0 · Рядов {ids.length}
       </div>
       <Section
@@ -166,6 +142,7 @@ function Results({ ids, dates, daily }: Sample) {
           labels={dates}
           series={raw.map((row, i) => ({
             ...line(names[i], index(row, mode !== 'Индекс 100')),
+            observations: { values: row, unit: unitLabel(ids[i]) },
             marks: i ? [] : [mode === 'Индекс 100' ? 100 : 0],
           }))}
         />
@@ -194,7 +171,7 @@ function Results({ ids, dates, daily }: Sample) {
         <div className="fields">
           <Select label="Коэффициент" options={[pearson, spearman]} value={method} set={setMethod} />
           <Select
-            label="Ряды для корреляций и лагов"
+            label="Ряды для корреляций"
             options={[levels, changes]}
             value={transform}
             set={setT}
@@ -232,10 +209,7 @@ function Results({ ids, dates, daily }: Sample) {
                               style={{
                                 background: `color-mix(in srgb, var(${shade}) ${strength}%, var(--paper))`,
                               }}
-                              onClick={() => {
-                                pick([i, j])
-                                setLag(0)
-                              }}
+                              onClick={() => pick([i, j])}
                             >
                               {fmt(n)}
                             </button>
@@ -308,74 +282,12 @@ function Results({ ids, dates, daily }: Sample) {
         <Distribution name={label(dist)} unit={unitLabel(dist)} v={raw[ids.indexOf(dist)]} />
         <Table
           title="Данные распределения"
+          size={12}
           cols={['Дата', label(dist)]}
           rows={dates.map((d, i) => [d, raw[ids.indexOf(dist)][i]])}
         />
       </Section>
-      <Section title="Лаговый анализ">
-        <div className="fields">
-          {pair.map((idx, j) => (
-            <Select
-              key={j}
-              label={j ? 'Второй ряд' : 'Первый ряд'}
-              options={options}
-              value={ids[idx]}
-              set={(id) => {
-                const n = ids.indexOf(id)
-                pick(n === pair[1 - j] ? [b, a] : j ? [a, n] : [n, b])
-                setLag(0)
-              }}
-            />
-          ))}
-          <Num label="Макс. лаг" min={1} max={12} value={limit} set={setLimit} />
-          <Select
-            label="Сдвиг"
-            options={lags.map((l) => String(l.k))}
-            value={String(active)}
-            set={(v) => setLag(+v)}
-          />
-        </div>
-        <p>
-          {method} · {transform}. При положительном лаге второй ряд берётся позже первого. Шаг —{' '}
-          {daily ? 'одно совместное наблюдение' : 'один месяц'}. Оставляем минимум три пары.
-        </p>
-        <div className="grid2">
-          <Chart
-            title="Корреляция по сдвигам"
-            axisNames={{ x: daily ? 'Сдвиг, наблюдения' : 'Сдвиг, мес.', y: 'Коэффициент корреляции' }}
-            onPick={(i) => setLag(lags[i].k)}
-            labels={lags.map((l) => String(l.k))}
-            series={[
-              {
-                name: 'Коэффициент',
-                type: 'bar',
-                data: lags.map((l) =>
-                  isFinite(l.r)
-                    ? { value: +l.r.toFixed(4), selected: l.k === active, negative: l.r < 0 }
-                    : null,
-                ),
-              },
-            ]}
-          />
-          <Chart
-            title={'Стандартизованные ряды · лаг ' + active}
-            axisNames={{ x: 'Дата первого ряда', y: 'Отклонение от среднего\nв ст. откл.' }}
-            labels={dates.slice((transform === changes ? 1 : 0) + Math.max(-active, 0)).slice(0, u.length)}
-            series={[line(names[a], norm(u)), line(names[b], norm(w))]}
-          />
-        </div>
-        <p>
-          {best
-            ? 'Максимум по модулю при лаге ' + best.k + ' (r = ' + fmt(best.r, 3) + ', пар ' + best.n + ').'
-            : 'Коэффициент не определён.'}{' '}
-          Выбранный лаг — {active}, пар {u.length}, r = {fmt(lags[active + width].r, 3)}.
-        </p>
-        <Table
-          title="Результаты по лагам"
-          cols={['Лаг', 'Коэффициент', 'Пар']}
-          rows={lags.map((l) => [l.k, isFinite(l.r) ? +l.r.toFixed(5) : '—', l.n])}
-        />
-      </Section>
+      <LagAnalysis options={options} dates={dates} raw={raw} />
       <Section title="Поиск аномалий">
         <div className="fields">
           <Select label="Показатель" options={options} value={chosen} set={choose} />
@@ -388,7 +300,7 @@ function Results({ ids, dates, daily }: Sample) {
             value={zmode}
             set={setZMode}
           />
-          <Num label="Порог аномальности (σ)" min={1} max={4} step={0.1} value={threshold} set={setZ} />
+          <Num live label="Порог аномальности (σ)" min={1} max={4} step={0.1} value={threshold} set={setZ} />
         </div>
         <div className="numbers anomaly-stats">
           {[
@@ -410,20 +322,18 @@ function Results({ ids, dates, daily }: Sample) {
                 title={label(chosen)}
                 axisNames={{ x: 'Дата', y: 'Уровень, ' + unitLabel(chosen) }}
                 labels={zd}
-                series={[{ ...line(name(chosen), zraw.slice(-zd.length)), points: out }]}
+                series={[{ ...line(name(chosen), zraw.slice(-zd.length)), points: out, details: anomalyDetails }]}
               />
               <Chart
                 title="Отклонение от среднего (Z-score)"
                 axisNames={{ x: 'Дата', y: 'Отклонение от среднего\nв ст. откл.' }}
                 labels={zd}
-                series={[{ ...line('Z', scores), threshold, points: out }]}
+                series={[{ ...line('Z', scores), threshold, points: out, details: anomalyDetails }]}
               />
             </div>
             <p>
               {zmode === changes
-                ? 'Z = (изменение за ' +
-                  (daily ? 'день' : 'месяц') +
-                  ' − среднее изменение) / стандартное отклонение изменений.'
+                ? 'Z = (изменение за месяц − среднее изменение) / стандартное отклонение изменений.'
                 : 'Z = (значение − среднее значение) / стандартное отклонение.'}{' '}
               Штриховка показывает зоны аномалий (|Z| ≥ {fmt(threshold)}).{' '}
               {out.length
@@ -452,5 +362,126 @@ function Results({ ids, dates, daily }: Sample) {
         )}
       </Section>
     </>
+  )
+}
+
+function LagAnalysis({
+  options,
+  dates,
+  raw,
+}: {
+  options: [string, string][]
+  dates: string[]
+  raw: number[][]
+}) {
+  const [method, setMethod] = useState(pearson),
+    [transform, setTransform] = useState(levels),
+    [pair, pick] = useState([0, 1]),
+    [limit, setLimit] = useState(12),
+    [lag, setLag] = useState(0)
+  const [a, b] = pair,
+    x = transform === levels ? raw[a] : diff(raw[a]),
+    y = transform === levels ? raw[b] : diff(raw[b]),
+    rank = method === spearman
+  const width = Math.min(limit, x.length - 3)
+  const align = (k: number) => {
+    const n = x.length - Math.abs(k),
+      i = Math.max(0, -k),
+      j = Math.max(0, k)
+    return [x.slice(i, i + n), y.slice(j, j + n)]
+  }
+  const lags = Array.from({ length: width * 2 + 1 }, (_, i) => {
+    const k = i - width,
+      [u, w] = align(k)
+    return { k, r: corr(u, w, rank), n: u.length }
+  })
+  const best = lags.filter((l) => isFinite(l.r)).sort((a, b) => Math.abs(b.r) - Math.abs(a.r))[0],
+    active = Math.min(width, Math.max(-width, lag)),
+    [u, w] = align(active)
+  const norm = (a: number[]) => {
+    const m = mean(a),
+      s = sd(a)
+    return a.map((n) => (s ? (n - m) / s : 0))
+  }
+  const lagLine = (index: number, aligned: number[], offset: number) => {
+    const start = (transform === changes ? 1 : 0) + offset
+    const end = start + aligned.length
+    return {
+      ...line(options[index][1], norm(aligned)),
+      observations: {
+        values: raw[index].slice(start, end),
+        unit: unitLabel(options[index][0]),
+        lag: { dates: dates.slice(start, end), shift: active, changes: transform === changes },
+      },
+    }
+  }
+  const first = lagLine(a, u, Math.max(-active, 0))
+  const second = lagLine(b, w, Math.max(active, 0))
+  return (
+    <Section title="Лаговый анализ">
+      <div className="fields">
+        <Select label="Коэффициент" options={[pearson, spearman]} value={method} set={setMethod} />
+        <Select label="Ряды для лагов" options={[levels, changes]} value={transform} set={setTransform} />
+        {pair.map((idx, j) => (
+          <Select
+            key={j}
+            label={j ? 'Второй ряд' : 'Первый ряд'}
+            options={options}
+            value={options[idx][0]}
+            set={(id) => {
+              const n = options.findIndex(([code]) => code === id)
+              pick(n === pair[1 - j] ? [b, a] : j ? [a, n] : [n, b])
+              setLag(0)
+            }}
+          />
+        ))}
+        <Num label="Макс. лаг" min={1} max={12} value={limit} set={setLimit} />
+        <Select
+          label="Сдвиг"
+          options={lags.map((l) => String(l.k))}
+          value={String(active)}
+          set={(v) => setLag(+v)}
+        />
+      </div>
+      <p>
+        {method} · {transform}. При положительном лаге второй ряд берётся позже первого. Шаг — один месяц. Оставляем минимум три пары.
+      </p>
+      <div className="grid2">
+        <Chart
+          title="Корреляция по сдвигам"
+          axisNames={{ x: 'Сдвиг, мес.', y: 'Коэффициент корреляции' }}
+          onPick={(i) => setLag(lags[i].k)}
+          labels={lags.map((l) => String(l.k))}
+          series={[
+            {
+              name: 'Коэффициент',
+              type: 'bar',
+              data: lags.map((l) =>
+                isFinite(l.r)
+                  ? { value: +l.r.toFixed(4), selected: l.k === active, negative: l.r < 0 }
+                  : null,
+              ),
+            },
+          ]}
+        />
+        <Chart
+          title={'Стандартизованные ряды · лаг ' + active}
+          axisNames={{ x: 'Дата первого ряда', y: 'Отклонение от среднего\nв ст. откл.' }}
+          labels={first.observations.lag.dates}
+          series={[first, second]}
+        />
+      </div>
+      <p>
+        {best
+          ? 'Максимум по модулю при лаге ' + best.k + ' (r = ' + fmt(best.r, 3) + ', пар ' + best.n + ').'
+          : 'Коэффициент не определён.'}{' '}
+        Выбранный лаг — {active}, пар {u.length}, r = {fmt(lags[active + width].r, 3)}.
+      </p>
+      <Table
+        title="Результаты по лагам"
+        cols={['Лаг', 'Коэффициент', 'Пар']}
+        rows={lags.map((l) => [l.k, isFinite(l.r) ? +l.r.toFixed(5) : '—', l.n])}
+      />
+    </Section>
   )
 }

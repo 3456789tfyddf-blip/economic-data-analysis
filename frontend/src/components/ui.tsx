@@ -98,6 +98,7 @@ export function Num({
   min,
   max,
   step = 1,
+  live = false,
 }: {
   label: string
   value: number
@@ -105,18 +106,27 @@ export function Num({
   min: number
   max: number
   step?: number
+  live?: boolean
 }) {
   return (
     <label>
       {label}
       <input
         type="number"
-        key={value}
+        key={live ? 'live' : value}
         min={min}
         max={max}
         step={step}
         defaultValue={value}
+        onChange={(e) => {
+          const input = e.currentTarget
+          if (live && input.validity.valid && input.value !== '') set(input.valueAsNumber)
+        }}
         onBlur={(e) => {
+          if (live && !e.target.value) {
+            e.target.value = String(value)
+            return
+          }
           const n = Math.min(max, Math.max(min, +(Math.round(+e.target.value / step) * step).toFixed(4)))
           e.target.value = String(n)
           set(n)
@@ -243,7 +253,6 @@ export function Table({
   rows,
   title,
   size = 8,
-  equalColumns,
   reverse = false,
   renderFirstCell,
 }: {
@@ -251,7 +260,6 @@ export function Table({
   rows: Cell[][]
   title: string
   size?: number
-  equalColumns?: boolean
   reverse?: boolean
   renderFirstCell?: (value: Cell) => ReactNode
 }) {
@@ -298,7 +306,7 @@ export function Table({
         </button>
       </div>
       <div className="scroll">
-        <table style={equalColumns ? { tableLayout: 'fixed', minWidth: cols.length * 190 } : undefined}>
+        <table>
           <thead>
             <tr>
               {cols.map((c, i) => (

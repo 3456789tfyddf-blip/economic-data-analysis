@@ -29,7 +29,15 @@ export function Distribution({ v, name, unit }: { v: number[]; name: string; uni
           title="Размах и квартили"
           axisNames={{ x: 'Показатель', y: 'Значение, ' + unit }}
           labels={[name]}
-          series={[{ name: 'Min, Q1, Me, Q3, Max', type: 'boxplot', data: [q] }]}
+          series={[{
+            name,
+            type: 'boxplot',
+            data: [q],
+            details: () => ({
+              rows: ['Минимум', 'Первый квартиль (25%)', 'Медиана (50%)', 'Третий квартиль (75%)', 'Максимум']
+                .map((label, i) => [label, fmt(q[i], 5)]),
+            }),
+          }]}
         />
       </div>
       <div className="numbers">

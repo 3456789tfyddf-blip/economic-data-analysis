@@ -41,6 +41,11 @@ type Entry =
 export type Series = {
   name: string
   data: Entry[]
+  observations?: {
+    values: number[]
+    unit: string
+    lag?: { dates: string[]; shift: number; changes: boolean }
+  }
   type?: 'line' | 'bar' | 'scatter' | 'boxplot'
   area?: boolean
   dash?: boolean
@@ -52,11 +57,10 @@ export type Series = {
   marks?: (number | string)[]
   threshold?: number
   points?: number[]
+  details?: (index: number) => { rows: [string, string][]; status?: string }
 }
+type ComparisonPoint = { seriesIndex: number; dataIndex: number; marker: string; value: number }
 type Props = {
-  className?: string
-  controls?: React.ReactNode
-  labeledBars?: boolean
   title: string
   labels?: string[]
   series: Series[]
@@ -115,7 +119,6 @@ function clusterOutline(centers: number[][], radius: number) {
 }
 
 export function Chart({
-  className,
   title,
   labels,
   series,
@@ -126,14 +129,11 @@ export function Chart({
   onPick,
   zoomBothAxes,
   axisNames,
-  controls,
-  labeledBars,
 }: Props) {
   const canvas = useRef<HTMLDivElement>(null),
     chart = useRef<ec.ECharts>(null),
     dialog = useRef<HTMLDialogElement>(null)
   const [zoom, set] = useState(false)
-  const [compact, setCompact] = useState(false)
   useEffect(() => {
     const el = canvas.current!,
       instance = ec.init(el, undefined, {
@@ -143,14 +143,13 @@ export function Chart({
     chart.current = instance
     const resize = new ResizeObserver(() => {
       if (el.clientWidth) instance.resize({ width: el.clientWidth, height: el.clientHeight })
-      if (labeledBars) setCompact(el.clientWidth < 88 * (labels?.length ?? 0) + 100)
     })
     resize.observe(el)
     return () => {
       resize.disconnect()
       instance.dispose()
     }
-  }, [labeledBars, labeledBars && labels?.length])
+  }, [])
   useEffect(() => {
     const el = canvas.current!,
       c = chart.current!,
@@ -243,7 +242,7 @@ export function Chart({
         grid: mini
           ? { top: 5, left: 1, right: 1, bottom: 3 }
           : {
-              top: labeledBars ? (compact ? 65 : 28) : 15,
+              top: 15,
               left: yName ? 39 + yName.split('\n').length * 16 : 22,
               right: 40,
               bottom: (multi ? 50 : 9) + (xName ? 10 + xName.split('\n').length * 16 : 0),
@@ -282,6 +281,40 @@ export function Chart({
             const heading = labels
               ? format(String(first.axisValue ?? labels[first.dataIndex] ?? ''))
               : first.name
+            const details = series[first.seriesIndex]?.details?.(first.dataIndex)
+            if (details) {
+              const escape = ec.format.encodeHTML
+              const rows = details.rows.map(([key, value]) =>
+                `<span>${escape(key)}</span><strong>${escape(value)}</strong>`,
+              )
+              return `<div class="detail-tooltip">
+                <b>${escape(box && labels ? labels[first.dataIndex] : heading)}</b>
+                ${rows.join('')}
+                ${details.status ? `<b>${escape(details.status)}</b>` : ''}
+              </div>`
+            }
+            if (series[first.seriesIndex]?.observations) {
+              const escape = ec.format.encodeHTML
+              const lag = series[first.seriesIndex].observations?.lag
+              const rows = list.map(({ seriesIndex, dataIndex, marker, value }: ComparisonPoint) => {
+                const s = series[seriesIndex]
+                const source = s.observations
+                if (!source) return ''
+                const actual = source.values[dataIndex]
+                const stamp = source.lag
+                  ? `<br><small>${escape(format(source.lag.dates[dataIndex]))}</small>`
+                  : ''
+                return `<span>${marker} ${escape(s.name)}${stamp}</span>
+                  <span>${lag && value > 0 ? '+' : ''}${fmt(value, lag ? 2 : 4)}${lag ? ' σ' : ''}</span>
+                  <strong>${fmt(actual, 8)} <span class="observation-unit">${escape(source.unit)}</span></strong>`
+              })
+              const caption = lag ? `Лаг ${lag.shift > 0 ? '+' : ''}${lag.shift}` : heading
+              const column = lag ? (lag.changes ? 'Изменение' : 'Уровень') : title
+              return `<div class="comparison-tooltip">
+                <b>${escape(caption)}</b><small>${escape(column)}</small><small>Значение</small>
+                ${rows.join('')}
+              </div>`
+            }
             return [
               heading,
               ...list
@@ -310,19 +343,11 @@ export function Chart({
           scale: true,
           data: labels,
           boundaryGap: zoomBothAxes ? ['7%', '7%'] : series.some((s) => s.type === 'bar') || box,
-          axisLabel: labeledBars
-            ? {
-                ...axis.axisLabel,
-                interval: 0,
-                hideOverlap: false,
-                rotate: compact ? 65 : 0,
-                formatter: (s: string) => s.replace(' ', '\n'),
-              }
-            : {
-                ...axis.axisLabel,
-                formatter: (s: string) => format(String(s)),
-                interval: 'auto',
-              },
+          axisLabel: {
+            ...axis.axisLabel,
+            formatter: (s: string) => format(String(s)),
+            interval: 'auto',
+          },
           splitLine: { show: false },
         },
         yAxis: {
@@ -335,7 +360,7 @@ export function Chart({
           nameGap: 52,
           nameTextStyle: axisNameStyle,
           type: 'value',
-          scale: !labeledBars,
+          scale: true,
           boundaryGap: zoomBothAxes ? ['9%', '9%'] : undefined,
           splitNumber: compactLines ? 2 : 4,
           axisLabel: { ...axis.axisLabel, formatter: (v: number) => fmt(v, 4) },
@@ -370,18 +395,6 @@ export function Chart({
               step: s.step ? 'end' : false,
               sampling: s.type || s.step || s.points ? undefined : 'lttb',
               barMaxWidth: 56,
-              label: labeledBars
-                ? {
-                    show: true,
-                    position: 'top',
-                    color: text,
-                    fontSize: 11,
-                    rotate: compact ? 90 : 0,
-                    align: compact ? 'left' : 'center',
-                    verticalAlign: compact ? 'middle' : 'bottom',
-                    formatter: ({ value }: { value: number }) => fmt(Number(value.toPrecision(4)), 6),
-                  }
-                : undefined,
               lineStyle: {
                 width: mini ? 1.8 : 2.4,
                 type: s.dash ? 'dashed' : multi && labels && !s.colorToken ? strokes[slot] : 'solid',
@@ -397,6 +410,7 @@ export function Chart({
               markPoint: s.points
                 ? {
                     symbol: 'diamond',
+                    silent: true,
                     symbolSize: 12,
                     label: { show: false },
                     itemStyle: {
@@ -504,10 +518,9 @@ export function Chart({
     .filter(Boolean)
     .join(' · ')
   return (
-    <div className={mini ? 'mini' : className ? 'chart ' + className : 'chart'}>
-      <div className={controls ? 'bar chart-controls' : 'bar'}>
+    <div className={mini ? 'mini' : 'chart'}>
+      <div className="bar">
         {!mini && <h3>{title}</h3>}
-        {controls}
         <div className="tools">
           {!mini && (
             <>
@@ -530,7 +543,7 @@ export function Chart({
       </div>
       <div
         ref={canvas}
-        className={labeledBars ? 'plot plot-bars' : axisNames ? 'plot plot-with-axis-names' : 'plot'}
+        className={axisNames ? 'plot plot-with-axis-names' : 'plot'}
         role="img"
         aria-label={description}
       />
@@ -549,8 +562,6 @@ export function Chart({
             onPick,
             zoomBothAxes,
             axisNames,
-            controls,
-            labeledBars,
           }}
           dialog={dialog}
         />
