@@ -5,6 +5,27 @@ import { routes } from './router'
 
 const palettes = ['Холодная', 'Тёплая', 'Контрастная']
 
+function SectionCover({ overview }: { overview: boolean }) {
+  return (
+    <svg className="nav-cover" aria-hidden="true" viewBox="0 0 120 72" fill="none">
+      {overview
+        ? Array.from({ length: 13 }, (_, i) => (
+            <path
+              key={i}
+              d={`M-2 ${52 + i * 3} C45 ${-12 + i * 7} 64 ${82 + i * 2} 122 ${2 + i * 4}`}
+              stroke="currentColor"
+              strokeWidth="1.4"
+            />
+          ))
+        : [8, 11, 16, 23, 31, 35, 33, 28, 24, 23, 27, 36, 48, 59, 64, 59, 46, 32, 23, 18].map(
+            (height, i) => (
+              <rect key={i} x={i * 6 + 1} y={72 - height} width="4" height={height} fill="currentColor" />
+            ),
+          )}
+    </svg>
+  )
+}
+
 export default function App() {
   const { pathname } = useLocation(),
     route = routes.find((r) => r.path === pathname)
@@ -33,30 +54,49 @@ export default function App() {
   return (
     <div className="shell" data-palette={palette} data-theme={dark ? 'dark' : 'light'}>
       <aside>
-        <nav>
+        <nav aria-label="Разделы">
           {routes.map((r) => (
             <NavLink key={r.path} to={r.path} title={r.name}>
-              <Icon id={r.icon} />
-              {r.short}
+              <span className="nav-caption">
+                <Icon id={r.icon} />
+                {r.short}
+              </span>
+              <span className="nav-description">
+                {r.topics.map((topic) => (
+                  <span key={topic}>{topic}</span>
+                ))}
+              </span>
+              <SectionCover overview={r.icon === 'overview'} />
             </NavLink>
           ))}
         </nav>
-        <div className="appearance">
+        <div className="appearance" role="group" aria-label="Оформление">
           <button
             className="palette-button"
             aria-label="Сменить палитру"
             title={`Сменить палитру · ${palettes[palette]}`}
             onClick={cyclePalette}
           >
-            <Icon id="palette" />
+            <span className="swatches" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="palette-name">{palettes[palette]}</span>
           </button>
           <button
+            className="theme-switch"
             aria-label="Тёмная тема"
             aria-pressed={dark}
             title={dark ? 'Включить светлую тему' : 'Включить тёмную тему'}
             onClick={toggleTheme}
           >
-            <Icon id={dark ? 'sun' : 'moon'} />
+            <span>
+              <Icon id="sun" />
+            </span>
+            <span>
+              <Icon id="moon" />
+            </span>
           </button>
         </div>
       </aside>

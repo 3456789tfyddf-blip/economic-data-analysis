@@ -507,7 +507,7 @@ export function Chart({
     ctx.font = '23px Arial'
     ctx.fillStyle = css.getPropertyValue('--muted').trim()
     const period = labels?.[0]?.match(/^\d{4}-/) ? ' · ' + date(labels[0]) + ' — ' + date(labels.at(-1)!) : ''
-    ctx.fillText('Демонстрационные данные' + period, 28, out.height - 30, out.width - 56)
+    ctx.fillText('Банк России' + period, 28, out.height - 30, out.width - 56)
     save(out.toDataURL(), title + '.png')
   }
   const description = [
@@ -583,7 +583,7 @@ function FullChart({ props, dialog }: { props: Props; dialog: React.RefObject<HT
         <Icon id="close" />
       </button>
       <Chart {...props} />
-      <small>Демо-данные · {props.unit}</small>
+      <small>Банк России · {props.unit}</small>
     </div>
   ) : null
 }

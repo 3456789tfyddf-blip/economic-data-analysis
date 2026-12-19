@@ -1,33 +1,30 @@
 import { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
-
+import { useQuery, useQueryClient, useIsFetching } from '@tanstack/react-query'
 import {
   range,
   date,
   fmt,
-  catalog,
-  groups,
   descriptions,
-  mock,
-  between,
-  values,
-  meta,
+  getMacro,
+  getCurrencies,
+  getMetals,
+  monthEnd,
   type Period,
 } from '../api/client'
-import { Section, Table, Dates, Icon, Alert, Busy, notify } from '../components/ui'
+import type { Metric } from '../api/types'
+import { Section, Table, Dates, Icon, Alert, QueryView, notify } from '../components/ui'
 import { Chart, line } from '../components/Chart'
-import { delta, mean, quantiles } from '../utils/math'
 import Banks from '../components/Banks'
 function signed(n: number) {
   return (n > 0 ? '+' : '') + fmt(n)
 }
-function Card({ id, period, lead }: { id: string; period: Period; lead: boolean }) {
-  const c = meta(id),
-    dates = between(period, c.daily),
-    v = values(id, dates, true),
-    d = delta(v),
-    money = c.group === 1
-  const title = c.name + ', ' + c.unit + (money ? ' за ' + fmt(c.nom) + ' ' + id : '')
+function Card({ c, group, index }: { c: Metric; group: number; index: number }) {
+  const id = c.code.toUpperCase(),
+    lead = id === 'RATE',
+    s = c.statistics,
+    money = group === 1,
+    d = s?.change_per_nominal ?? s?.change ?? 0
+  const title = c.name + ', ' + c.unit + (money && c.nominal ? ' за ' + fmt(c.nominal) + ' ' + id : '')
   return (
     <article className={'metric ' + (lead ? 'lead' : '')}>
       <div className="caption">
@@ -38,35 +35,39 @@ function Card({ id, period, lead }: { id: string; period: Period; lead: boolean 
             </svg>
             <b>{id}</b>
           </>
-        ) : c.group === 2 ? (
+        ) : group === 2 ? (
           <Icon id={'metal-' + id.toLowerCase()} />
         ) : null}
         <span>{c.name}</span>
-        {!c.group && (
+        {!group && (
           <button
             className="hint"
             aria-label="Справка"
-            title={descriptions[catalog.indexOf(c)]}
-            onClick={() => notify(descriptions[catalog.indexOf(c)])}
+            title={descriptions[index]}
+            onClick={() => notify(descriptions[index])}
           >
             <Icon id="info" />
           </button>
         )}
       </div>
-      {!v.length ? (
+      {!s ? (
         <p>Нет наблюдений</p>
       ) : (
         <>
           <div className="value">
-            {fmt(v.at(-1)!, money ? 4 : 2)}{' '}
+            {fmt(s.last_per_nominal ?? s.last, money ? 4 : 2)}{' '}
             <span>
               {c.unit}
-              {money && c.nom > 1 ? ' / ' + fmt(c.nom) : ''}
+              {money && c.nominal && c.nominal > 1 ? ' / ' + fmt(c.nominal) : ''}
             </span>
           </div>
           <div className="change">
             <strong className={d > 0 ? 'up' : d < 0 ? 'negative' : ''}>
-              {id === 'RATE' ? signed(d) + ' п. п.' : signed((d / v[0]) * 100) + ' %'}
+              {id === 'RATE'
+                ? signed(d) + ' п. п.'
+                : s.change_percent === null
+                  ? '—'
+                  : signed(s.change_percent) + ' %'}
             </strong>
             {id !== 'RATE' && (
               <span>
@@ -79,14 +80,23 @@ function Card({ id, period, lead }: { id: string; period: Period; lead: boolean 
             lead={lead}
             title={title}
             unit={c.unit}
-            labels={dates}
-            series={[{ ...line(c.short, v, true), step: id === 'RATE' }]}
+            labels={c.history.map((p) => p.date)}
+            series={[
+              {
+                ...line(
+                  money ? id : c.name,
+                  c.history.map((p) => p.value),
+                  true,
+                ),
+                step: id === 'RATE',
+              },
+            ]}
           />
-          <div className="stamp">
-            <span>{date(dates.at(-1)!)}</span>
+          <div className="stamp" title={'Файл обновлён ' + new Date(c.updated_at).toLocaleString('ru-RU')}>
+            <span>{date(s.date)}</span>
             <span className="card-range" title="Минимум — максимум">
-              <span>Мин. {fmt(Math.min(...v), money ? 4 : 2)}</span>
-              <span>Макс. {fmt(Math.max(...v), money ? 4 : 2)}</span>
+              <span>Мин. {fmt(s.min_per_nominal ?? s.min, money ? 4 : 2)}</span>
+              <span>Макс. {fmt(s.max_per_nominal ?? s.max, money ? 4 : 2)}</span>
             </span>
           </div>
         </>
@@ -94,88 +104,109 @@ function Card({ id, period, lead }: { id: string; period: Period; lead: boolean 
     </article>
   )
 }
-function DataTables({ items, dates, period }: { items: typeof catalog; dates: string[]; period: Period }) {
-  if (!dates.length) return <Alert text="В диапазоне нет полных месячных наблюдений." />
+// Объединяем месяцы по ключу, оставляя пропуски у запаздывающих показателей.
+function DataTables({ items, period, group }: { items: Metric[]; period: Period; group: number }) {
   const interval = '(' + period.map(date).join(' — ') + ')'
-  const fields = items.map(
-    (c) => [c.short + ' (' + c.unit + (c.group === 1 ? ' / 1' : '') + ')', values(c.id, dates)] as const,
-  )
+  const fields = items.map((c) => ({
+    name: (group === 1 ? c.code.toUpperCase() : c.name) + ' (' + c.unit + (group === 1 ? ' / 1' : '') + ')',
+    values: new Map(c.monthly.map((p) => [p.month, p.value])),
+    s: c.statistics,
+  }))
+  const months = [...new Set(items.flatMap((c) => c.monthly.map((p) => p.month)))].sort()
   return (
     <>
       <Table
         title={'Сводка за период ' + interval}
         size={12}
         cols={['Показатель', 'Начало', 'Конец', 'Минимум', 'Максимум', 'Среднее', 'Медиана', 'Δ', 'Δ, %']}
-        rows={fields.map(([name, v], i) => [
+        rows={fields.map(({ name, s }) => [
           name,
-          v[0],
-          v.at(-1)!,
-          Math.min(...v),
-          Math.max(...v),
-          mean(v),
-          quantiles(v)[2],
-          delta(v),
-          items[i].id === 'RATE' ? '—' : (delta(v) / v[0]) * 100,
+          s?.first ?? '—',
+          s?.last ?? '—',
+          s?.min ?? '—',
+          s?.max ?? '—',
+          s?.mean ?? '—',
+          s?.median ?? '—',
+          s?.change ?? '—',
+          s?.change_percent ?? '—',
         ])}
       />
       <Table
         title={'История по месяцам ' + interval}
         size={12}
         reverse
-        cols={['Дата', ...fields.map((f) => f[0])]}
-        rows={dates.map((d, i) => [d, ...fields.map((f) => f[1][i])])}
+        cols={['Дата', ...fields.map((f) => f.name)]}
+        rows={months.map((m) => [monthEnd(m), ...fields.map((f) => f.values.get(m) ?? '—')])}
       />
-      {items[0].group === 0 && <p>Изменение ставки указано в процентных пунктах.</p>}
-      {items[0].group === 1 && <p>Курсы в таблицах приведены к одной единице валюты.</p>}
+      {group === 0 && <p>Изменение ставки указано в процентных пунктах.</p>}
+      {group === 1 && <p>Курсы в таблицах приведены к одной единице валюты.</p>}
     </>
   )
 }
 export default function Overview() {
   const [period, set] = useState<Period>(range(12))
-  const { data, isFetching, error, refetch, dataUpdatedAt } = useQuery({
-    queryKey: ['overview', ...period],
-    queryFn: () => mock(() => ({ monthly: between(period), daily: between(period, true) })),
+  const client = useQueryClient()
+  const enabled = Boolean(period[0] && period[1] && period[0] <= period[1])
+  const isFetching = useIsFetching({ queryKey: ['overview'] })
+  const macro = useQuery({
+    queryKey: ['overview', 'macro', period],
+    enabled,
+    queryFn: ({ signal }) => getMacro(period, signal),
   })
-  const refresh = async () => {
-    const r = await refetch()
-    notify(r.error ? 'Не удалось обновить данные' : 'Данные обновлены', !!r.error)
+  const currencies = useQuery({
+    queryKey: ['overview', 'currencies', period],
+    enabled,
+    queryFn: ({ signal }) => getCurrencies(period, signal),
+  })
+  const metals = useQuery({
+    queryKey: ['overview', 'metals', period],
+    enabled,
+    queryFn: ({ signal }) => getMetals(period, signal),
+  })
+  const queries = [macro, currencies, metals]
+  async function refresh() {
+    try {
+      await client.refetchQueries({ queryKey: ['overview'], type: 'active' }, { throwOnError: true })
+      notify('Данные перечитаны из файлов')
+    } catch {
+      notify('Не удалось обновить данные', true)
+    }
   }
   return (
     <>
       <div className="bar toolbar">
         <Dates value={period} set={set} />
         <div className="inline">
-          {data && <small>Обновлено в {new Date(dataUpdatedAt).toLocaleTimeString('ru-RU')}</small>}
-          <button disabled={isFetching} onClick={refresh}>
+          <button disabled={!enabled || !!isFetching} onClick={refresh}>
             <Icon id="refresh" />
             Обновить
           </button>
         </div>
       </div>
-      {!period[0] || !period[1] || period[0] > period[1] ? (
+      {!enabled ? (
         <Alert text="Проверьте начало и конец периода." />
-      ) : error ? (
-        <Alert text={error.message} retry={refresh} />
-      ) : isFetching || !data ? (
-        <Busy />
-      ) : !data.daily.length && !data.monthly.length ? (
-        <Alert text="В выбранном периоде нет наблюдений. Расширьте диапазон." />
       ) : (
         <>
-          {groups.map((group, i) => {
-            const items = catalog.filter((c) => c.group === i)
+          {queries.map((query, i) => {
+            const updated = query.data?.data.map((c) => c.updated_at).sort()[0]
             return (
               <Section
-                key={group}
+                key={i}
                 title={['Основные показатели', 'Курсы валют', 'Драгоценные металлы'][i]}
-                tools={<small>{['Ставка и объёмы', 'К рублю', 'Цена за грамм'][i]}</small>}
+                tools={<small>{updated && 'Данные на ' + new Date(updated).toLocaleString('ru-RU')}</small>}
               >
-                <div className={i === 0 ? 'macro-grid' : 'grid4'}>
-                  {items.map((c) => (
-                    <Card key={c.id} id={c.id} period={period} lead={c.id === 'RATE'} />
-                  ))}
-                </div>
-                <DataTables items={items} dates={data.monthly} period={period} />
+                <QueryView query={query}>
+                  {({ data }) => (
+                    <>
+                      <div className={i === 0 ? 'macro-grid' : 'grid4'}>
+                        {data.map((c, index) => (
+                          <Card key={c.code} c={c} group={i} index={index} />
+                        ))}
+                      </div>
+                      <DataTables items={data} period={period} group={i} />
+                    </>
+                  )}
+                </QueryView>
               </Section>
             )
           })}

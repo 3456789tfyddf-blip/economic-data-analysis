@@ -1,7 +1,10 @@
 import { chromium } from 'playwright-core'
 import path from 'node:path'
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+const base = process.env.APP_URL || 'http://127.0.0.1:8000/'
+const endpoints = new Set()
+const responses = new Map()
+const settle = () => page.waitForLoadState('networkidle')
 const browser = await chromium.launch({
   channel: 'chrome',
   args: ['--disable-gpu'],
@@ -11,6 +14,8 @@ const page = await browser.newPage({
   locale: 'ru-RU',
   reducedMotion: 'reduce',
 })
+// Фиксируем границы пресетов в пределах сохранённой выгрузки.
+await page.clock.setFixedTime(new Date(2026, 11, 19, 12))
 page.setDefaultTimeout(15000)
 const errors = []
 page.on('pageerror', (err) => {
@@ -20,11 +25,17 @@ page.on('pageerror', (err) => {
 page.on('console', (m) => {
   if (m.type() === 'error') errors.push(m.text().slice(0, 200))
 })
-await page.route('http://localhost:4173/**', async (route) => {
-  const name = new URL(route.request().url()).pathname
-  const file = path.resolve('dist', name.startsWith('/assets/') ? '.' + name : 'index.html')
-  if (!file.startsWith(path.resolve('dist') + path.sep) || !existsSync(file)) return route.abort()
-  await route.fulfill({ path: file })
+// Отмечаем только успешные ответы настоящего API.
+page.on('response', (response) => {
+  const path = new URL(response.url()).pathname
+  if (
+    path.startsWith('/api/') &&
+    response.ok() &&
+    response.headers()['content-type']?.includes('application/json')
+  ) {
+    endpoints.add(response.request().method() + ' ' + path)
+    responses.set(path, response)
+  }
 })
 const click = (text) => page.getByText(text, { exact: true }).first().click()
 const wait = (t) => page.getByText(t, { exact: true }).first().waitFor()
@@ -46,7 +57,13 @@ const snap = async (name) => {
     })
 }
 try {
-  await page.goto(process.env.DEMO || 'http://localhost:4173/')
+  await page.goto(base)
+  await settle()
+  const interval = (
+    await page
+      .locator('.dates input')
+      .evaluateAll((nodes) => nodes.map((el) => el.value.split('-').reverse().join('.')))
+  ).join(' — ')
   await wait('Основные показатели')
   const macroHeading = page.getByRole('button', {
     name: 'Основные показатели',
@@ -58,12 +75,20 @@ try {
   for (const [i, count] of [4, 12, 4].entries()) {
     const tables = groups.nth(i).locator('.content > .tableBox')
     assert.deepEqual(await tables.locator('h3').allTextContents(), [
-      'Сводка за период (30.11.2025 — 30.11.2026)',
-      'История по месяцам (30.11.2025 — 30.11.2026)',
+      'Сводка за период (' + interval + ')',
+      'История по месяцам (' + interval + ')',
     ])
     assert.equal(await tables.first().locator('tbody tr').count(), count)
     assert.equal(await tables.last().locator('th').count(), count + 1)
-    assert.equal(await tables.last().locator('tbody tr').count(), 12)
+    const { data } = await responses.get(['/api/macro', '/api/currencies', '/api/metals'][i]).json()
+    const months = new Set(data.flatMap((item) => item.monthly.map((p) => p.month)))
+    assert.equal(await tables.last().locator('tbody tr').count(), Math.min(months.size, 12))
+    for (const [j, item] of data.entries()) {
+      const expected = (item.statistics.last_per_nominal ?? item.statistics.last).toLocaleString('ru-RU', {
+        maximumFractionDigits: i === 1 ? 4 : 2,
+      })
+      assert.ok((await groups.nth(i).locator('.metric .value').nth(j).textContent()).startsWith(expected))
+    }
     const ranges = groups.nth(i).getByTitle('Минимум — максимум')
     assert.equal(await ranges.count(), count)
     for (const range of await ranges.all()) {
@@ -89,6 +114,7 @@ try {
   assert.equal(await theme.getAttribute('aria-pressed'), 'true')
   assert.equal(await shell.getAttribute('data-palette'), '1')
   await page.reload()
+  await settle()
   await wait('Основные показатели')
   assert.equal(await shell.getAttribute('data-theme'), 'dark')
   assert.equal(await shell.getAttribute('data-palette'), '1')
@@ -141,36 +167,71 @@ try {
   await snap('mobile')
   await click('Анализ')
   await wait('Корреляции')
+  await wait('Данные распределения')
+  await wait('Результаты по лагам')
+  await page.locator('.anomaly-stats').waitFor()
   const headings = await page.locator('section h2').allTextContents()
   assert.equal(headings[headings.indexOf('Лаговый анализ') - 1], 'Распределение')
   const distribution = page.locator('.tableBox').filter({ hasText: 'Данные распределения' })
   assert.equal(await distribution.locator('tbody tr').count(), 12)
   await distribution.getByLabel('Далее').click()
   assert.equal(await distribution.locator('tbody tr').count(), 12)
-  assert.equal(await distribution.locator('.pager').innerText(), '2 / 6')
+  const dist = await responses.get('/api/research/distribution').json()
+  assert.equal(await distribution.locator('.pager').innerText(), '2 / ' + Math.ceil(dist.observations / 12))
   await distribution.getByLabel('Назад').click()
   const anomalies = page.locator('section').filter({ hasText: 'Поиск аномалий' })
   const searchMode = anomalies.getByLabel('Что искать')
   assert.equal(await anomalies.locator('.numbers b').count(), 4)
-  await anomalies.getByText('1 из 60', { exact: true }).waitFor()
-  await anomalies.getByText('Выше среднего', { exact: true }).waitFor()
+  async function checkCount() {
+    const data = await responses.get('/api/research/anomalies').json()
+    assert.equal(await anomalyCount.innerText(), data.statistics.anomaly_count + ' из ' + data.observations)
+  }
+  const anomalyCount = anomalies.locator('.numbers b').nth(2)
+  await checkCount()
   const threshold = anomalies.getByLabel('Порог аномальности')
+  // Удерживаем запрос, чтобы проверить положение поля во время пересчёта.
+  await threshold.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  const position = () => threshold.evaluate((el) => el.getBoundingClientRect().top)
+  const beforeThreshold = await position()
+  const pending = Promise.withResolvers()
+  await page.route('**/api/research/anomalies', (route) => pending.resolve(route), { times: 1 })
   await threshold.fill('1.5')
-  await anomalies.getByText(/Z.*≥ 1,5/).first().waitFor()
+  const request = await pending.promise
+  assert.equal(await position(), beforeThreshold)
+  assert.equal(await anomalies.locator('.plot').count(), 2)
+  await request.continue()
+  await anomalies
+    .getByText(/Z.*≥ 1,5/)
+    .first()
+    .waitFor()
+  assert.equal(await position(), beforeThreshold)
   assert.ok(await threshold.evaluate((el) => el === document.activeElement))
   await threshold.press('ArrowUp')
-  await anomalies.getByText(/Z.*≥ 1,6/).first().waitFor()
+  await anomalies
+    .getByText(/Z.*≥ 1,6/)
+    .first()
+    .waitFor()
   for (const plot of await anomalies.locator('.plot').all()) {
     await plot.hover()
     const tip = plot.locator('.detail-tooltip')
     await tip.getByText('1,6 σ', { exact: true }).waitFor()
-    assert.deepEqual(await tip.locator('span').allTextContents(), ['Ключевая ставка', 'Изменение', 'Z-оценка', 'Порог'])
+    assert.deepEqual(await tip.locator('span').allTextContents(), [
+      'Ключевая ставка',
+      'Изменение',
+      'Z-оценка',
+      'Порог',
+    ])
     assert.match(await tip.innerText(), /п\. п\./)
     assert.match(await tip.innerText(), /Аномалия|В пределах порога/)
   }
   await threshold.fill('3')
+  const levelResponse = page.waitForResponse(
+    (r) => r.url().endsWith('/api/research/anomalies') && r.request().postDataJSON().transform === 'levels',
+  )
   await searchMode.selectOption({ label: 'Необычные значения' })
-  await anomalies.getByText('0 из 61', { exact: true }).waitFor()
+  await levelResponse
+  await anomalies.getByText('Среднее значение', { exact: true }).waitFor()
+  await checkCount()
   await searchMode.selectOption({ label: 'Резкие изменения' })
   await snap('research-small')
   await page.setViewportSize({ width: 1366, height: 840 })
@@ -222,12 +283,13 @@ try {
   assert.equal(await correlations.locator('.plot canvas').count(), 1)
   assert.equal(await lagMethod.inputValue(), 'Пирсон')
   assert.equal(await lagRows.inputValue(), 'Уровни')
-  assert.equal(await lags.getByLabel('Первый ряд').inputValue(), 'RATE')
+  assert.equal(await lags.getByLabel('Первый ряд').inputValue(), 'rate')
   assert.equal(await lags.getByLabel('Сдвиг', { exact: true }).inputValue(), '2')
   assert.equal(await lagValues(), before)
   const matrix = await correlations.locator('.matrix').innerText()
-  await lags.getByLabel('Первый ряд').selectOption('DEP')
-  await lags.getByLabel('Второй ряд').selectOption('RATE')
+  await lags.getByLabel('Первый ряд').selectOption('dep')
+  await lags.getByLabel('Второй ряд').selectOption('rate')
+  await wait('Результаты по лагам')
   assert.equal(await lags.getByLabel('Сдвиг', { exact: true }).inputValue(), '0')
   const levels = await lagValues()
   await lagRows.selectOption('Изменения')
@@ -261,25 +323,29 @@ try {
   await page.getByLabel('Сдвиг', { exact: true }).selectOption('-3')
   await page.getByText('Стандартизованные ряды · лаг -3').first().waitFor()
   assert.deepEqual(await page.locator('nav a').evaluateAll((links) => links.map((a) => a.title)), [
-    'Обзор экономики', 'Исследования',
+    'Обзор экономики',
+    'Исследования',
   ])
   const paletteChart = dynamics.locator('.plot canvas').first()
   await paletteChart.scrollIntoViewIfNeeded()
   const palettes = new Set()
   for (let i = 0; i < 6; i++) {
-    await page.waitForFunction((canvas) => {
-      const style = getComputedStyle(canvas)
-      const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data
-      return ['--c0', '--c1'].every((token) => {
-        const rgb = parseInt(style.getPropertyValue(token).trim().slice(1), 16)
-        let matches = 0
-        for (let j = 0; j < pixels.length; j += 4) {
-          if (((pixels[j] << 16) | (pixels[j + 1] << 8) | pixels[j + 2]) === rgb && ++matches > 100)
-            return true
-        }
-        return false
-      })
-    }, await paletteChart.elementHandle())
+    await page.waitForFunction(
+      (canvas) => {
+        const style = getComputedStyle(canvas)
+        const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data
+        return ['--c0', '--c1'].every((token) => {
+          const rgb = parseInt(style.getPropertyValue(token).trim().slice(1), 16)
+          let matches = 0
+          for (let j = 0; j < pixels.length; j += 4) {
+            if (((pixels[j] << 16) | (pixels[j + 1] << 8) | pixels[j + 2]) === rgb && ++matches > 100)
+              return true
+          }
+          return false
+        })
+      },
+      await paletteChart.elementHandle(),
+    )
     palettes.add(await paletteChart.evaluate((el) => getComputedStyle(el).getPropertyValue('--c0')))
     await palette.click()
     if (i % 3 === 2) await theme.click()
@@ -287,8 +353,30 @@ try {
   assert.equal(palettes.size, 6)
   await theme.click()
   assert.equal(await theme.getAttribute('aria-pressed'), 'false')
-  await page.goto('http://localhost:4173/?error')
+  assert.deepEqual(
+    [...endpoints].sort(),
+    [
+      'GET /api/macro',
+      'GET /api/currencies',
+      'GET /api/metals',
+      'GET /api/banks',
+      'GET /api/banks/series',
+      'POST /api/banks/cluster',
+      'GET /api/indicators',
+      ...['comparison', 'correlation', 'distribution', 'lags', 'anomalies'].map(
+        (path) => 'POST /api/research/' + path,
+      ),
+    ].sort(),
+  )
+  await page.goto(new URL('/research', base).href)
+  await wait('Результаты по лагам')
+  await page.route('**/api/macro?*', (route) => route.abort(), { times: 1 })
+  await page.goto(base)
+  await macro.getByRole('alert').waitFor()
+  await settle()
+  assert.match(errors.pop() ?? '', /net::ERR_FAILED/)
   await click('Повторить')
+  await macro.locator('.metric').first().waitFor()
   await wait('Основные показатели')
   assert.equal(await shell.getAttribute('data-theme'), 'light')
   assert.deepEqual(errors, [])

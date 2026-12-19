@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { catalog, end, start, range, groups, meta, type Period } from '../api/client'
+import { useEffect, useState, type ReactNode } from 'react'
+import type { UseQueryResult } from '@tanstack/react-query'
+import type { Indicator } from '../api/types'
+import { end, start, range, groups, type Period } from '../api/client'
 
 export function Icon({ id }: { id: string }) {
   return (
@@ -166,22 +168,27 @@ export function Picker({
   ids,
   set,
   items,
+  catalog = [],
   limit = 5,
 }: {
   ids: string[]
   set: (v: string[]) => void
-  items?: string[]
+  items?: { registration_number: string; name: string }[]
+  catalog?: Indicator[]
   limit?: number
 }) {
   const [q, search] = useState(''),
     [open, show] = useState(false)
-  const name = (id: string) => (items ? id : `${meta(id).name} (${id})`)
+  const name = (id: string) =>
+    items
+      ? (items.find((b) => b.registration_number === id)?.name ?? id)
+      : catalog.find((c) => c.code === id)?.name + ' (' + id.toUpperCase() + ')'
   const options = items
-    ? [items]
-    : groups.map((_, g) => catalog.filter((c) => c.group === g).map((c) => c.id))
-  const matches = options.map((arr) =>
-    arr.filter((id) => (items ? id : id + ' ' + meta(id).name).toLowerCase().includes(q.toLowerCase())),
-  )
+    ? [items.map((b) => b.registration_number)]
+    : ['macro', 'currencies', 'metals'].map((group) =>
+        catalog.filter((c) => c.group === group).map((c) => c.code),
+      )
+  const matches = options.map((arr) => arr.filter((id) => name(id).toLowerCase().includes(q.toLowerCase())))
   function toggle(id: string) {
     if (ids.includes(id)) set(ids.filter((x) => x !== id))
     else if (ids.length < limit) set([...ids, id])
@@ -370,44 +377,19 @@ export function Alert({ text, retry }: { text: string; retry?: () => void }) {
     <div role="alert" className="alert">
       <Icon id="info" />
       {text}
-      {retry && (
-        <button
-          onClick={() => {
-            history.replaceState(null, '', location.href.split('?')[0])
-            retry()
-          }}
-        >
-          Повторить
-        </button>
-      )}
+      {retry && <button onClick={() => retry()}>Повторить</button>}
     </div>
   )
 }
-export function useJob<T>() {
-  const [result, set] = useState<T>(),
-    [busy, wait] = useState(false),
-    [error, fail] = useState('')
-  const serial = useRef(0)
-  async function run(fn: () => Promise<T>, message: string) {
-    const n = ++serial.current
-    wait(true)
-    fail('')
-    try {
-      const data = await fn()
-      if (n === serial.current) {
-        set(data)
-        notify(message)
-      }
-    } catch (e) {
-      if (n === serial.current) {
-        const msg = (e as Error).message
-        fail(msg)
-        notify(msg, true)
-        set(undefined)
-      }
-    } finally {
-      if (n === serial.current) wait(false)
-    }
-  }
-  return { result, busy, error, run }
+// У каждого запроса собственные состояния загрузки и повторной попытки.
+export function QueryView<T>({
+  query,
+  children,
+}: {
+  query: UseQueryResult<T, Error>
+  children: (data: T) => ReactNode
+}) {
+  if (query.isError) return <Alert text={query.error.message} retry={() => query.refetch()} />
+  if (query.isPending) return <Busy />
+  return <>{children(query.data)}</>
 }

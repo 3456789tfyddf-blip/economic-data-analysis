@@ -6,7 +6,6 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "demo": "npm run build && node scripts/demo.mjs",
     "test": "node tests/check.mjs"
   },
   "dependencies": {
