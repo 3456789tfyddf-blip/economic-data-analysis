@@ -13,12 +13,15 @@ CREDIT_ORG_INFO_URL = "https://www.cbr.ru/CreditInfoWebServ/CreditOrgInfo.asmx"
 HISTORY_START = date(2014, 1, 1)
 MOSCOW = timezone(timedelta(hours=3))
 
+# Журнал запросов к ЦБ и результатов сбора.
+MINING_LOG = Path(__file__).resolve().parent / "mining" / "mining.log"
+
 # Общая пауза после завершения сбора по всем источникам.
 MINING_INTERVAL_MINUTES = 60
 
 # Тайм-аут сетевых операций и пауза перед новым запросом в секундах.
 REQUEST_TIMEOUT = 30
-REQUEST_DELAY = 0.5
+REQUEST_DELAY = 0.7
 
 # После первой неудачи повторяем запрос до трёх раз с паузой в минуту.
 MAX_RETRIES = 3

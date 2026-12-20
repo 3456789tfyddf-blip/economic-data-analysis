@@ -1,6 +1,7 @@
 """Точка входа приложения. Запуск из корня проекта через python -m uvicorn backend.main:app."""
 
 import asyncio
+import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -10,7 +11,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
-from .config import ALLOWED_ORIGINS
+from .config import ALLOWED_ORIGINS, MINING_LOG
 from .mining.scheduler import mining
 from .routers import banks, overview, research
 
@@ -18,10 +19,18 @@ from .routers import banks, overview, research
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Запускает и останавливает фоновый сбор данных вместе с приложением."""
-    # 1. Запускаем цикл в отдельной задаче, чтобы сервер мог принимать запросы.
+    # 1. Дописываем статусы HTTP-запросов и сообщения сборщиков в общий журнал.
+    log_file = logging.FileHandler(MINING_LOG, mode="a", encoding="utf-8")
+    log_file.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+    server = logging.getLogger("uvicorn.error")
+    http = logging.getLogger("httpx")
+    previous_level = http.level
+    http.setLevel(logging.INFO)
+    http.addHandler(log_file)
+    server.addHandler(log_file)
+    # 2. Запускаем цикл в отдельной задаче, чтобы сервер мог принимать запросы.
     task = asyncio.create_task(mining())
     try:
-        # 2. Пока приложение работает, задача продолжает выполняться.
         yield
     finally:
         # 3. Прерываем ожидание следующего запуска и дожидаемся остановки цикла.
@@ -31,6 +40,12 @@ async def lifespan(app: FastAPI):
         except asyncio.CancelledError:
             # При штатной отмене задачи asyncio сообщает о ней через исключение.
             pass
+        finally:
+            # 4. Отсоединяем журнал, чтобы при повторном запуске записи не дублировались.
+            server.removeHandler(log_file)
+            http.removeHandler(log_file)
+            http.setLevel(previous_level)
+            log_file.close()
 
 
 # 1. Разрешаем обращения локального фронтенда к API.
