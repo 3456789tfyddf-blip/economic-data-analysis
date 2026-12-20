@@ -163,10 +163,10 @@ u_t=\frac{V_t}{N_t},\qquad g_t=100\left(\frac{u_t}{u_1}-1\right).
 
 ---
 
-Пусть <i>p</i><sub><i>t</i></sub> — цена грамма на дату <i>t</i>. Для месяца <i>m</i> берётся последняя дата с ценой в пределах выбранного интервала. Конец месяца должен попадать в этот интервал.
+Пусть <i>p</i><sub><i>t</i></sub> — цена грамма на дату <i>t</i>, а <i>T</i><sub><i>m</i></sub> — множество дат месяца <i>m</i>, для которых в выбранном периоде есть котировки. Если конец месяца входит в период, за месячную цену берётся последняя доступная котировка.
 
 ```math
-t_m=\max\{t:\operatorname{month}(t)=m\},\qquad P_m=p_{t_m}
+t_m=\max T_m,\qquad P_m=p_{t_m}
 ```
 
 Если котировки за месяц отсутствуют, точка пропускается. При ценах 90, 105 и 100 ₽ за грамм сводка покажет максимум 105 ₽, а месячная точка будет равна 100 ₽. По одному месячному значению восстановить внутримесячный максимум нельзя.
@@ -381,8 +381,8 @@ g_t=I_t-100=100\frac{x_t-x_0}{x_0}
 
 ```math
 \begin{aligned}
-\operatorname{Cov}(X,Y)&=\mathbb{E}\big[(X-\mathbb{E}[X])(Y-\mathbb{E}[Y])\big] \\[5pt]
-\rho&=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}
+\mathrm{Cov}(X,Y)&=\mathbb{E}\big[(X-\mathbb{E}[X])(Y-\mathbb{E}[Y])\big] \\[5pt]
+\rho&=\frac{\mathrm{Cov}(X,Y)}{\sigma_X\sigma_Y}
 \end{aligned}
 ```
 
@@ -474,7 +474,7 @@ B=\min(25,\lceil\sqrt n\rceil),\qquad h_B=\frac{x_{\max}-x_{\min}}B
 ```math
 \begin{aligned}
 T_\ell&=\{t:t\in M_X,\ t+\ell\in M_Y\} \\[5pt]
-r_\ell&=\operatorname{corr}\bigl((x_t)_{t\in T_\ell},(y_{t+\ell})_{t\in T_\ell}\bigr)
+r_\ell&=\mathrm{corr}\bigl((x_t)_{t\in T_\ell},(y_{t+\ell})_{t\in T_\ell}\bigr)
 \end{aligned}
 ```
 
