@@ -339,7 +339,7 @@ z_{ij}=\frac{x_{ij}-\mu_j}{\sigma_j}
 
 ```math
 \begin{gathered}
-J=\sum_{k=1}^{K}\sum_{i\in C_k}\|z_i-c_k\|_2^2 \\[5pt]
+J=\sum_{k=1}^{K}\sum_{i\in C_k}\|z_i-c_k\|_2^2, где \\[5pt]
 \|z_i-c_k\|_2^2=\sum_{j=1}^{2}(z_{ij}-c_{kj})^2
 \end{gathered}
 ```
