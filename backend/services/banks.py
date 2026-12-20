@@ -6,11 +6,11 @@ from statistics import mean
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 
-from ..config import BANKS_DIR
+from ..config import BANKS_DIR, DATA_PATHS
 from ..schemas.banks.cluster import BankClusterResponse, _BankCluster
 from ..schemas.banks.ranking import BanksResponse, _BankRank
 from ..schemas.banks.series import BankSeriesResponse, _BankQuarter, _BankSeries
-from .data import DATA_PATHS, filter_history, read_json
+from .data import filter_history, read_json
 
 
 def get_bank_history(

@@ -1,5 +1,7 @@
 """Точка входа приложения. Запуск из корня проекта через python -m uvicorn backend.main:app."""
 
+import asyncio
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
@@ -9,11 +11,30 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
 from .config import ALLOWED_ORIGINS
+from .mining.scheduler import mining
 from .routers import banks, overview, research
 
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Запускает и останавливает фоновый сбор данных вместе с приложением."""
+    # 1. Запускаем цикл в отдельной задаче, чтобы сервер мог принимать запросы.
+    task = asyncio.create_task(mining())
+    try:
+        # 2. Пока приложение работает, задача продолжает выполняться.
+        yield
+    finally:
+        # 3. Прерываем ожидание следующего запуска и дожидаемся остановки цикла.
+        task.cancel()
+        try:
+            await task
+        except asyncio.CancelledError:
+            # При штатной отмене задачи asyncio сообщает о ней через исключение.
+            pass
+
+
 # 1. Разрешаем обращения локального фронтенда к API.
-app = FastAPI(title="Анализ экономических данных Банка России")
+app = FastAPI(title="Анализ экономических данных Банка России", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,

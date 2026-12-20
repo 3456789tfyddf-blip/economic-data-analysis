@@ -3,67 +3,8 @@
 import json
 from calendar import monthrange
 from datetime import date
-from pathlib import Path
 
-from ..config import BANKS_DIR, CURRENCIES_DIR, MACRO_DIR, METALS_DIR
-
-
-DATA_PATHS: dict[str, Path] = {
-    # Макроэкономика
-    "rate": MACRO_DIR / "key_rate.json",
-    "m2": MACRO_DIR / "money_supply.json",
-    "loan": MACRO_DIR / "loans.json",
-    "dep": MACRO_DIR / "deposits.json",
-    # Валюты
-    "usd": CURRENCIES_DIR / "usd.json",
-    "eur": CURRENCIES_DIR / "eur.json",
-    "cny": CURRENCIES_DIR / "cny.json",
-    "gbp": CURRENCIES_DIR / "gbp.json",
-    "kzt": CURRENCIES_DIR / "kzt.json",
-    "kgs": CURRENCIES_DIR / "kgs.json",
-    "byn": CURRENCIES_DIR / "byn.json",
-    "uzs": CURRENCIES_DIR / "uzs.json",
-    "jpy": CURRENCIES_DIR / "jpy.json",
-    "aed": CURRENCIES_DIR / "aed.json",
-    "try": CURRENCIES_DIR / "try.json",
-    "inr": CURRENCIES_DIR / "inr.json",
-    # Драгоценные металлы
-    "au": METALS_DIR / "gold.json",
-    "ag": METALS_DIR / "silver.json",
-    "pt": METALS_DIR / "platinum.json",
-    "pd": METALS_DIR / "palladium.json",
-    # Банки по регистрационным номерам ЦБ
-    "354": BANKS_DIR / "gazprombank.json",
-    "436": BANKS_DIR / "bank_saint_petersburg.json",
-    "705": BANKS_DIR / "sinara.json",
-    "841": BANKS_DIR / "wb_bank.json",
-    "963": BANKS_DIR / "sovcombank.json",
-    "1000": BANKS_DIR / "vtb.json",
-    "1326": BANKS_DIR / "alfa_bank.json",
-    "1481": BANKS_DIR / "sberbank.json",
-    "1927": BANKS_DIR / "modulbank.json",
-    "1978": BANKS_DIR / "mkb.json",
-    "2225": BANKS_DIR / "center_invest.json",
-    "2268": BANKS_DIR / "mts_bank.json",
-    "2275": BANKS_DIR / "uralsib.json",
-    "2306": BANKS_DIR / "absolut_bank.json",
-    "2312": BANKS_DIR / "dom_rf.json",
-    "2440": BANKS_DIR / "metallinvestbank.json",
-    "2546": BANKS_DIR / "novikombank.json",
-    "2590": BANKS_DIR / "ak_bars.json",
-    "2673": BANKS_DIR / "t_bank.json",
-    "2707": BANKS_DIR / "loko_bank.json",
-    "2733": BANKS_DIR / "primsotsbank.json",
-    "2766": BANKS_DIR / "otp_bank.json",
-    "2998": BANKS_DIR / "expobank.json",
-    "3027": BANKS_DIR / "yandex_bank.json",
-    "3255": BANKS_DIR / "zenit.json",
-    "3311": BANKS_DIR / "credit_europe_bank.json",
-    "3349": BANKS_DIR / "rosselkhozbank.json",
-    "3354": BANKS_DIR / "renaissance_bank.json",
-    "3542": BANKS_DIR / "ozon_bank.json",
-    "3545": BANKS_DIR / "tochka.json",
-}
+from ..config import DATA_PATHS
 
 
 def read_json(code: str) -> dict:
