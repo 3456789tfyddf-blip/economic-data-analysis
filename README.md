@@ -1038,14 +1038,6 @@ economic-data-analysis/
 │       ├── selection.png
 │       └── warm.png
 ├── README.md                             Описание проекта и руководство
-├── docs/                                 Материалы к документации
-│   ├── README.md
-│   ├── domain.md
-│   ├── external-apis.md
-│   ├── analytics.md
-│   ├── endpoints.md
-│   ├── pages.md
-│   └── data.md
 ├── ТЗ_Анализ_экономических_данных.docx
 └── .gitignore
 ```
